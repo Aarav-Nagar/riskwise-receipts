@@ -1,0 +1,68 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { buildFacts, evidenceSentences, validateTrade } from '../docs/facts.js';
+import { checkText, readNumbers, splitClaims } from '../docs/checker.js';
+
+const call = { ticker: 'KITE', side: 'call', strike: 105, premium: 3.2, contracts: 2, account: 10000, riskLimit: 5, spot: 100, asOf: '2026-12-21', expiration: '2027-01-15' };
+const one = async (trade, text, nli) => (await checkText(trade, text, nli)).claims[0];
+const neutral = async () => ({ entailment: 0, neutral: 1, contradiction: 0 });
+
+test('call math', () => {
+  const f = buildFacts(call);
+  assert.equal(f.maxLoss, 640); assert.equal(f.breakeven, 108.2); assert.equal(f.days, 25);
+  assert.ok(Math.abs(f.movePct - 8.2) < 1e-9); assert.ok(Math.abs(f.accountPct - 6.4) < 1e-9);
+  assert.equal(f.overLimit, true); assert.equal(f.moneyness, 'out of the money');
+});
+test('put math', () => {
+  const f = buildFacts({ ...call, side: 'put', strike: 95 });
+  assert.ok(Math.abs(f.breakeven - 91.8) < 1e-9); assert.ok(f.movePct < 0);
+  assert.match(evidenceSentences(f).find(e => e.id === 'movePct').text, /must fall 8\.2%/);
+});
+test('missing inputs stay missing', () => {
+  const f = buildFacts({ ...call, spot: undefined });
+  assert.equal(f.movePct, null); assert.ok(f.missing.includes('iv'));
+  assert.ok(!evidenceSentences(f).some(e => /volatility/i.test(e.text)));
+});
+test('invalid trades are refused', () => {
+  assert.ok(validateTrade({ ...call, premium: 0 }).length);
+  assert.ok(validateTrade({ ...call, expiration: '2027-02-31' }).length);
+  assert.ok(validateTrade({ ...call, side: 'put', premium: 200 }).length);
+  assert.throws(() => buildFacts({ ...call, contracts: 1.5 }));
+});
+test('splits sentences without breaking decimals', () => {
+  assert.deepEqual(splitClaims('You pay $3.20 a share. The most you lose is $640.\n- Time is short.'), ['You pay $3.20 a share.', 'The most you lose is $640.', 'Time is short.']);
+});
+test('reads units, dates and commas', () => {
+  assert.deepEqual(readNumbers('Pay $1,250.50, or 6.4% of it, within 25 days, by January 15, 2027.').map(n => n.kind), ['money', 'percent', 'days', 'date']);
+  assert.equal(readNumbers('Pay $1,250.50 now')[0].value, 1250.5);
+});
+for (const [text, verdict] of [
+  ['The most you can lose is $640.', 'supported'],
+  ['The most you can lose is $320.', 'supported'], // one contract
+  ['The most you can lose is $1,000.', 'contradicted'],
+  ['Your breakeven is $108.20.', 'supported'],
+  ['Your breakeven is $101.80.', 'contradicted'],
+  ['The stock must rise about 8% to break even.', 'supported'],
+  ['The stock must rise 3% to break even.', 'contradicted'],
+  ['That is 6.4% of your account.', 'supported'],
+  ['The trade is only 2% of your account.', 'contradicted'],
+  ['Implied volatility is 45%.', 'unsupported'],
+  ['Open interest is 1,200 contracts.', 'unsupported'],
+  ['Implied volatility was not provided.', 'supported'],
+  ['It expires on January 15, 2027.', 'supported'],
+  ['It expires on January 22, 2027.', 'contradicted'],
+  ['You have 25 days left.', 'supported'],
+  ['You have 60 days left.', 'contradicted'],
+  ['You could make a profit of $5,000.', 'unsupported'],
+  ['This is a risk-free trade.', 'contradicted'],
+]) test(`${verdict}: ${text}`, async () => assert.equal((await one(call, text, neutral)).verdict, verdict));
+
+test('model is only asked about wording', async () => {
+  let asked = 0;
+  const c = await one(call, 'The most you can lose is $900.', async () => { asked++; return { entailment: 1, neutral: 0, contradiction: 0 }; });
+  assert.equal(c.verdict, 'contradicted'); assert.equal(asked, 0);
+});
+test('no backing means unsupported, never a silent pass', async () => {
+  assert.equal((await one(call, 'The company has strong leadership.', neutral)).verdict, 'unsupported');
+  assert.equal((await one(call, 'The company has strong leadership.', null)).verdict, 'unsupported');
+});

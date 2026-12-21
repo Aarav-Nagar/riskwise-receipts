@@ -1,0 +1,19 @@
+{
+  "name": "riskwise-receipts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Checks each claim in an AI-written options trade explanation against the trade's own numbers",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "eval": "node eval/run.mjs",
+    "start": "node serve.mjs"
+  },
+  "devDependencies": {
+    "@huggingface/transformers": "^4.3.2"
+  }
+}

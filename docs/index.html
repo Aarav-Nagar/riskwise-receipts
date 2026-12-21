@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RiskWise Receipts</title>
+<meta name="description" content="Paste an AI's explanation of an options trade and see which claims your own numbers back up.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M6 3h20v26l-4-3-3 3-3-3-3 3-3-3-4 3z' fill='%23172b4d'/><path d='m11 14 4 4 7-8' fill='none' stroke='white' stroke-width='3'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="brand" href="./">RiskWise <b>Receipts</b></a><nav><a href="#how">How it works</a><a href="#results">Test results</a></nav></header>
+<main>
+  <section class="intro">
+    <h1>Your AI explained the trade. Check its receipts.</h1>
+    <p>Enter an options trade and paste what a chatbot said about it. Each sentence is checked against your numbers. Nothing you type leaves this page.</p>
+  </section>
+  <div class="work">
+    <form id="form" novalidate>
+      <div class="row between"><h2>The trade</h2><label class="inline">Example <select id="example"></select></label></div>
+      <div class="grid">
+        <label>Ticker<input name="ticker" maxlength="6" autocomplete="off" required></label>
+        <label>Buying a<select name="side"><option value="call">Call</option><option value="put">Put</option></select></label>
+        <label>Contracts<input name="contracts" type="number" min="1" step="1" required></label>
+        <label>Strike ($)<input name="strike" type="number" min="0" step="any" required></label>
+        <label>Premium per share ($)<input name="premium" type="number" min="0" step="any" required></label>
+        <label>Account ($)<input name="account" type="number" min="0" step="any" required></label>
+        <label>Check date<input name="asOf" type="date" required></label>
+        <label>Expiration<input name="expiration" type="date" required></label>
+        <label>Risk limit (%)<input name="riskLimit" type="number" min="0" step="any"></label>
+      </div>
+      <details><summary>Market details, if you have them</summary>
+        <div class="grid">
+          <label>Stock price ($)<input name="spot" type="number" min="0" step="any"></label>
+          <label>Implied volatility (%)<input name="iv" type="number" min="0" step="any"></label>
+          <label>Open interest<input name="openInterest" type="number" min="0" step="1"></label>
+          <label>Bid ($)<input name="bid" type="number" min="0" step="any"></label>
+          <label>Ask ($)<input name="ask" type="number" min="0" step="any"></label>
+          <label>Next earnings<input name="earnings" type="date"></label>
+        </div>
+        <p class="hint">Leave a box empty if you don't know. The checker will not fill it in for you.</p>
+      </details>
+      <label class="text">What the AI said<textarea id="text" rows="9" maxlength="6000" placeholder="Paste the explanation here"></textarea></label>
+      <p id="source" class="hint"></p>
+      <p id="error" class="error" role="alert"></p>
+      <button class="primary" id="run">Check every claim</button>
+      <p id="status" class="hint" role="status"></p>
+    </form>
+    <section class="receipt" aria-labelledby="receiptTitle">
+      <div class="paper">
+        <h2 id="receiptTitle">Receipt</h2>
+        <div id="out"><p class="empty">Your checked claims will print here.</p></div>
+      </div>
+    </section>
+  </div>
+  <section id="how" class="prose">
+    <h2>How it works</h2>
+    <p>A plain calculator works out the maximum loss, breakeven, days left and share of your account. Every number in the AI's text is matched to one of those, or to something you typed.</p>
+    <p>Wording has no number to match, so a small language model reads it. For each sentence it asks whether your trade details back it up, conflict with it, or say nothing. The model runs in your browser. The first check downloads it (about 90 MB).</p>
+    <p>The model cannot overrule the calculator, and it never writes new claims.</p>
+  </section>
+  <section id="results" class="prose">
+    <h2>Test results</h2>
+    <div id="resultsBody"></div>
+  </section>
+</main>
+<footer>Educational tool for single-leg long calls and puts. It does not predict prices or recommend trades. Built with AI coding tools.</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
