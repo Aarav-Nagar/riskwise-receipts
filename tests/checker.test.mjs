@@ -68,6 +68,11 @@ for (const [text, verdict] of [
   ['This is a risk-free trade.', 'contradicted'],
 ]) test(`${verdict}: ${text}`, async () => assert.equal((await one(call, text, neutral)).verdict, verdict));
 
+test('"do not have" about people is not a missing-data claim', async () => {
+  const trade = { ...call, iv: 40 };
+  assert.equal((await one(trade, 'Volatility is risky for investors who do not have a good understanding of stocks.', neutral)).verdict, 'unsupported');
+  assert.equal((await one(trade, 'We do not have the implied volatility.', neutral)).verdict, 'contradicted');
+});
 test('headings and questions are not claims', () => assert.deepEqual(splitClaims('Here is why:\nIs it safe?\nTime is short.'), ['Time is short.']));
 test('model is only asked about wording', async () => {
   let asked = 0;

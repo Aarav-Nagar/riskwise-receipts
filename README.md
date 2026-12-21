@@ -41,7 +41,7 @@ The app itself needs no build step or API key.
 
 How the test was run:
 
-- The checker was tuned on 10 trades, then frozen in commit `f46a436`. Labels were committed before the scored run, and nothing was tuned afterward.
+- The checker was tuned on 10 trades, then frozen in commit `f46a436`. Labels were committed before the scored run, and the scores come from that version. One bug was fixed later, after it showed up in an unscored sentence. Repeating the test gave the same scores.
 - Fourteen test answers were generated. The 11 that were ready when labelling began were used.
 - 43 sentences were left out of the score: 42 general or filler statements and 1 ambiguous one.
 - An AI assistant wrote the labels and the matched sentences. No person has reviewed them yet.

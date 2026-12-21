@@ -148,7 +148,7 @@ function checkNumber(sentence, n, f) {
 }
 
 // ---------- wording that needs no model ----------
-const absent = /\b(?:not (?:been )?(?:provided|given|known|available|specified|listed|included|stated|entered|mentioned)|unknown|missing|unavailable|no (?:data|information|details)|(?:is|are|was|were)n['’]t (?:provided|given|available|known|specified)|without (?:knowing|data|information|the)|(?:do not|don['’]t|cannot|can['’]t) (?:know|tell|have))\b/i;
+const absent = /\b(?:not (?:been )?(?:provided|given|known|available|specified|listed|included|stated|entered|mentioned)|unknown|missing|unavailable|no (?:data|information|details)|(?:is|are|was|were)n['’]t (?:provided|given|available|known|specified)|without (?:knowing|data|information|the)|(?:do not|don['’]t|cannot|can['’]t) (?:know|tell|have (?:(?:the|any|enough) )?(?:data|information|details|implied|open interest|bid|ask|earnings|volume|current)))\b/i;
 const fieldWords = [
   ['strike', /strike/i], ['expiration', /expir/i], ['iv', /implied volatility|\bIV\b|volatility/i], ['openInterest', /open interest/i], ['volume', /\bvolume\b/i],
   ['bid', /\bbid\b|\bspread\b|liquid/i], ['earnings', /earnings/i], ['spot', /current (?:stock )?price|spot price|in the money|out of the money|at the money/i], ['delta', /\bdelta\b/i],
