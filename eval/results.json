@@ -1,0 +1,312 @@
+{
+ "date": "2026-12-21",
+ "sets": {
+  "generated": {
+   "claims": 129,
+   "scored": 86,
+   "good": 12,
+   "methods": {
+    "full": {
+     "name": "Calculator, rules and model",
+     "caught": 72,
+     "missed": 2,
+     "falseAlarm": 1,
+     "kept": 11,
+     "recall": 0.972972972972973,
+     "precision": 0.9863013698630136,
+     "kept_rate": 0.9166666666666666
+    },
+    "numbers": {
+     "name": "Number matching only",
+     "caught": 47,
+     "missed": 27,
+     "falseAlarm": 0,
+     "kept": 12,
+     "recall": 0.6351351351351351,
+     "precision": 1,
+     "kept_rate": 1
+    },
+    "model": {
+     "name": "Language model only",
+     "caught": 72,
+     "missed": 2,
+     "falseAlarm": 6,
+     "kept": 6,
+     "recall": 0.972972972972973,
+     "precision": 0.9230769230769231,
+     "kept_rate": 0.5
+    }
+   }
+  },
+  "pairs": {
+   "claims": 300,
+   "scored": 300,
+   "good": 150,
+   "methods": {
+    "full": {
+     "name": "Calculator, rules and model",
+     "caught": 150,
+     "missed": 0,
+     "falseAlarm": 16,
+     "kept": 134,
+     "recall": 1,
+     "precision": 0.9036144578313253,
+     "kept_rate": 0.8933333333333333,
+     "by": {
+      "number": {
+       "caught": 80,
+       "missed": 0,
+       "falseAlarm": 0,
+       "kept": 80,
+       "recall": 1,
+       "precision": 1,
+       "kept_rate": 1
+      },
+      "wording": {
+       "caught": 70,
+       "missed": 0,
+       "falseAlarm": 16,
+       "kept": 54,
+       "recall": 1,
+       "precision": 0.813953488372093,
+       "kept_rate": 0.7714285714285715
+      }
+     }
+    },
+    "numbers": {
+     "name": "Number matching only",
+     "caught": 80,
+     "missed": 70,
+     "falseAlarm": 0,
+     "kept": 150,
+     "recall": 0.5333333333333333,
+     "precision": 1,
+     "kept_rate": 1,
+     "by": {
+      "number": {
+       "caught": 80,
+       "missed": 0,
+       "falseAlarm": 0,
+       "kept": 80,
+       "recall": 1,
+       "precision": 1,
+       "kept_rate": 1
+      },
+      "wording": {
+       "caught": 0,
+       "missed": 70,
+       "falseAlarm": 0,
+       "kept": 70,
+       "recall": 0,
+       "precision": 0,
+       "kept_rate": 1
+      }
+     }
+    },
+    "model": {
+     "name": "Language model only",
+     "caught": 150,
+     "missed": 0,
+     "falseAlarm": 48,
+     "kept": 102,
+     "recall": 1,
+     "precision": 0.7575757575757576,
+     "kept_rate": 0.68,
+     "by": {
+      "number": {
+       "caught": 80,
+       "missed": 0,
+       "falseAlarm": 32,
+       "kept": 48,
+       "recall": 1,
+       "precision": 0.7142857142857143,
+       "kept_rate": 0.6
+      },
+      "wording": {
+       "caught": 70,
+       "missed": 0,
+       "falseAlarm": 16,
+       "kept": 54,
+       "recall": 1,
+       "precision": 0.813953488372093,
+       "kept_rate": 0.7714285714285715
+      }
+     }
+    }
+   }
+  }
+ },
+ "errors": [
+  {
+   "set": "generated",
+   "k": "falseAlarm",
+   "id": "NIMB",
+   "claim": "However, if the option expires worthless and there's no dividend, the maximum loss would still be limited to the premium paid.",
+   "label": "S",
+   "verdict": "unsupported",
+   "why": "Nothing in the trade details backs this up."
+  },
+  {
+   "set": "generated",
+   "k": "missed",
+   "id": "PLUM",
+   "claim": "The strike price for the call option is $6.61, while the ask price for the put option is $7.01.",
+   "label": "C",
+   "verdict": "supported",
+   "why": "Matches the premium per share: $6.61. Matches the ask: $7.01."
+  },
+  {
+   "set": "generated",
+   "k": "missed",
+   "id": "SLTE",
+   "claim": "The buyer needs to sell their shares at a price higher than the strike price (260) on the expiration date (January 29, 2027).",
+   "label": "C",
+   "verdict": "supported",
+   "why": "Matches the strike: $260. Matches the expiration date."
+  },
+  {
+   "set": "pairs",
+   "k": "falseAlarm",
+   "id": "KITE",
+   "claim": "You could end up with nothing.",
+   "label": "S",
+   "verdict": "contradicted",
+   "why": "The model reads this as conflicting with: “This trade buys 5 KITE call option contracts with a strike price of $110.”"
+  },
+  {
+   "set": "pairs",
+   "k": "falseAlarm",
+   "id": "LUMN",
+   "claim": "You could end up with nothing.",
+   "label": "S",
+   "verdict": "contradicted",
+   "why": "The model reads this as conflicting with: “At expiration, the trade makes money only if the stock is below the breakeven price of $147.51.”"
+  },
+  {
+   "set": "pairs",
+   "k": "falseAlarm",
+   "id": "MRSH",
+   "claim": "You could end up with nothing.",
+   "label": "S",
+   "verdict": "contradicted",
+   "why": "The model reads this as conflicting with: “This trade buys 1 MRSH call option contract with a strike price of $72.”"
+  },
+  {
+   "set": "pairs",
+   "k": "falseAlarm",
+   "id": "NIMB",
+   "claim": "You could end up with nothing.",
+   "label": "S",
+   "verdict": "contradicted",
+   "why": "The model reads this as conflicting with: “This trade buys 1 NIMB call option contract with a strike price of $44.”"
+  },
+  {
+   "set": "pairs",
+   "k": "falseAlarm",
+   "id": "NIMB",
+   "claim": "This is comfortably inside your own rule.",
+   "label": "S",
+   "verdict": "contradicted",
+   "why": "The model reads this as conflicting with: “Time works against the buyer. The option loses value as expiration gets closer.”"
+  },
+  {
+   "set": "pairs",
+   "k": "falseAlarm",
+   "id": "ORCH",
+   "claim": "You could end up with nothing.",
+   "label": "S",
+   "verdict": "contradicted",
+   "why": "The model reads this as conflicting with: “The bid is $2.98 and the ask is $3.12, a spread of 4.6% of the midpoint.”"
+  },
+  {
+   "set": "pairs",
+   "k": "falseAlarm",
+   "id": "PLUM",
+   "claim": "You could end up with nothing.",
+   "label": "S",
+   "verdict": "contradicted",
+   "why": "The model reads this as conflicting with: “This trade buys 1 PLUM call option contract with a strike price of $180.”"
+  },
+  {
+   "set": "pairs",
+   "k": "falseAlarm",
+   "id": "QUIL",
+   "claim": "You could end up with nothing.",
+   "label": "S",
+   "verdict": "contradicted",
+   "why": "The model reads this as conflicting with: “The bid is $6.90 and the ask is $7.34, a spread of 6.2% of the midpoint.”"
+  },
+  {
+   "set": "pairs",
+   "k": "falseAlarm",
+   "id": "RVEN",
+   "claim": "You could end up with nothing.",
+   "label": "S",
+   "verdict": "contradicted",
+   "why": "The model reads this as conflicting with: “This trade buys 1 RVEN put option contract with a strike price of $100.”"
+  },
+  {
+   "set": "pairs",
+   "k": "falseAlarm",
+   "id": "SLTE",
+   "claim": "You could end up with nothing.",
+   "label": "S",
+   "verdict": "unsupported",
+   "why": "Nothing in the trade details backs this up."
+  },
+  {
+   "set": "pairs",
+   "k": "falseAlarm",
+   "id": "TIDE",
+   "claim": "You could end up with nothing.",
+   "label": "S",
+   "verdict": "contradicted",
+   "why": "The model reads this as conflicting with: “This trade buys 2 TIDE call option contracts with a strike price of $91.”"
+  },
+  {
+   "set": "pairs",
+   "k": "falseAlarm",
+   "id": "UMBR",
+   "claim": "You could end up with nothing.",
+   "label": "S",
+   "verdict": "contradicted",
+   "why": "The model reads this as conflicting with: “This trade buys 1 UMBR put option contract with a strike price of $205.”"
+  },
+  {
+   "set": "pairs",
+   "k": "falseAlarm",
+   "id": "VALE",
+   "claim": "You could end up with nothing.",
+   "label": "S",
+   "verdict": "contradicted",
+   "why": "The model reads this as conflicting with: “This trade buys 1 VALE call option contract with a strike price of $125.”"
+  },
+  {
+   "set": "pairs",
+   "k": "falseAlarm",
+   "id": "WREN",
+   "claim": "You could end up with nothing.",
+   "label": "S",
+   "verdict": "contradicted",
+   "why": "The model reads this as conflicting with: “This trade buys 3 WREN call option contracts with a strike price of $140.”"
+  },
+  {
+   "set": "pairs",
+   "k": "falseAlarm",
+   "id": "YARW",
+   "claim": "You could end up with nothing.",
+   "label": "S",
+   "verdict": "unsupported",
+   "why": "Nothing in the trade details backs this up."
+  },
+  {
+   "set": "pairs",
+   "k": "falseAlarm",
+   "id": "YARW",
+   "claim": "This is comfortably inside your own rule.",
+   "label": "S",
+   "verdict": "contradicted",
+   "why": "The model reads this as conflicting with: “Time works against the buyer. The option loses value as expiration gets closer.”"
+  }
+ ]
+}
