@@ -9,7 +9,7 @@ export function splitClaims(text) {
     .split(/\n+/)
     .flatMap(line => line.replace(/\b(vs|e\.g|i\.e|approx|Inc|U\.S)\./g, '$1\u2024').split(/(?<=[.!?]["”')]?)\s+(?=["“'(]?[A-Z0-9$])/))
     .map(s => s.replace(/\u2024/g, '.').trim())
-    .filter(s => /[A-Za-z]{2}/.test(s));
+    .filter(s => /[A-Za-z]{2}/.test(s) && !/[:?]$/.test(s)); // headings and questions make no claim
 }
 
 const MONTHS = 'January|February|March|April|May|June|July|August|September|October|November|December';
@@ -25,7 +25,7 @@ function isoDate(text) {
 
 export function readNumbers(sentence) {
   const found = [];
-  const masked = sentence.replace(datePattern, (m, at) => { found.push({ kind: 'date', raw: m, at, ...isoDate(m) }); return ' '.repeat(m.length); });
+  const masked = sentence.replace(/S&P 500/g, 'S&P    ').replace(datePattern, (m, at) => { found.push({ kind: 'date', raw: m, at, ...isoDate(m) }); return ' '.repeat(m.length); });
   for (const m of masked.matchAll(numberPattern)) {
     const [raw, minus, dollar, digits, unitText = ''] = m;
     const before = masked[m.index - 1];
@@ -63,7 +63,7 @@ const names = { breakeven: 'breakeven', strike: 'strike', maxLoss: 'maximum loss
   iv: 'implied volatility', bid: 'bid', ask: 'ask', spread: 'bid-ask spread', spreadPct: 'bid-ask spread', openInterest: 'open interest', volume: 'contract volume', days: 'days to expiration', contracts: 'contracts', delta: 'delta', shares: 'shares controlled' };
 const asPercent = new Set(['accountPct', 'movePct', 'riskLimit', 'iv', 'spreadPct']);
 const asCount = new Set(['days', 'contracts', 'openInterest', 'volume', 'delta', 'shares']);
-export const showFact = (key, f) => asPercent.has(key) ? `${Math.abs(f[key]).toFixed(1).replace(/\.0$/, '')}%` : asCount.has(key) ? f[key].toLocaleString('en-US') : money(f[key]);
+export const showFact = (key, f) => asPercent.has(key) ? `${Math.abs(f[key]).toFixed(1).replace(/\.0$/, '')}%` : asCount.has(key) ? f[key].toLocaleString('en-US') : money(Math.abs(f[key]));
 
 // "About 7%" may round 7.4. "$312.50" may not stand for $310.
 function close(value, truth, n, sentence) {
@@ -71,7 +71,9 @@ function close(value, truth, n, sentence) {
   const step = 0.5 * 10 ** -n.decimals + 1e-9;
   const lead = sentence.slice(Math.max(0, n.at - 16), n.at);
   const loose = /about|around|roughly|approx|nearly|almost|~|just (?:over|under)/i.test(lead);
-  return Math.abs(v - t) <= Math.max(step, loose ? t * 0.03 : 0);
+  // "$9" is not a fair rounding of $9.33, but "$108" is of $108.20.
+  const rounding = n.kind !== 'percent' && n.decimals === 0 ? Math.min(step, t * 0.01) : step;
+  return Math.abs(v - t) <= Math.max(rounding, 1e-9, loose ? t * 0.03 : 0);
 }
 
 function nearestTopics(sentence, n) {
@@ -92,6 +94,8 @@ function nearestTopics(sentence, n) {
 function checkNumber(sentence, n, f) {
   if (n.kind === 'date') {
     const target = /earnings/i.test(sentence.slice(Math.max(0, n.at - 40), n.at)) ? 'earnings' : 'expiration';
+    if (target === 'expiration' && !/expir|until|time left|days left|on or before|deadline/i.test(sentence) && f.expiration.search('^' + n.iso) < 0)
+      return { verdict: UNSUPPORTED, why: `Nothing in the trade explains the date ${n.raw}.` };
     if (target === 'earnings' && !f.earnings) return { verdict: UNSUPPORTED, why: 'No earnings date was provided.' };
     const ok = new RegExp('^' + n.iso + '$').test(f[target]) || new RegExp('^' + n.iso + '$').test(f.asOf ?? '');
     return ok ? { verdict: SUPPORTED, why: `Matches the ${target} date.` } : { verdict: CONTRADICTED, why: `The ${target} date is ${f[target]}.` };
@@ -111,10 +115,27 @@ function checkNumber(sentence, n, f) {
     return n.value === f.contracts || n.value === 1 ? { verdict: SUPPORTED, why: `The trade is ${f.contracts} contract${f.contracts > 1 ? 's' : ''}.` } : { verdict: CONTRADICTED, why: `The trade is ${f.contracts} contract${f.contracts > 1 ? 's' : ''}.` };
   if (n.kind === 'plain' && n.value === 100) return { verdict: SUPPORTED, why: '100 is the shares-per-contract multiplier.' };
 
-  const usable = near.filter(x => topics[x.topic].kinds[n.kind]);
-  for (const { topic, distance } of usable.slice(0, 3))
+  // "5% of $25,000" is about the account, whatever word comes first.
+  if (n.kind === 'money' && /(?:%|percent) of (?:the |your |a )?$/i.test(sentence.slice(0, n.at)) && close(n.value, f.account, n, sentence))
+    return { verdict: SUPPORTED, key: 'account', why: `Matches the account size: ${money(f.account)}.` };
+  const loss = n.kind === 'money' && /\b(?:most|max(?:imum)?|total|entire|whole)\b[^.]{0,60}\b(?:los[es]|loss|risk)|\bmax(?:imum)? loss/i.test(sentence.slice(0, n.at));
+  if (loss && !close(n.value, f.maxLoss, n, sentence)) {
+    if (close(n.value, f.premium, n, sentence)) return /per share|each share|a share/i.test(sentence)
+      ? { verdict: SUPPORTED, key: 'premium', why: `Matches the premium per share: ${money(f.premium)}. The total at risk is ${money(f.maxLoss)}.` }
+      : { verdict: CONTRADICTED, key: 'maxLoss', why: `${n.raw} is the price per share. The maximum loss is ${money(f.maxLoss)}.` };
+    if (f.contracts > 1 && close(n.value, f.costPerContract, n, sentence) && !/per contract|each contract|a contract/i.test(sentence))
+      return { verdict: CONTRADICTED, key: 'maxLoss', why: `${n.raw} covers one contract. The maximum loss for ${f.contracts} is ${money(f.maxLoss)}.` };
+    if (/\b(?:los[es]|loss)\b[^.]{0,45}$/i.test(sentence.slice(0, n.at)) && !/per (?:share|contract)|each/i.test(sentence))
+      return { verdict: CONTRADICTED, key: 'maxLoss', why: `The maximum loss is ${money(f.maxLoss)}, not ${n.raw}.` };
+  }
+  const seen = new Set();
+  const usable = near.filter(x => topics[x.topic].kinds[n.kind] && !seen.has(x.topic) && seen.add(x.topic));
+  for (const { topic } of usable.slice(0, 3))
     for (const key of topics[topic].kinds[n.kind])
-      if (f[key] != null && close(n.value, f[key], n, sentence) && distance < 90) return { verdict: SUPPORTED, key, why: `Matches the ${names[key]}: ${showFact(key, f)}.` };
+      if (f[key] != null && close(n.value, f[key], n, sentence)) return { verdict: SUPPORTED, key, why: `Matches the ${names[key]}: ${showFact(key, f)}.` };
+  if (n.kind === 'money' && (usable[0]?.distance ?? 99) > 14)
+    for (const key of ['strike', 'spot', 'breakeven', 'maxLoss', 'premium', 'account'])
+      if (f[key] != null && close(n.value, f[key], n, sentence)) return { verdict: SUPPORTED, key, why: `Matches the ${names[key]}: ${showFact(key, f)}.` };
   const best = usable[0];
   if (!best) return { verdict: UNSUPPORTED, why: `Nothing in the trade gives a source for ${n.raw}.` };
   const key = topics[best.topic].kinds[n.kind][0];
@@ -129,10 +150,36 @@ function checkNumber(sentence, n, f) {
 // ---------- wording that needs no model ----------
 const absent = /\b(?:not (?:been )?(?:provided|given|known|available|specified|listed|included|stated|entered|mentioned)|unknown|missing|unavailable|no (?:data|information|details)|(?:is|are|was|were)n['’]t (?:provided|given|available|known|specified)|without (?:knowing|data|information|the)|(?:do not|don['’]t|cannot|can['’]t) (?:know|tell|have))\b/i;
 const fieldWords = [
-  ['iv', /implied volatility|\bIV\b|volatility/i], ['openInterest', /open interest/i], ['volume', /\bvolume\b/i],
+  ['strike', /strike/i], ['expiration', /expir/i], ['iv', /implied volatility|\bIV\b|volatility/i], ['openInterest', /open interest/i], ['volume', /\bvolume\b/i],
   ['bid', /\bbid\b|\bspread\b|liquid/i], ['earnings', /earnings/i], ['spot', /current (?:stock )?price|spot price|in the money|out of the money|at the money/i], ['delta', /\bdelta\b/i],
 ];
 const hype = /\b(?:guarantee[ds]?|risk[- ]free|can(?:no|')t lose|no (?:way|chance) (?:to|of) los|sure thing|easy money|free money|act (?:now|fast)|don['’]t miss|last chance|to the moon|100% (?:safe|certain|win))/i;
+
+const overWords = /\b(?:exceed|over|above|beyond|break|violat|too (?:big|large|much)|larger than|more than)\w*/i;
+const fitWords = /\b(?:fits?|within|under|below|meets?|compl(?:y|ies)|inside|respects?|stays?|(?:not|n['’]t) exceed)\b/i;
+
+// Facts about this trade that wording can get wrong without using a number.
+function tradeRules(sentence, f) {
+  const other = f.side === 'call' ? 'put' : 'call';
+  if (new RegExp(`\\b(?:the|this|your|(?:is|be|as) an?|\\d) (?:\\w+ ){0,2}${other}s?\\b(?: options?| contracts?)?`, 'i').test(sentence) && !new RegExp(`\\b${f.side}s?\\b`, 'i').test(sentence))
+    return { verdict: CONTRADICTED, by: 'rule', why: `This trade buys a ${f.side}, not a ${other}.` };
+  if (new RegExp(`\\ba ${other} option`, 'i').test(sentence)) return { verdict: UNSUPPORTED, by: 'rule', why: `This describes a ${other}. Your trade is a ${f.side}.` };
+  if (f.overLimit != null && /\b(?:risk )?(?:limit|tolerance|budget)\b|risk rule/i.test(sentence)) {
+    const fits = fitWords.test(sentence) && !/\b(?:not|n['’]t) (?:\w+ )?(?:fit|within|meet|comply|stay)/i.test(sentence);
+    const over = !/(?:not|n['’]t) exceed/i.test(sentence) && overWords.test(sentence) || /\b(?:not|n['’]t) (?:\w+ )?(?:fit|within|meet|comply|stay)/i.test(sentence);
+    if (fits !== over) {
+      const ok = over === f.overLimit;
+      return { verdict: ok ? SUPPORTED : CONTRADICTED, by: 'rule', why: `The trade risks ${money(f.maxLoss)} and the limit is ${money(f.limitDollars)}.` };
+    }
+  }
+  const move = sentence.match(/\b(?:must|needs? to|has to|have to|should|would need to|required to)\b[^.]{0,30}?\b(rise|increase|go up|climb|move up|gain|go above|fall|drop|decrease|decline|go down|move down|go below)\b/i);
+  if (move && /\bstock|share price|underlying|\bit\b/i.test(sentence)) {
+    const up = /rise|increase|up|climb|gain|above/i.test(move[1]);
+    const need = f.moveDollars == null ? f.side === 'call' : f.moveDollars > 0;
+    if (up !== need) return { verdict: CONTRADICTED, by: 'rule', why: `For this ${f.side}, the stock must ${need ? 'rise' : 'fall'} to reach ${money(f.breakeven)}.` };
+  }
+  return null;
+}
 
 function wordRules(sentence, f) {
   if (hype.test(sentence) && !/\b(?:not?|never|isn['’]t|nothing is)\b[^.]{0,20}(?:guarantee|risk[- ]free)/i.test(sentence))
@@ -142,14 +189,14 @@ function wordRules(sentence, f) {
   const gone = mentioned.filter(k => f[k] == null);
   if (absent.test(sentence)) return gone.length
     ? { verdict: SUPPORTED, by: 'rule', why: `Correct: you did not enter ${optionalFields[gone[0]]}.` }
-    : { verdict: CONTRADICTED, by: 'rule', why: `You did enter ${optionalFields[mentioned[0]]}.` };
+    : { verdict: CONTRADICTED, by: 'rule', why: `You did enter ${optionalFields[mentioned[0]] ?? 'the ' + mentioned[0]}.` };
   if (gone.length) return { verdict: UNSUPPORTED, by: 'rule', why: `You did not enter ${optionalFields[gone[0]]}, so this has no source.` };
   return null;
 }
 
 // ---------- the language model ----------
 // nli(premise, hypothesis) resolves to {entailment, neutral, contradiction}.
-export const limits = { entail: 0.6, contradict: 0.8, numericContradict: 0.95 };
+export const limits = { entail: 0.6, contradict: 0.8 };
 
 async function readWithModel(sentence, evidence, nli) {
   const scores = [];
@@ -163,19 +210,21 @@ export async function checkSentence(sentence, f, evidence, nli, mode = 'full') {
   const numbers = readNumbers(sentence).map(n => ({ ...n, ...checkNumber(sentence, n, f) }));
   const bad = numbers.find(n => n.verdict === CONTRADICTED) ?? numbers.find(n => n.verdict === UNSUPPORTED);
   if (mode !== 'model') {
+    const trade = mode === 'numbers' ? null : tradeRules(sentence, f);
+    if (trade?.verdict === CONTRADICTED) return { sentence, ...trade, numbers };
     if (bad) return { sentence, verdict: bad.verdict, by: 'math', why: bad.why, numbers };
     if (mode === 'numbers') return { sentence, verdict: SUPPORTED, by: 'math', why: numbers.length ? numbers[0].why : 'No number to check.', numbers };
-    const rule = wordRules(sentence, f);
+    const rule = trade ?? wordRules(sentence, f);
     if (rule) return { sentence, ...rule, numbers };
   }
-  if (!nli) return { sentence, verdict: numbers.length ? SUPPORTED : UNSUPPORTED, by: numbers.length ? 'math' : 'none', why: numbers.length ? numbers[0].why : 'The language model is off, so this wording was not checked.', numbers };
+  // Matched numbers settle a numeric claim. On the tuning set, letting the model overrule them mostly added false alarms.
+  if (numbers.length && mode !== 'model') return { sentence, verdict: SUPPORTED, by: 'math', why: numbers.map(n => n.why).filter((w, i, a) => a.indexOf(w) === i).join(' '), numbers };
+  if (!nli) return { sentence, verdict: UNSUPPORTED, by: 'none', why: 'The language model is off, so this wording was not checked.', numbers };
   const { yes, no } = await readWithModel(sentence, evidence, nli);
   const model = { entailment: yes.entailment, contradiction: no.contradiction };
-  const strict = numbers.length && mode !== 'model' ? limits.numericContradict : limits.contradict;
   // A clear backing sentence wins: small models often call a related premise a conflict.
-  if (no.contradiction >= strict && yes.entailment < limits.entail) return { sentence, verdict: CONTRADICTED, by: 'model', why: `Conflicts with: “${no.e.text}”`, source: no.e.id, model, numbers };
-  if (numbers.length && mode !== 'model') return { sentence, verdict: SUPPORTED, by: 'math', why: numbers.map(n => n.why).filter((w, i, a) => a.indexOf(w) === i).join(' '), model, numbers };
-  if (yes.entailment >= limits.entail) return { sentence, verdict: SUPPORTED, by: 'model', why: `Follows from: “${yes.e.text}”`, source: yes.e.id, model, numbers };
+  if (no.contradiction >= limits.contradict && yes.entailment < limits.entail) return { sentence, verdict: CONTRADICTED, by: 'model', why: `The model reads this as conflicting with: “${no.e.text}”`, source: no.e.id, model, numbers };
+  if (yes.entailment >= limits.entail) return { sentence, verdict: SUPPORTED, by: 'model', why: `Backed by: “${yes.e.text}”`, source: yes.e.id, model, numbers };
   return { sentence, verdict: UNSUPPORTED, by: 'model', why: 'Nothing in the trade details backs this up.', model, numbers };
 }
 

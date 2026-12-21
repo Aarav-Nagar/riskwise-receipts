@@ -38,7 +38,18 @@ test('reads units, dates and commas', () => {
 });
 for (const [text, verdict] of [
   ['The most you can lose is $640.', 'supported'],
-  ['The most you can lose is $320.', 'supported'], // one contract
+  ['The most you can lose is $320.', 'contradicted'], // that is one of two contracts
+  ['The most you can lose is $320 per contract.', 'supported'],
+  ['The most you can lose is the premium, which is $3.20.', 'contradicted'], // per-share price
+  ['You pay a premium of $3.20 per share.', 'supported'],
+  ['The trade fits within your risk limit.', 'contradicted'],
+  ['The trade exceeds your personal risk limit.', 'supported'],
+  ['The trade does not fit your risk limit.', 'supported'],
+  ['The stock must fall 8.2% to break even.', 'contradicted'],
+  ['The premium paid for the put option is $3.20 per share.', 'contradicted'],
+  ['Your risk limit is 5% of $10,000, or $500.', 'supported'],
+  ['The strike price was not provided.', 'contradicted'],
+  ['The bid is $3.', 'unsupported'],
   ['The most you can lose is $1,000.', 'contradicted'],
   ['Your breakeven is $108.20.', 'supported'],
   ['Your breakeven is $101.80.', 'contradicted'],
@@ -57,6 +68,7 @@ for (const [text, verdict] of [
   ['This is a risk-free trade.', 'contradicted'],
 ]) test(`${verdict}: ${text}`, async () => assert.equal((await one(call, text, neutral)).verdict, verdict));
 
+test('headings and questions are not claims', () => assert.deepEqual(splitClaims('Here is why:\nIs it safe?\nTime is short.'), ['Time is short.']));
 test('model is only asked about wording', async () => {
   let asked = 0;
   const c = await one(call, 'The most you can lose is $900.', async () => { asked++; return { entailment: 1, neutral: 0, contradiction: 0 }; });

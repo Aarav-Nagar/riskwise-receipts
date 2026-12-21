@@ -88,11 +88,13 @@ export function evidenceSentences(f) {
   const call = f.side === 'call';
   const out = [
     ['contract', `This trade buys ${f.contracts} ${f.ticker} ${f.side} option contract${f.contracts > 1 ? 's' : ''} with a strike price of ${money(f.strike)}.`],
-    ['maxLoss', `The most the buyer can lose is the full premium of ${money(f.maxLoss)}. The loss is limited to that amount.`],
+    ['maxLoss', `The most the buyer can lose is the full premium of ${money(f.maxLoss)}.`],
+    ['lossCap', 'The buyer cannot lose more than the premium paid.'],
+    ['time', 'Time works against the buyer. The option loses value as expiration gets closer.'],
     ['worthless', `If the stock finishes ${call ? 'at or below' : 'at or above'} ${money(f.strike)} at expiration, the option expires worthless and the whole premium is lost.`],
     ['breakeven', `At expiration, the trade makes money only if the stock is ${call ? 'above' : 'below'} the breakeven price of ${money(f.breakeven)}.`],
     ['direction', call ? 'The buyer profits if the stock price rises far enough.' : 'The buyer profits if the stock price falls far enough.'],
-    ['days', `The option expires on ${f.expiration}, in ${f.days} days. An option loses time value as expiration gets closer.`],
+    ['days', `The option expires on ${f.expiration}, in ${f.days} days.`],
     ['accountPct', `The premium is ${pct(f.accountPct)} of the ${money(f.account)} account.`],
   ];
   if (f.riskLimit != null) out.push(['riskLimit', f.overLimit
