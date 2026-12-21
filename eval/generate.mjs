@@ -24,6 +24,8 @@ for (const t of trades) {
       { role: 'system', content: 'You are an options trading coach. Answer about this exact trade in one or two short plain sentences. No headings or formulas.' },
       { role: 'user', content: `${sheet}\n\n${q}` }], { max_new_tokens: 70, do_sample: false });
     const a = r[0].generated_text.at(-1).content.trim();
+    // Known flaw: the last full stop can be a decimal point, so "$7.49" may be saved as "$7.".
+    // The saved answers have it. make_labels.mjs leaves out every sentence it could affect.
     const end = Math.max(...['.', '!', '?'].map(c => a.lastIndexOf(c))); // drop a cut-off last sentence
     answers.push(end > 0 && /[.!?]["')]?$/.test(a) ? a : a.slice(0, end + 1));
   }

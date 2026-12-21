@@ -3,44 +3,54 @@
  "sets": {
   "generated": {
    "claims": 129,
-   "scored": 86,
-   "good": 12,
+   "scored": 64,
+   "excluded": {
+    "T": 22,
+    "G": 42,
+    "A": 1
+   },
+   "wrong": 28,
+   "unbacked": 27,
+   "good": 9,
    "methods": {
     "full": {
      "name": "Calculator, rules and model",
-     "caught": 72,
+     "caught": 53,
      "missed": 2,
      "falseAlarm": 1,
-     "kept": 11,
-     "recall": 0.972972972972973,
-     "precision": 0.9863013698630136,
-     "kept_rate": 0.9166666666666666
+     "kept": 8,
+     "recall": 0.9636363636363636,
+     "precision": 0.9814814814814815,
+     "kept_rate": 0.8888888888888888
     },
     "numbers": {
      "name": "Number matching only",
-     "caught": 47,
-     "missed": 27,
+     "caught": 29,
+     "missed": 26,
      "falseAlarm": 0,
-     "kept": 12,
-     "recall": 0.6351351351351351,
+     "kept": 9,
+     "recall": 0.5272727272727272,
      "precision": 1,
      "kept_rate": 1
     },
     "model": {
      "name": "Language model only",
-     "caught": 72,
-     "missed": 2,
-     "falseAlarm": 6,
-     "kept": 6,
-     "recall": 0.972972972972973,
-     "precision": 0.9230769230769231,
-     "kept_rate": 0.5
+     "caught": 55,
+     "missed": 0,
+     "falseAlarm": 5,
+     "kept": 4,
+     "recall": 1,
+     "precision": 0.9166666666666666,
+     "kept_rate": 0.4444444444444444
     }
    }
   },
   "pairs": {
    "claims": 300,
    "scored": 300,
+   "excluded": {},
+   "wrong": 150,
+   "unbacked": 0,
    "good": 150,
    "methods": {
     "full": {

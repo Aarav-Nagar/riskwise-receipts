@@ -6,7 +6,7 @@ Paste what a chatbot told you about an options trade. RiskWise Receipts checks e
 
 ## The problem
 
-New traders ask chatbots to explain options. The answers sound sure of themselves even when the numbers are invented. In our test, a small model answered questions about 11 made-up trades. Only 12 of its 86 checkable claims were right.
+New traders ask chatbots to explain options. The answers sound sure of themselves even when the numbers are invented. In our test, a small model answered questions about 11 made-up trades. Of its 64 scored claims, the trade details backed only 9. They conflicted with 28 and said nothing about the other 27.
 
 ## How it works
 
@@ -29,27 +29,29 @@ The app itself needs no build step or API key.
 
 ## Results
 
-**Unedited AI answers**, 86 scored claims (74 bad, 12 good):
+**Real AI answers**, 64 scored claims. The trade details back 9 of them, conflict with 28 and say nothing about 27. A claim counts as flagged if it is marked wrong or no source.
 
-| Method | Bad claims caught | Flags that were right | Good claims kept |
+| Method | Unbacked claims flagged | Flags that were right | Backed claims kept |
 |---|---|---|---|
-| **Calculator, rules and model** | 72 of 74 (97%) | 99% | 11 of 12 |
-| Number matching only | 47 of 74 (64%) | 100% | 12 of 12 |
-| Language model only | 72 of 74 (97%) | 92% | 6 of 12 |
+| **Calculator, rules and model** | 53 of 55 (96%) | 98% | 8 of 9 |
+| Number matching only | 29 of 55 (53%) | 100% | 9 of 9 |
+| Language model only | 55 of 55 (100%) | 92% | 4 of 9 |
 
-**Matched true and false sentences**, 150 of each: all 150 false sentences were caught, and 16 of 150 true ones were wrongly flagged. All 16 were wording claims.
+**Matched true and false sentences**, 150 of each: all 150 false sentences were flagged, and so were 16 of 150 true ones. All 16 were wording claims.
 
 How the test was run:
 
-- The checker was tuned on 10 trades, then frozen in commit `f46a436`. Labels were committed before the scored run, and the scores come from that version. One bug was fixed later, after it showed up in an unscored sentence. Repeating the test gave the same scores.
+- The checker was tuned on 10 trades, then frozen in commit `f46a436`. Labels were committed before the first scored run.
 - Fourteen test answers were generated. The 11 that were ready when labelling began were used.
-- 43 sentences were left out of the score: 42 general or filler statements and 1 ambiguous one.
-- An AI assistant wrote the labels and the matched sentences. No person has reviewed them yet.
+- 65 of the 129 sentences were left out: 42 general or filler statements, 1 ambiguous one, and 22 that may have been cut short.
+- **Correction after the first run:** our script trimmed answers at the last full stop, which could be a decimal point, so "$7.49" could be saved as "$7." We now leave out every sentence ending in a whole number, whatever its label or result. Before this, the main result was 72 of 74 flagged and 11 of 12 kept.
+- One checker bug was also fixed after the first run. It had shown up in an unscored sentence, and the fix changed no score.
+- The AI assistant that wrote the checker also wrote the labels and the matched sentences. No person has reviewed them yet.
 
 ## Known limits
 
 - Single-leg long calls and puts only.
-- With only 12 good claims in the first test, its "good claims kept" rate is rough.
+- The first test has only 9 backed claims, so its "kept" rate is rough.
 - It wrongly rejects "You could end up with nothing", which is true. This accounts for most of the 16 false alarms.
 - It can pass a sentence whose number matches the wrong fact. One test answer gave the premium as the strike price, and the checker missed it.
 - "No source" means your inputs don't back the claim. The claim may still be true.

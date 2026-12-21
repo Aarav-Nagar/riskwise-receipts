@@ -12,7 +12,7 @@ const modes = { full: 'Calculator, rules and model', numbers: 'Number matching o
 const report = { date: '2026-12-21', sets: {} }; const misses = [];
 for (const [set, all] of Object.entries(sets)) {
   const rows = all.filter(x => 'SCU'.includes(x.label));
-  report.sets[set] = { claims: all.length, scored: rows.length, good: rows.filter(x => x.label === 'S').length, methods: {} };
+  report.sets[set] = { claims: all.length, scored: rows.length, excluded: all.reduce((n, x) => 'SCU'.includes(x.label) ? n : { ...n, [x.label]: (n[x.label] ?? 0) + 1 }, {}), wrong: rows.filter(x => x.label === 'C').length, unbacked: rows.filter(x => x.label === 'U').length, good: rows.filter(x => x.label === 'S').length, methods: {} };
   for (const mode of Object.keys(modes)) {
     const n = { caught: 0, missed: 0, falseAlarm: 0, kept: 0 }, by = {};
     for (const x of rows) {

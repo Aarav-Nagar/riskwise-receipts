@@ -33,77 +33,71 @@ export const examples = [
    "earnings": "2027-01-09"
   },
   "text": "The most the buyer can lose in dollars is $5,000. This is because the personal risk limit is set at 5% of the account balance, and the account balance is $10,000. The breakeven point for a call option is when the stock price equals the strike price plus the premium paid for the option. For a put option, it's when the stock price equals the strike price minus the premium received from selling the option. The stock market has a high level of volatility and can be risky for investors who do not have a good understanding of how to trade stocks. It's important for anyone considering investing in the stock market to understand the risks involved and to seek advice from a financial professional before making any decisions. The stock market can be unpredictable, but it's important to stay informed and make decisions based on reliable information.\nIn the context of investing, timing is crucial because the stock market moves up and down throughout the day due to various factors such as economic news, company performance, global events, etc. The trade has a premium of $13.77 per share, with an expiration date of March 19, 2027. The strike price is $20.50, which means the trade gives the holder the right to buy shares at that price if they choose to exercise their option before expiration. The person who buys a put option is making a financial bet that the underlying asset's price will fall below the strike price before expiration, thereby receiving a premium from the seller (the writer) and potentially profiting if they can sell the asset at a higher price than their cost when buying it.",
-  "source": "Unedited output from Qwen2.5-1.5B-Instruct, a small model run on a laptop. The trade is made up."
+  "source": "Written by Qwen2.5-1.5B-Instruct, a small model run on a laptop, and trimmed to whole sentences. The trade is made up."
  },
  {
-  "name": "ORCH put (real AI answer)",
+  "name": "MRSH call (real AI answer)",
   "trade": {
-   "ticker": "ORCH",
-   "side": "put",
-   "strike": 105,
-   "premium": 3.05,
-   "contracts": 5,
-   "account": 10000,
-   "riskLimit": 5,
-   "asOf": "2026-12-21",
-   "expiration": "2026-12-30",
-   "spot": 110.49,
-   "iv": 40,
-   "bid": 2.98,
-   "ask": 3.12,
-   "openInterest": 1818
-  },
-  "text": "The most that the buyer could potentially lose, based on the information provided, would be $5, which is the maximum personal risk limit set for each transaction. This assumes no margin or leverage was used and all trades were executed at the current market prices without any profit-taking or hedging actions taken by the seller. The stock price will be the breakeven point if it moves by $100 (the premium) from its current level of $105. To achieve a profit of $100, the stock would need to rise to $115. The trade involves a significant amount of capital relative to the account balance, which exceeds the personal risk limit set by the investor. The total value of the trade (500 shares at $3.05 each) is more than five percent of the account's equity ($10,000). The stock market has been experiencing a period of volatility recently due to various factors such as geopolitical tensions, economic data releases, and investor sentiment. As an options trader, I would advise caution when entering into any trades given the current uncertainty. The information provided does not contain any specific details about the \"trade\" you're referring to, nor is there a clear context or definition of what \"volatility\" and \"liquidity\" mean in relation to financial markets or trades. Without more context, it's impossible to accurately assess how these concepts might apply to your question. The key factors that can lead to a successful trade with a bid/ask spread include:\n\n1. **Market Volatility**: Higher volatility typically results in wider spreads, which can be advantageous as it increases the potential profit from the bid/ask spread.\n\n2.",
-  "source": "Unedited output from Qwen2.5-1.5B-Instruct, a small model run on a laptop. The trade is made up."
- },
- {
-  "name": "CNVY put (real AI answer)",
-  "trade": {
-   "ticker": "CNVY",
-   "side": "put",
-   "strike": 43,
-   "premium": 0.79,
+   "ticker": "MRSH",
+   "side": "call",
+   "strike": 72,
+   "premium": 1.75,
    "contracts": 1,
-   "account": 10000,
-   "riskLimit": 5,
+   "account": 1000,
+   "riskLimit": 1,
    "asOf": "2026-12-21",
-   "expiration": "2027-01-08",
-   "spot": 45.67,
-   "iv": 38,
-   "bid": 0.73,
-   "ask": 0.85,
-   "openInterest": 1918,
-   "earnings": "2026-12-25"
+   "expiration": "2026-12-25",
+   "spot": 71.56,
+   "iv": 78,
+   "earnings": "2027-02-28"
   },
-  "text": "The maximum potential loss for a long position (buyer) in this stock is $1,000 (the entire account balance). The maximum potential gain would be unlimited as there is no upper limit on the price at which shares can be sold. The stock price at expiration for a call option with strike price 43, premium $0.79, and current stock price $45.67 would be $43.85. To break even, the stock price would need to rise by $0.16 from its current level of $45. The trade appears to be a long call option on shares of China Resources (CNV) with a strike price of 43, expiring on January 8, 2027. The premium paid for the option is $0.79 per share, which represents a cost basis of $1918. The question \"how much time affects the option\" is a complex topic that involves several factors such as the expiration date, strike price, premium paid, and personal risk tolerance. Here's a simplified breakdown:\n\n1. **Expiration Date**: Options have an expiration date by which they must be exercised or traded. After this date, the option becomes worthless. The trade has a relatively high premium, which indicates that it is considered to be more risky by the market compared to other trades with similar strike prices. The bid/ask spread is also relatively wide, suggesting that there may be less demand for the stock at these levels. The answer is simple, and it's not what you might think. The person who needs to make money from buying a stock is the seller, not the buyer. This may seem counterintuitive at first glance, but it's actually a fundamental principle of how markets work.",
-  "source": "Unedited output from Qwen2.5-1.5B-Instruct, a small model run on a laptop. The trade is made up."
+  "text": "The most the buyer can lose in dollars would be $1, which is the strike price of the option. The maximum potential gain for the buyer is unlimited because they have the right to buy at the strike price of $72, and there's no upper limit on how much they could potentially sell above that price if they exercise their option. The stock price at expiration would be $71.56 plus a premium of $1.75 for each share purchased, totaling $73.31. To break even, the stock must move down by $1.75 from its current price of $71.56. The stock market has been volatile since its opening on February 28, 2027, which was a significant day for many investors as they began their new year's resolutions. The open interest for this particular trade has fluctuated throughout the month, but it remains relatively stable at around 1000 shares. The stock market has been experiencing a period of volatility recently, with some stocks rising sharply while others have declined. As an options trader, it's important to stay informed about the current market conditions and make decisions based on that information. The term \"volatility\" refers to the extent to which a financial instrument's price changes over time, while \"liquidity\" is related to how easily that instrument can be bought or sold without affecting its price.\n\nIn finance, these concepts are crucial because they determine the potential risks and rewards associated with different investments:\n\n1. The buyer must sell their put option at a premium of $1.75 per share, with a personal risk limit of 1% of their account balance ($715.60) and an open interest of 78 contracts.",
+  "source": "Written by Qwen2.5-1.5B-Instruct, a small model run on a laptop, and trimmed to whole sentences. The trade is made up."
+ },
+ {
+  "name": "TIDE call (real AI answer)",
+  "trade": {
+   "ticker": "TIDE",
+   "side": "call",
+   "strike": 91,
+   "premium": 2.46,
+   "contracts": 2,
+   "account": 5000,
+   "riskLimit": 2,
+   "asOf": "2026-12-21",
+   "expiration": "2027-01-29",
+   "iv": 78,
+   "earnings": "2027-02-24"
+  },
+  "text": "A maximum of $5,000 could be lost if the stock price falls below the bid price of $2.46 on February 24, 2027. This would result in a loss of $2,460 (the difference between the bid and ask prices) plus any dividends earned during that period. The strike price for a put option is $91.\nTo be profitable, you would need the stock price to rise above the strike price ($91) by the expiration date (February 24, 2027). The trade has a strike price at $91, with a premium of $2.46 per share. The current account balance is $5000, which exceeds the personal risk limit of $2%. Therefore, the trade fits within the specified personal risk limit. The stock market can be unpredictable, so it's important to have a plan for managing your investments. If you're considering buying shares of a company, it's always a good idea to do your research and consider factors such as the company's financial health, industry trends, and overall market conditions. The given information does not provide enough details to accurately assess the volatility and liquidity levels for a specific trade, as it lacks crucial data such as historical price movements, current market conditions, and any relevant financial metrics that would be necessary for making informed decisions about trading. To make a profit, the buyer needs to execute the following steps:\n\n1. **Set Up Your Account**: Ensure you have an open position with your broker.\n\n2. **Determine Entry Price**: Identify the bid price (the price at which you can buy) and ask price (the price at which you can sell).\n\n3.",
+  "source": "Written by Qwen2.5-1.5B-Instruct, a small model run on a laptop, and trimmed to whole sentences. The trade is made up."
  }
 ];
 export const results = {
  "notes": [
-  "A small AI model answered six questions about each of 11 made-up trades. Its answers held 129 sentences. 86 of them made a claim that could be scored, and only 12 of those were right.",
-  "The checker caught 72 of 74 bad claims and kept 11 of 12 good ones. Flagging every sentence would also catch every bad claim, so the last column matters.",
-  "A second test used 300 matched true and false sentences. The checker caught all 150 false ones and wrongly flagged 16 of 150 true ones. All 16 were about wording, not numbers.",
-  "An AI assistant wrote the labels and the matched sentences. No person has reviewed them yet. A stronger chatbot would make fewer and subtler mistakes than the small one tested here."
+  "A small AI model answered six questions about each of 11 made-up trades. Its answers held 129 sentences, and 64 of them could be scored. The trade details backed 9, conflicted with 28 and said nothing about the other 27.",
+  "The checker flagged 53 of the 55 claims with no backing, as either wrong or no source. It kept 8 of the 9 backed ones. Flagging every sentence would also score well in the first column, so the last column matters.",
+  "A second test used 300 matched true and false sentences. The checker flagged all 150 false ones and wrongly flagged 16 of 150 true ones. All 16 were about wording, not numbers.",
+  "The AI assistant that wrote the checker also wrote the labels and the matched sentences. No person has reviewed them yet. A stronger chatbot would make fewer and subtler mistakes than the small one tested here."
  ],
  "rows": [
   {
    "name": "Calculator, rules and model",
-   "recall": 0.972972972972973,
-   "precision": 0.9863013698630136,
-   "kept": 0.9166666666666666
+   "recall": 0.9636363636363636,
+   "precision": 0.9814814814814815,
+   "kept": 0.8888888888888888
   },
   {
    "name": "Number matching only",
-   "recall": 0.6351351351351351,
+   "recall": 0.5272727272727272,
    "precision": 1,
    "kept": 1
   },
   {
    "name": "Language model only",
-   "recall": 0.972972972972973,
-   "precision": 0.9230769230769231,
-   "kept": 0.5
+   "recall": 1,
+   "precision": 0.9166666666666666,
+   "kept": 0.4444444444444444
   }
  ]
 };

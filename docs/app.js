@@ -90,7 +90,7 @@ fill(0);
 
 if (results) {
   const p = x => (100 * x).toFixed(0) + '%';
-  const head = el('tr', {}, ...['Method', 'Bad claims caught', 'Flags that were right', 'Good claims kept'].map(t => el('th', { scope: 'col', textContent: t })));
+  const head = el('tr', {}, ...['Method', 'Unbacked claims flagged', 'Flags that were right', 'Backed claims kept'].map(t => el('th', { scope: 'col', textContent: t })));
   const body = results.rows.map(r => el('tr', {}, el('th', { scope: 'row', textContent: r.name }), ...[r.recall, r.precision, r.kept].map(x => el('td', { textContent: p(x) }))));
   $('resultsBody').append(...results.notes.map(t => el('p', { textContent: t })), el('div', { className: 'scroll' }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...body))));
 }
