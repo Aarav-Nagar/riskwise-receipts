@@ -26,23 +26,47 @@ function readTrade() {
   t.ticker = t.ticker?.toUpperCase();
   return t;
 }
-function row(c, pending) {
+let selected = 0;
+function row(c, pending, index) {
   const kind = pending ? 'reading' : c.verdict;
   const mark = el('span', { className: 'mark' }); mark.append(icon(kind), labels[kind]);
-  return el('li', { className: kind }, mark, el('div', {}, el('p', { className: 'said', textContent: c.sentence }), el('p', { className: 'why', textContent: pending ? 'Checking the wording.' : c.why })));
+  const pick = el('button', { type: 'button', className: `claim-pick${index === selected ? ' active' : ''}`, 'aria-pressed': String(index === selected), onclick: () => { selected = index; print(window.lastReceipt, window.receiptPending); } });
+  pick.append(mark, el('span', { className: 'said', textContent: c.sentence }), el('span', { className: 'open-cue', textContent: index === selected ? 'Receipt open' : 'Open receipt'}));
+  return el('li', { className: kind }, pick);
+}
+function receipt(c, f, pending) {
+  const kind = pending ? 'reading' : c.verdict, wrap = el('aside', { className: `claim-receipt ${kind}`, 'aria-live': 'polite' });
+  wrap.append(el('p', { className: 'eyebrow', textContent: 'Claim receipt' }), el('h3', { textContent: c.sentence }), el('p', { className: 'receipt-verdict', textContent: `${labels[kind]} · ${pending ? 'Wording check in progress' : c.why}` }));
+  const lines = [];
+  lines.push(`Premium: ${showFact('premium', f)} per share`);
+  lines.push(`Contracts: ${f.contracts} × 100 shares`);
+  lines.push(`Maximum loss: ${showFact('premium', f)} × 100 × ${f.contracts} = ${showFact('maxLoss', f)}`);
+  lines.push(`Break-even: ${showFact('strike', f)} ${f.side === 'call' ? '+' : '−'} ${showFact('premium', f)} = ${showFact('breakeven', f)} at expiration`);
+  if (f.spot != null) lines.push(`Stock price entered: ${showFact('spot', f)} · move to break-even: ${showFact('movePct', f)}`);
+  const details = el('div', { className: 'receipt-working' }, el('h4', { textContent: 'Trade figures and working' }), el('ul', {}, ...lines.map(x => el('li', { textContent: x }))));
+  if (c.source && window.lastReceipt?.evidence) {
+    const source = window.lastReceipt.evidence.find(e => e.id === c.source);
+    if (source) details.append(el('h4', { textContent: 'Language model compared this with' }), el('p', { className: 'evidence-quote', textContent: source.text }));
+  }
+  if (!c.numbers?.length && c.by === 'none') details.append(el('p', { className: 'receipt-limit', textContent: 'The language model is still loading, so this wording has no verdict yet.' }));
+  wrap.append(details);
+  return wrap;
 }
 function print(r, pending) {
+  window.lastReceipt = r; window.receiptPending = pending;
+  if (selected >= r.claims.length) selected = 0;
   const waiting = c => pending && c.by === 'none';
   const n = r.counts, left = r.claims.filter(waiting).length;
   const tally = `${n.supported} backed, ${n.contradicted} wrong, ${n.unsupported - left} with no source${left ? `, ${left} still reading` : ''}`;
   const f = r.facts, sums = el('dl');
   for (const [name, key] of [['Most you can lose', 'maxLoss'], ['Breakeven at expiration', 'breakeven'], ['Move needed', 'movePct'], ['Share of account', 'accountPct'], ['Days left', 'days']])
     sums.append(el('dt', { textContent: name }), el('dd', { textContent: f[key] == null ? 'Needs stock price' : showFact(key, f) }));
-  const out = [el('p', { className: 'tally', textContent: tally }), el('ul', { className: 'claims' }, ...r.claims.map(c => row(c, waiting(c)))), el('div', { className: 'sums' }, el('h3', { textContent: 'The calculator says' }), sums)];
+  const selectedClaim = r.claims[selected];
+  const out = [el('p', { className: 'tally', textContent: tally }), el('ul', { className: 'claims', 'aria-label': 'AI sentences, each with a verdict' }, ...r.claims.map((c, i) => row(c, waiting(c), i))), receipt(selectedClaim, f, waiting(selectedClaim)), el('div', { className: 'sums' }, el('h3', { textContent: 'The calculator says' }), sums)];
   const missing = showMissing(f);
   if (missing.length) out.push(el('div', { className: 'ask' }, el('h3', { textContent: 'Look these up before you decide' }), el('ul', {}, ...missing.map(m => el('li', { textContent: m })))));
   if (!pending) {
-    const copy = el('button', { type: 'button', className: 'secondary', textContent: 'Copy receipt' });
+    const copy = el('button', { type: 'button', className: 'secondary', textContent: 'Copy checked receipt' });
     copy.onclick = async () => {
       const text = [`${f.ticker} ${f.side}: ${tally}`, ...r.claims.map(c => `[${labels[c.verdict]}] ${c.sentence} (${c.why})`)].join('\n');
       try { await navigator.clipboard.writeText(text); copy.textContent = 'Receipt copied'; } catch { copy.textContent = 'Copy is blocked in this browser'; }
@@ -87,6 +111,8 @@ $('example').onchange = () => fill(+$('example').value);
 $('source').textContent = '';
 $('text').addEventListener('input', () => { $('source').textContent = ''; });
 fill(0);
+// Make the actual checker results visible before the visitor has to enter anything.
+form.requestSubmit();
 
 if (results) {
   const p = x => (100 * x).toFixed(0) + '%';

@@ -4,18 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RiskWise Receipts</title>
-<meta name="description" content="Paste an AI's explanation of an options trade and see which claims your own numbers back up.">
+<meta name="description" content="Check each sentence in an AI explanation against the trade details, in your browser.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M6 3h20v26l-4-3-3 3-3-3-3 3-3-3-4 3z' fill='%23172b4d'/><path d='m11 14 4 4 7-8' fill='none' stroke='white' stroke-width='3'/></svg>">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><a class="brand" href="./">RiskWise <b>Receipts</b></a><nav><a href="#how">How it works</a><a href="#results">Test results</a></nav></header>
+<header><a class="brand" href="./">RiskWise <b>Receipts</b></a><nav><a href="#editor">Your trade</a><a href="#results">Evidence</a></nav></header>
 <main>
   <section class="intro">
-    <h1>Your AI explained the trade. Check its receipts.</h1>
-    <p>Enter an options trade and paste what a chatbot said about it. Each sentence is checked against your numbers. Nothing you type leaves this page.</p>
+    <p class="eyebrow">A local check for confident answers</p>
+    <h1>When an AI explains a trade, ask it to show its work.</h1>
+    <p>RiskWise checks each sentence against the trade details. Numbers go through the calculator; wording goes through a small model in your browser.</p>
   </section>
-  <div class="work">
+  <section class="demo" aria-labelledby="receiptTitle">
+    <div class="demo-head"><div><p class="eyebrow">Example trade · made up for this demonstration</p><h2>One explanation. Each sentence checked.</h2></div><p class="demo-meta">The figures on the receipt come from the calculator. Select a sentence to see its working.</p></div>
+    <section class="receipt" aria-labelledby="receiptTitle"><div class="paper"><div class="paper-head"><h2 id="receiptTitle">The AI’s answer</h2><span>LIVE CHECK</span></div><p class="receipt-note">Starter example · DEMO $105 call · 2 contracts</p><div id="out"><p class="empty">Checking the example with the trade calculator…</p></div><p id="status" class="hint model-status" role="status"></p></div></section>
+  </section>
+  <section id="editor" class="editor">
+    <div class="editor-intro"><p class="eyebrow">Try your own</p><h2>Bring the trade and the answer.</h2><p>Only single-leg calls and puts. A call gives the right to buy shares; a put gives the right to sell.</p><p class="privacy">Your trade and text stay in this browser.</p></div>
     <form id="form" novalidate>
       <div class="row between"><h2>The trade</h2><label class="inline">Example <select id="example"></select></label></div>
       <div class="grid">
@@ -38,33 +44,22 @@
           <label>Ask ($)<input name="ask" type="number" min="0" step="any"></label>
           <label>Next earnings<input name="earnings" type="date"></label>
         </div>
-        <p class="hint">Leave a box empty if you don’t know. The checker will not fill it in for you.</p>
+        <p class="hint">Leave a box empty if you do not know. The checker will not fill it in for you.</p>
       </details>
-      <label class="text">What the AI said<textarea id="text" rows="9" maxlength="6000" placeholder="Paste the explanation here"></textarea></label>
-      <p id="source" class="hint"></p>
-      <p id="error" class="error" role="alert"></p>
+      <label class="text">What the AI said<textarea id="text" rows="7" maxlength="6000" placeholder="Paste the explanation here"></textarea></label>
+      <p id="source" class="hint"></p><p id="error" class="error" role="alert"></p>
       <button class="primary" id="run">Check every claim</button>
-      <p id="status" class="hint" role="status"></p>
     </form>
-    <section class="receipt" aria-labelledby="receiptTitle">
-      <div class="paper">
-        <h2 id="receiptTitle">Receipt</h2>
-        <div id="out"><p class="empty">Your checked claims will print here.</p></div>
-      </div>
-    </section>
-  </div>
-  <section id="how" class="prose">
-    <h2>How it works</h2>
-    <p>A plain calculator works out the maximum loss, breakeven, days left and share of your account. Every number in the AI’s text is matched to one of those, or to something you typed.</p>
-    <p>Wording has no number to match, so a small language model reads it. For each sentence it asks whether your trade details back it up, conflict with it, or say nothing. The model runs in your browser. The first check downloads it (about 90 MB).</p>
-    <p>The model cannot overrule the calculator, and it never writes new claims.</p>
   </section>
-  <section id="results" class="prose">
-    <h2>Test results</h2>
-    <div id="resultsBody"></div>
+  <section id="how" class="prose"><p class="eyebrow">Method</p><h2>Numbers are calculated. Wording is compared.</h2>
+    <p>A plain calculator works out the maximum loss, break-even price, days left and share of your account. Break-even is the stock price where the trade starts to make money at expiration. Every number in the AI’s text is matched to a calculated figure or something you entered.</p>
+    <p>Wording without a number goes to a small language model. It compares each sentence with the trade details. The model runs in your browser; the first check downloads about 90 MB. It cannot overrule the calculator or write claims.</p>
+  </section>
+  <section id="results" class="prose"><p class="eyebrow">Evidence and limits</p><h2>What the tests found</h2><div id="resultsBody"></div>
+    <p class="limits">The test has only 9 backed claims, so its “kept” rate is rough. The checker rejects one true sentence (“You could end up with nothing”) and missed one claim where premium was called the strike price. “No source” means the inputs do not back a claim; it may still be true. Labels and matched sentences were written by the same AI assistant that wrote the checker. They still need a human check.</p>
   </section>
 </main>
-<footer>Educational tool for single-leg long calls and puts. It does not predict prices or recommend trades. Built with AI coding tools.</footer>
+<footer><p>Educational tool for single-leg long calls and puts. This is not trading advice.</p><p>Claude Code wrote the software. OpenAI Codex models helped with this redesign. Labels still need a human check.</p></footer>
 <script type="module" src="app.js"></script>
 </body>
 </html>
