@@ -41,7 +41,7 @@ The app itself needs no build step or API key.
 
 How the test was run:
 
-- The checker was tuned on 10 trades, then frozen in commit `f46a436`. Labels were committed before the first scored run.
+- The checker was tuned on 10 trades, then frozen in commit `fc7f0e4`. Labels were committed before the first scored run.
 - Fourteen test answers were generated. The 11 that were ready when labelling began were used.
 - 65 of the 129 sentences were left out: 42 general or filler statements, 1 ambiguous one, and 22 that may have been cut short.
 - **Correction after the first run:** our script trimmed answers at the last full stop, which could be a decimal point, so "$7.49" could be saved as "$7." We now leave out every sentence ending in a whole number, whatever its label or result. Before this, the main result was 72 of 74 flagged and 11 of 12 kept.
