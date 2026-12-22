@@ -13,9 +13,9 @@ New traders ask chatbots to explain options. The answers sound sure of themselve
 1. **Calculator.** `docs/facts.js` works out the maximum loss, breakeven, move needed, days left and share of the account. It never guesses a missing input.
 2. **Number check.** `docs/checker.js` finds each number in the text, decides what it describes and compares it with the calculator. A few fixed rules catch call/put mix-ups, risk-limit claims and promises of certainty.
 3. **Language model.** Sentences without numbers go to [nli-deberta-v3-xsmall](https://huggingface.co/cross-encoder/nli-deberta-v3-xsmall). For every fact on the sheet, it scores whether that fact backs the sentence or conflicts with it.
+4. **Receipt.** `docs/receipt.js` lays out the figures behind each verdict. It never changes a verdict.
 
 The model cannot overrule the calculator, and it never writes claims. It runs in your browser, so your trade and text are not uploaded. Opening the page starts a download of about 90 MB from Hugging Face, plus the Transformers.js library from jsDelivr. Numbers are checked without waiting for it.
-4. **Receipt.** `docs/receipt.js` lays out the figures behind each verdict. It never changes a verdict.
 
 The page opens on a worked example. It also draws the profit or loss at expiration, copies a corrected explanation built only from calculated figures, and makes a share link. The link keeps the trade and text after the `#` sign, which is not sent to the site. Anyone who has the link can read them.
 
@@ -58,6 +58,7 @@ How the test was run:
 - The first test has only 9 backed claims, so its "kept" rate is rough.
 - It wrongly rejects "You could end up with nothing", which is true. This accounts for most of the 16 false alarms.
 - It can pass a sentence whose number matches the wrong fact. One test answer gave the premium as the strike price, and the checker missed it.
+- It can misread odd wording. "You pay $5" is treated as a maximum-loss claim, "1000 shares" of open interest is read as shares in the trade, and one false "unlimited gain" sentence was marked backed. We found these after the test and left the checker frozen.
 - "No source" means your inputs don't back the claim. The claim may still be true.
 - The test answers came from a small model. Stronger chatbots make fewer and subtler mistakes.
 - This is an educational tool. It does not recommend trades.
