@@ -8,6 +8,10 @@ const cap = s => s.replace(/^./, c => c.toUpperCase());
 /** The AI's figure as it wrote it, without the punctuation the number pattern can pick up. */
 export const written = n => n.raw.replace(/[\s,.]+$/, '');
 
+export const longDate = iso => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+/** The checker files payment wording under maximum loss too. Only loss wording is read as a claimed loss. */
+export const talksOfLoss = sentence => /\b(?:lose[sr]?|lost|losing|loss(?:es)?|at risk|risking)\b/i.test(sentence);
+
 export const terms = {
   premium: 'Premium: the price you pay, per share, for the option.',
   breakeven: 'Breakeven: the stock price where the trade stops losing money at expiration.',
@@ -24,9 +28,10 @@ export const terms = {
 export const decider = c => c.numbers?.find(n => n.verdict === 'contradicted') ?? c.numbers?.find(n => n.verdict === 'unsupported') ?? c.numbers?.[0];
 
 /** The checker's figure to write beside a struck one. Empty when the checker's reason does not name one clear replacement. */
-export function correction(n, f) {
+export function correction(n, f, sentence) {
   if (n.verdict !== 'contradicted' || /\$.*%/.test(n.raw)) return '';
-  if (n.kind === 'date') return f.expiration;
+  if (n.kind === 'date') { const date = /^The earnings date/.test(n.why) ? f.earnings : f.expiration; return date ? longDate(date) : ''; }
+  if (n.key === 'maxLoss' && !talksOfLoss(sentence)) return '';
   if (['days', 'weeks', 'months'].includes(n.kind)) return `${f.days} days`;
   if (!['maxLoss', 'accountPct', 'breakeven', 'strike', 'account', 'movePct', 'moveDollars', 'limitDollars', 'riskLimit'].includes(n.key) || f[n.key] == null) return '';
   return showFact(n.key, f);
@@ -97,13 +102,13 @@ export function buildReceipt(c, f, evidence, state = 'done') {
         claim(n); return;
     }
     if (n.kind === 'date') {
-      const earnings = /earnings date/i.test(c.why);
+      const earnings = /earnings date/i.test(n.why), date = earnings ? f.earnings : f.expiration;
       term('expiration'); claim(n);
-      total(earnings ? 'Earnings date you entered' : 'Expiration you entered', (earnings ? f.earnings : f.expiration) ?? 'not entered');
-      notes.push(c.why);
+      total(earnings ? 'Earnings date you entered' : 'Expiration you entered', date ? longDate(date) : 'not entered');
+      notes.push(n.why);
     } else if (['days', 'weeks', 'months'].includes(n.kind)) {
       term('expiration');
-      add('Expiration', f.expiration); add('Check date', `− ${f.asOf}`); total('Calendar days left', count(f.days)); claim(n);
+      add('Expiration', longDate(f.expiration)); add('Check date', `− ${longDate(f.asOf)}`); total('Calendar days left', count(f.days)); claim(n);
     } else if (n.kind === 'shares') {
       add('Shares in one contract', '100'); add('Contracts', `× ${f.contracts}`); total('Shares in this trade', count(f.contracts * 100)); claim(n);
     } else if (n.kind === 'contracts') {
@@ -126,7 +131,8 @@ export function buildReceipt(c, f, evidence, state = 'done') {
       const name = key ? optionalFields[key].replace(/^the /, '') : why.match(/did enter the (\w+)/)?.[1] ?? 'detail';
       const value = key ? f[key] : f[name];
       term(key === 'bid' || key === 'ask' ? 'spread' : key ?? name);
-      total(`Your ${name}`, value == null ? 'not entered' : String(value));
+      const shownAs = value == null ? 'not entered' : ['earnings', 'expiration'].includes(key ?? name) ? longDate(value) : showFact(key ?? name, f);
+      total(`Your ${name}`, shownAs);
       notes.push(why);
     }
   }
@@ -136,9 +142,11 @@ export function buildReceipt(c, f, evidence, state = 'done') {
     if (source) {
       notes.push(c.verdict === 'supported' ? 'The language model read your sentence as backed by this fact from your trade:' : 'The language model read your sentence as conflicting with this fact from your trade:');
       notes.push(`“${source.text}”`);
+      reason = ''; // the fact is already quoted above
     } else {
       notes.push(`The language model compared this sentence with ${evidence.length} facts about your trade. None of them backed it.`);
       notes.push('The facts cover the contract, the most you can lose, breakeven, time and your account, plus any market details you entered.');
+      reason = '';
     }
     notes.push('No figure was calculated for this sentence.');
   }

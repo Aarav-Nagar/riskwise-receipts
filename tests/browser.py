@@ -24,7 +24,7 @@ try:
         page.click('.claim >> nth=2'); assert '6.4%' in page.inner_text('#receipt') and page.get_attribute('.claim >> nth=2', 'aria-pressed') == 'true'
         page.focus('.claim >> nth=1'); page.keyboard.press('Enter'); assert '$108.20' in page.inner_text('#receipt')
         page.keyboard.press('Tab'); page.keyboard.press(' '); assert '6.4%' in page.inner_text('#receipt')
-        chart = page.locator('.payoff svg'); assert chart.bounding_box()['width'] > 500 and '$636.80 missing' in chart.text_content()
+        chart = page.locator('.payoff svg'); assert chart.bounding_box()['width'] > 500 and '$636.80missing' in chart.text_content()
         page.screenshot(path=str(shots / 'page-1440.png'), full_page=True)
         # the share link keeps everything after the # sign and reopens the same check
         page.context.grant_permissions(['clipboard-read', 'clipboard-write'])
@@ -44,7 +44,20 @@ try:
             page.click('.claim >> nth=2')
             assert page.evaluate("!!document.querySelector('.passage #receipt')") == (w < 700)
             if w < 700: assert page.evaluate("document.querySelector('.claim[aria-pressed=true]').nextElementSibling.id") == 'receipt'
-        page.fill('[name=premium]', '0'); page.click('#run'); assert 'greater than zero' in page.inner_text('#error') and page.get_attribute('[name=premium]', 'aria-invalid') is not None
+        # chart labels stay inside the picture and clear of each other, for calls and puts
+        for w in (1440, 390, 320):
+            page.set_viewport_size({'width': w, 'height': 844})
+            for i in ('1', '2', '3', '0'):
+                page.select_option('#example', i); page.wait_for_function(done, timeout=60000); time.sleep(0.3)
+                bad = page.evaluate("""() => { const s = document.querySelector('.payoff svg').getBoundingClientRect(), t = [...document.querySelectorAll('.payoff text')].map(e => [e.textContent, e.getBoundingClientRect()]);
+                  const out = t.filter(([, r]) => r.left < s.left - 1 || r.right > s.right + 1).map(([n]) => 'outside: ' + n);
+                  t.forEach(([a, p], i) => t.slice(i + 1).forEach(([b, q]) => { if (p.left < q.right - 1 && q.left < p.right - 1 && p.top < q.bottom - 4 && q.top < p.bottom - 4) out.push(a + ' / ' + b) })); return out }""")
+                assert not bad, (w, i, bad)
+                if w < 1440: page.locator('.payoff').screenshot(path=str(shots / f'chart-{w}-{i}.png'))
+        page.select_option('#example', '0'); page.wait_for_function(done, timeout=60000)
+        page.fill('[name=ticker]', 'KITE'); assert 'made up' in page.inner_text('#answerSource'); page.click('#run')
+        page.wait_for_function("document.getElementById('example').value === 'own'")
+        page.fill('[name=premium]', '0'); page.click('#run'); assert 'greater than zero' in page.inner_text('#error') and page.get_attribute('[name=premium]', 'aria-invalid') == 'true'
         page.fill('[name=premium]', '3'); page.fill('#text', ' '); page.click('#run'); assert 'Paste an explanation' in page.inner_text('#error')
         still = b.new_page(reduced_motion='reduce'); still.goto(url); still.wait_for_selector('.claim'); still.click('.claim >> nth=1')
         assert still.evaluate("document.getAnimations().length") == 0

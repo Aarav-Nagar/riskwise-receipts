@@ -1,7 +1,7 @@
 import { money, validateTrade } from './facts.js';
 import { checkText } from './checker.js';
 import { loadModel } from './model.js';
-import { buildReceipt, correction, decider, written } from './receipt.js';
+import { buildReceipt, correction, talksOfLoss, written } from './receipt.js';
 import { examples, results } from './data.js';
 
 const LIB = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/dist/transformers.min.js';
@@ -11,7 +11,7 @@ const numeric = ['strike', 'premium', 'contracts', 'account', 'riskLimit', 'spot
 const labels = { supported: 'Backed', contradicted: 'Wrong', unsupported: 'No source', reading: 'Reading', unchecked: 'Not checked' };
 const phone = matchMedia('(max-width: 699px)');
 const still = matchMedia('(prefers-reduced-motion: reduce)');
-let model, job = 0, selected = 0, chosen = false, shown; // shown: { result, state, trade, text }
+let model, job = 0, selected = 0, chosen = false, edited = false, shown; // shown: { result, state, trade, text }
 
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 const svg = (tag, attrs = {}, ...kids) => {
@@ -26,6 +26,7 @@ const kindOf = c => c.by === 'none' ? (shown.state === 'pending' ? 'reading' : '
 
 // ---------- the form ----------
 function setForm(trade, text) {
+  edited = false;
   for (const input of fields) { input.value = trade[input.name] ?? ''; input.removeAttribute('aria-invalid'); }
   $('text').value = text;
   $('error').textContent = '';
@@ -56,7 +57,7 @@ function sentence(c, index, f) {
   const body = el('span', { className: 'said' });
   let at = 0;
   for (const n of c.numbers ?? []) {
-    const fix = correction(n, f);
+    const fix = correction(n, f, c.sentence);
     if (!fix || n.at < at) continue;
     const text = written(n), start = c.sentence.indexOf(text, n.at);
     if (start < 0) continue;
@@ -81,14 +82,17 @@ function sentence(c, index, f) {
   return span;
 }
 
+// Figures the AI gave as a loss, and got wrong.
+const lossFigures = c => talksOfLoss(c.sentence) ? (c.numbers ?? []).filter(n => n.key === 'maxLoss' && n.verdict === 'contradicted') : [];
+
 function costliest(claims, f) {
-  const gap = c => Math.max(-1, ...(c.numbers ?? []).filter(n => n.key === 'maxLoss' && n.verdict === 'contradicted').map(n => Math.abs(f.maxLoss - n.value)));
+  const gap = c => Math.max(-1, ...lossFigures(c).map(n => Math.abs(f.maxLoss - n.value)));
   const score = c => gap(c) >= 0 ? 1e12 + gap(c) : c.verdict === 'contradicted' ? 2 : c.verdict === 'unsupported' && c.by !== 'none' ? 1 : 0;
   return claims.reduce((best, c, i) => score(c) > score(claims[best]) ? i : best, 0);
 }
 
 function lossClaim(claims, f) {
-  const all = claims.flatMap(c => c.verdict === 'contradicted' ? c.numbers ?? [] : []).filter(n => n.key === 'maxLoss' && n.verdict === 'contradicted');
+  const all = claims.filter(c => c.verdict === 'contradicted').flatMap(lossFigures);
   return all.sort((a, b) => Math.abs(f.maxLoss - b.value) - Math.abs(f.maxLoss - a.value))[0];
 }
 
@@ -134,7 +138,7 @@ function payoff() {
   const { claims, facts: f } = shown.result;
   const n = lossClaim(claims, f), said = n ? Math.abs(n.value) : null;
   const call = f.side === 'call';
-  const W = Math.max(280, Math.round(area.clientWidth || 640)), H = 300, L = 8, R = W - 8, T = 44, B = H - 52;
+  const W = Math.max(280, Math.round(area.clientWidth || 640)), H = W < 440 ? 320 : 300, L = 8, R = W - 8, T = 44, B = H - (W < 440 ? 72 : 52);
   const x0 = call ? f.strike - f.premium * 1.6 : Math.max(0, f.breakeven - f.premium), x1 = call ? f.breakeven + f.premium : f.strike + f.premium * 1.6;
   const low = Math.max(f.maxLoss, said ?? 0), high = f.maxLoss;
   const x = s => L + (s - x0) / (x1 - x0) * (R - L), y = p => T + (high - p) / (high + low) * (B - T);
@@ -149,19 +153,22 @@ function payoff() {
     svg('circle', { class: 'dot', cx: bx, cy: zero, r: 5 }),
     text('', call ? bx - 10 : bx + 10, zero - 10, `Breakeven ${money(f.breakeven)}`, call ? 'end' : 'start'),
     text('faint', W / 2, H - 6, 'Stock price on the last day, low to high', 'middle'),
-    text('faint', x(f.strike) + (call ? 8 : -8), floor + 20, `Strike ${money(f.strike)}`, call ? 'start' : 'end'));
+    text('faint', x(f.strike) + (call ? 8 : -8), floor + (W < 440 ? 40 : 20), `Strike ${money(f.strike)}`, call ? 'start' : 'end'),
+    text('faint', call ? L : R, zero - 8, '$0', call ? 'start' : 'end'));
   // Labels for the real loss sit on the flat side of the line, which is left for a call and right for a put.
   const side = call ? L : R, anchor = call ? 'start' : 'end';
-  chart.append(text('strong', side, floor + 20, `You can lose ${money(f.maxLoss)}`, anchor));
   if (said != null) {
     const claimY = y(-said), gx = call ? x(f.strike) - 24 : x(f.strike) + 24;
     chart.append(line('said', L, claimY, R, claimY));
     chart.append(text('red', call ? R : L, claimY + (claimY >= floor ? -8 : 20), `The AI said ${money(said)}`, call ? 'end' : 'start'));
     if (Math.abs(claimY - floor) > 24) {
       chart.append(line('gap', gx, claimY, gx, floor), line('gap', gx - 8, claimY, gx + 8, claimY), line('gap', gx - 8, floor, gx + 8, floor),
-        text('red', gx + (call ? -14 : 14), (claimY + floor) / 2 + 5, `${money(Math.abs(f.maxLoss - said))} ${f.maxLoss > said ? 'missing' : 'too much'}`, call ? 'end' : 'start'));
+        ...[money(Math.abs(f.maxLoss - said)), f.maxLoss > said ? 'missing' : 'too much'].map((s, i) =>
+          text('red', gx + (call ? -14 : 14), (claimY + floor) / 2 - 3 + i * 18, s, call ? 'end' : 'start')));
     }
   }
+  // Drawn last, so its outline keeps the gap line from crossing the words.
+  chart.append(text('strong', side, floor + 20, `You can lose ${money(f.maxLoss)}`, anchor));
   area.replaceChildren(el('figure', { className: 'payoff' }, el('figcaption', { textContent: 'What you make or lose on the last day' }), chart));
 }
 
@@ -243,7 +250,10 @@ async function check() {
   const id = ++job, trade = readTrade(), text = $('text').value;
   const problems = validateTrade(trade).map(explain);
   if (!text.trim()) problems.push({ key: null, message: 'Paste an explanation to check.' });
-  for (const input of fields) input.toggleAttribute('aria-invalid', problems.some(p => p.key === input.name));
+  for (const input of fields) {
+    if (problems.some(p => p.key === input.name)) input.setAttribute('aria-invalid', 'true');
+    else input.removeAttribute('aria-invalid');
+  }
   $('error').textContent = problems.map(p => p.message).join(' ');
   if (problems.length) {
     const first = fields.find(i => i.hasAttribute('aria-invalid')) ?? $('text');
@@ -296,11 +306,17 @@ function loadShared() {
 
 form.addEventListener('submit', async e => {
   e.preventDefault();
-  if (await check()) document.querySelector('.stage').scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'start' });
+  if (!await check()) return;
+  if (edited) {
+    if (!$('example').querySelector('[value=own]')) $('example').add(new Option('Your own trade', 'own'));
+    $('example').value = 'own';
+    $('answerSource').textContent = 'Your own trade and text.';
+  }
+  document.querySelector('.stage').scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'start' });
 });
-form.addEventListener('input', () => { $('answerSource').textContent = 'Your own trade and text.'; });
+form.addEventListener('input', () => { edited = true; });
 examples.forEach((e, i) => $('example').append(new Option(e.name, i)));
-$('example').onchange = () => { if ($('example').value !== 'shared') loadExample(+$('example').value); };
+$('example').onchange = () => { if (/^\d+$/.test($('example').value)) loadExample(+$('example').value); };
 $('copyCorrected').onclick = () => shown && copy(corrected(shown.result.facts), $('copyCorrected'));
 $('shareLink').onclick = () => {
   if (!shown) return;
