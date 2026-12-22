@@ -1,5 +1,5 @@
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
-const root = path.resolve('docs'), types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' };
+const root = path.resolve('docs'), types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.txt': 'text/plain' };
 const port = Number(process.env.PORT) || 4173;
 http.createServer((q, r) => {
   const file = path.join(root, decodeURIComponent(new URL(q.url, 'http://x').pathname).replace(/\/$/, '/index.html'));

@@ -4,62 +4,95 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RiskWise Receipts</title>
-<meta name="description" content="Check each sentence in an AI explanation against the trade details, in your browser.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M6 3h20v26l-4-3-3 3-3-3-3 3-3-3-4 3z' fill='%23172b4d'/><path d='m11 14 4 4 7-8' fill='none' stroke='white' stroke-width='3'/></svg>">
+<meta name="description" content="Check each sentence in an AI explanation of an options trade against the trade itself, in your browser.">
+<meta name="theme-color" content="#f6c4cf">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M6 3h20v26l-3.3-3-3.4 3-3.3-3-3.3 3-3.4-3L6 29z' fill='%232d2787'/><path d='M10 11h12M10 17h8' stroke='white' stroke-width='2.5'/></svg>">
+<link rel="preload" href="fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><a class="brand" href="./">RiskWise <b>Receipts</b></a><nav><a href="#editor">Your trade</a><a href="#results">Evidence</a></nav></header>
+<a class="skip" href="#answer">Skip to the checked answer</a>
+<header><a class="brand" href="./" translate="no">RiskWise Receipts</a><nav><a href="#editor">Check your own trade</a><a href="#results">How well it works</a></nav></header>
 <main>
   <section class="intro">
-    <p class="eyebrow">A local check for confident answers</p>
-    <h1>When an AI explains a trade, ask it to show its work.</h1>
-    <p>RiskWise checks each sentence against the trade details. Numbers go through the calculator; wording goes through a small model in your browser.</p>
+    <h1 id="headline">Check what a chatbot told you about an options trade.</h1>
+    <p id="tradeLine">Every sentence is checked against the trade itself. Choose one to see the working.</p>
   </section>
-  <section class="demo" aria-labelledby="receiptTitle">
-    <div class="demo-head"><div><p class="eyebrow">Example trade · made up for this demonstration</p><h2>One explanation. Each sentence checked.</h2></div><p class="demo-meta">The figures on the receipt come from the calculator. Select a sentence to see its working.</p></div>
-    <section class="receipt" aria-labelledby="receiptTitle"><div class="paper"><div class="paper-head"><h2 id="receiptTitle">The AI’s answer</h2><span>LIVE CHECK</span></div><p class="receipt-note">Starter example · DEMO $105 call · 2 contracts</p><div id="out"><p class="empty">Checking the example with the trade calculator…</p></div><p id="status" class="hint model-status" role="status"></p></div></section>
+  <section class="stage" aria-label="Checked answer and receipt">
+    <div class="left">
+      <article class="reply" id="answer" tabindex="-1" aria-label="The AI’s answer">
+        <div id="out"></div>
+        <p id="tally" class="tally"></p>
+        <p id="status" class="status" role="status">Checking the numbers…</p>
+        <div class="reply-foot">
+          <label class="inline">Example <select id="example"></select></label>
+          <span id="answerSource"></span>
+        </div>
+      </article>
+      <div class="actions">
+        <button type="button" class="secondary" id="copyCorrected" disabled>Copy corrected explanation</button>
+        <button type="button" class="secondary" id="shareLink" disabled>Copy share link</button>
+      </div>
+      <p id="shareNote" class="note">A share link holds your trade and the pasted text after the # sign. Anyone with the link can read them.</p>
+      <textarea id="manualCopy" rows="4" readonly hidden aria-label="Text to copy by hand"></textarea>
+      <div id="payoffArea"></div>
+    </div>
+    <aside id="receiptSlot" aria-label="Receipt for the chosen sentence"><div id="receipt" aria-live="polite"></div></aside>
   </section>
   <section id="editor" class="editor">
-    <div class="editor-intro"><p class="eyebrow">Try your own</p><h2>Bring the trade and the answer.</h2><p>Only single-leg calls and puts. A call gives the right to buy shares; a put gives the right to sell.</p><p class="privacy">Your trade and text stay in this browser.</p></div>
-    <form id="form" novalidate>
-      <div class="row between"><h2>The trade</h2><label class="inline">Example <select id="example"></select></label></div>
+    <div class="editor-intro">
+      <h2>Check your own trade</h2>
+      <p>This works for one bought call or one bought put. A call is the right to buy shares at a set price, the strike price, until a set date. A put is the right to sell them.</p>
+      <p>Nothing you type leaves your browser. A language model of about 90 MB starts downloading when the page opens. Numbers are checked without waiting for it.</p>
+    </div>
+    <form id="form" autocomplete="off" novalidate>
       <div class="grid">
-        <label>Ticker<input name="ticker" maxlength="6" autocomplete="off" required></label>
+        <label>Ticker<input name="ticker" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" required></label>
         <label>Buying a<select name="side"><option value="call">Call</option><option value="put">Put</option></select></label>
-        <label>Contracts<input name="contracts" type="number" min="1" step="1" required></label>
-        <label>Strike ($)<input name="strike" type="number" min="0" step="any" required></label>
-        <label>Premium per share ($)<input name="premium" type="number" min="0" step="any" required></label>
-        <label>Account ($)<input name="account" type="number" min="0" step="any" required></label>
+        <label>Contracts<input name="contracts" type="number" inputmode="numeric" min="1" step="1" required></label>
+        <label>Strike price ($)<input name="strike" type="number" inputmode="decimal" min="0" step="any" required></label>
+        <label>Premium per share ($)<input name="premium" type="number" inputmode="decimal" min="0" step="any" required></label>
+        <label>Account size ($)<input name="account" type="number" inputmode="decimal" min="0" step="any" required></label>
         <label>Check date<input name="asOf" type="date" required></label>
         <label>Expiration<input name="expiration" type="date" required></label>
-        <label>Risk limit (%)<input name="riskLimit" type="number" min="0" step="any"></label>
+        <label>Risk limit (%)<input name="riskLimit" type="number" inputmode="decimal" min="0" step="any"></label>
       </div>
-      <details><summary>Market details, if you have them</summary>
+      <details>
+        <summary>Optional market details</summary>
         <div class="grid">
-          <label>Stock price ($)<input name="spot" type="number" min="0" step="any"></label>
-          <label>Implied volatility (%)<input name="iv" type="number" min="0" step="any"></label>
-          <label>Open interest<input name="openInterest" type="number" min="0" step="1"></label>
-          <label>Bid ($)<input name="bid" type="number" min="0" step="any"></label>
-          <label>Ask ($)<input name="ask" type="number" min="0" step="any"></label>
-          <label>Next earnings<input name="earnings" type="date"></label>
+          <label>Stock price ($)<input name="spot" type="number" inputmode="decimal" min="0" step="any"></label>
+          <label>Implied volatility (%)<input name="iv" type="number" inputmode="decimal" min="0" step="any"></label>
+          <label>Open interest<input name="openInterest" type="number" inputmode="numeric" min="0" step="1"></label>
+          <label>Bid ($)<input name="bid" type="number" inputmode="decimal" min="0" step="any"></label>
+          <label>Ask ($)<input name="ask" type="number" inputmode="decimal" min="0" step="any"></label>
+          <label>Next earnings date<input name="earnings" type="date"></label>
         </div>
-        <p class="hint">Leave a box empty if you do not know. The checker will not fill it in for you.</p>
+        <p class="note">Leave a field empty if you do not know it. Nothing is filled in for you. Implied volatility is how large a price swing the market expects. Open interest counts contracts still open. Bid is what buyers offer and ask is what sellers want.</p>
       </details>
-      <label class="text">What the AI said<textarea id="text" rows="7" maxlength="6000" placeholder="Paste the explanation here"></textarea></label>
-      <p id="source" class="hint"></p><p id="error" class="error" role="alert"></p>
-      <button class="primary" id="run">Check every claim</button>
+      <label class="text">What the AI said<textarea id="text" name="" rows="7" maxlength="6000" placeholder="Paste the explanation here…"></textarea></label>
+      <p id="error" class="error" role="alert"></p>
+      <button class="primary" id="run">Check every sentence</button>
     </form>
   </section>
-  <section id="how" class="prose"><p class="eyebrow">Method</p><h2>Numbers are calculated. Wording is compared.</h2>
-    <p>A plain calculator works out the maximum loss, break-even price, days left and share of your account. Break-even is the stock price where the trade starts to make money at expiration. Every number in the AI’s text is matched to a calculated figure or something you entered.</p>
-    <p>Wording without a number goes to a small language model. It compares each sentence with the trade details. The model runs in your browser; the first check downloads about 90 MB. It cannot overrule the calculator or write claims.</p>
-  </section>
-  <section id="results" class="prose"><p class="eyebrow">Evidence and limits</p><h2>What the tests found</h2><div id="resultsBody"></div>
-    <p class="limits">The test has only 9 backed claims, so its “kept” rate is rough. The checker rejects one true sentence (“You could end up with nothing”) and missed one claim where premium was called the strike price. “No source” means the inputs do not back a claim; it may still be true. Labels and matched sentences were written by the same AI assistant that wrote the checker. They still need a human check.</p>
+  <section id="results" class="prose">
+    <h2>How well it works, and where it fails</h2>
+    <p>The calculator works out the figures, and every number in the answer is compared with them. A small language model reads the sentences without numbers. It cannot overrule the calculator, and it never writes claims.</p>
+    <div id="resultsBody"></div>
+    <ul class="limits">
+      <li>The first test has only 9 backed claims, so its “kept” rate is rough.</li>
+      <li>It wrongly rejects “You could end up with nothing”, which is true. This accounts for most of the 16 false alarms.</li>
+      <li>It can pass a sentence whose number matches the wrong fact. One test answer gave the premium as the strike price, and the checker missed it.</li>
+      <li>“No source” means your inputs do not back the claim. The claim may still be true.</li>
+      <li>The test answers came from a small model. Stronger chatbots make fewer and subtler mistakes.</li>
+      <li>It covers single bought calls and puts only.</li>
+    </ul>
   </section>
 </main>
-<footer><p>Educational tool for single-leg long calls and puts. This is not trading advice.</p><p>Claude Code wrote the software. OpenAI Codex models helped with this redesign. Labels still need a human check.</p></footer>
+<footer>
+  <p>An educational tool. This is not trading advice.</p>
+  <p>Claude Code wrote the software, and OpenAI Codex models helped with the redesign. The test labels still need a human check.</p>
+  <p>Fonts: Schibsted Grotesk and Sometype Mono, under the SIL Open Font License.</p>
+</footer>
 <script type="module" src="app.js"></script>
 </body>
 </html>

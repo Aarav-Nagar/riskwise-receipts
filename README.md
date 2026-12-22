@@ -1,6 +1,6 @@
 # RiskWise Receipts
 
-Paste what a chatbot told you about an options trade. RiskWise Receipts checks each sentence against the trade's own numbers and marks it **backed**, **wrong** or **no source**.
+Paste what a chatbot told you about an options trade. RiskWise Receipts checks each sentence against the trade's own numbers and marks it **backed**, **wrong** or **no source**. Choose a sentence and a receipt shows the working for that claim, step by step.
 
 ![A checked explanation](docs/screenshot.png)
 
@@ -14,7 +14,10 @@ New traders ask chatbots to explain options. The answers sound sure of themselve
 2. **Number check.** `docs/checker.js` finds each number in the text, decides what it describes and compares it with the calculator. A few fixed rules catch call/put mix-ups, risk-limit claims and promises of certainty.
 3. **Language model.** Sentences without numbers go to [nli-deberta-v3-xsmall](https://huggingface.co/cross-encoder/nli-deberta-v3-xsmall). For every fact on the sheet, it scores whether that fact backs the sentence or conflicts with it.
 
-The model cannot overrule the calculator, and it never writes claims. It runs in your browser, so your trade and text are not uploaded. The first check downloads about 90 MB from Hugging Face, plus the Transformers.js library from jsDelivr.
+The model cannot overrule the calculator, and it never writes claims. It runs in your browser, so your trade and text are not uploaded. Opening the page starts a download of about 90 MB from Hugging Face, plus the Transformers.js library from jsDelivr. Numbers are checked without waiting for it.
+4. **Receipt.** `docs/receipt.js` lays out the figures behind each verdict. It never changes a verdict.
+
+The page opens on a worked example. It also draws the profit or loss at expiration, copies a corrected explanation built only from calculated figures, and makes a share link. The link keeps the trade and text after the `#` sign, which is not sent to the site. Anyone who has the link can read them.
 
 ## Run it
 
@@ -22,6 +25,7 @@ The model cannot overrule the calculator, and it never writes claims. It runs in
 npm install
 npm start        # http://127.0.0.1:4173
 npm test
+python tests/browser.py <screenshot folder>   # needs Playwright
 npm run eval     # repeats the measurements below
 ```
 
@@ -62,6 +66,6 @@ How the test was run:
 
 Everything in this repository was made during the December 2026 event. The idea builds on [RiskWise](https://github.com/Aarav-Nagar/RiskWise), an existing options-review app that also keeps risk math separate from AI text. No RiskWise code was copied.
 
-**AI use.** Claude Code (Claude Opus 5.6) wrote the code, tests, labels and this README at Aarav Nagar's request. Qwen2.5-1.5B-Instruct wrote the test answers. DeBERTa runs inside the app.
+**AI use.** Claude Code (Claude Opus 5.6, and Claude Sonnet 5.6 for the redesign) wrote the code, tests, labels and this README at Aarav Nagar's request. OpenAI Codex models helped with the redesign. The labels still need a human check. Qwen2.5-1.5B-Instruct wrote the test answers. DeBERTa runs inside the app.
 
-**Credits.** [Transformers.js](https://github.com/huggingface/transformers.js), [nli-deberta-v3-xsmall](https://huggingface.co/cross-encoder/nli-deberta-v3-xsmall) with [Xenova's ONNX version](https://huggingface.co/Xenova/nli-deberta-v3-xsmall), and [Qwen2.5-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct), all Apache 2.0. This project is MIT licensed.
+**Credits.** [Transformers.js](https://github.com/huggingface/transformers.js), [nli-deberta-v3-xsmall](https://huggingface.co/cross-encoder/nli-deberta-v3-xsmall) with [Xenova's ONNX version](https://huggingface.co/Xenova/nli-deberta-v3-xsmall), and [Qwen2.5-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct), all Apache 2.0. The fonts are [Schibsted Grotesk](https://github.com/schibsted/schibsted-grotesk) and [Sometype Mono](https://github.com/googlefonts/sometype-mono), under the SIL Open Font License, with copies in `docs/fonts/`. This project is MIT licensed.

@@ -1,30 +1,57 @@
-"""Real-browser check: python tests/browser.py <screenshot folder>. Starts its own server."""
+"""Real-browser check: python tests/browser.py <screenshot folder>. Starts its own server (PORT, default 4194)."""
 import os, pathlib, subprocess, sys, time
 from playwright.sync_api import sync_playwright
-root = pathlib.Path(__file__).resolve().parents[1]; shots = pathlib.Path(sys.argv[1]); port = '4187'
+root = pathlib.Path(__file__).resolve().parents[1]; shots = pathlib.Path(sys.argv[1]); shots.mkdir(parents=True, exist_ok=True); port = os.environ.get('PORT', '4194')
+url = f'http://127.0.0.1:{port}/'
 server = subprocess.Popen(['node', 'serve.mjs'], cwd=root, env={**os.environ, 'PORT': port}, stdout=subprocess.DEVNULL)
+done = "/finished|could not load/.test(document.getElementById('status').textContent)"
 try:
     time.sleep(1)
     exe = pathlib.Path(os.environ['LOCALAPPDATA']) / 'ms-playwright/chromium-1255/chrome-win64/chrome.exe'
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path=str(exe) if exe.exists() else None)
-        page = b.new_page(viewport={'width': 1280, 'height': 900}); errors = []
+        page = b.new_context(viewport={'width': 1440, 'height': 900}).new_page(); errors = []
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.on('console', lambda m: errors.append(m.text) if m.type == 'error' else None)
-        page.goto(f'http://127.0.0.1:{port}/'); page.click('#run'); t = time.time()
-        page.wait_for_selector('.claims li'); print('numbers shown after', round(time.time() - t, 2), 's')
-        page.wait_for_function("/finished|could not load/.test(document.getElementById('status').textContent)", timeout=180000)
-        print(page.inner_text('#status'), round(time.time() - t, 1), 's'); print(page.inner_text('#out')[:1800])
-        page.screenshot(path=str(shots / 'receipts-1280.png'), full_page=True)
+        t = time.time(); page.goto(url)
+        page.wait_for_selector('.claim'); print('numbers shown after', round(time.time() - t, 2), 's')
+        assert page.inner_text('#headline').split() == 'The AI said you could lose $3.20. The real answer is $640.'.split()
+        assert page.inner_text('.claim >> nth=0 >> del') == '$3.20' and page.inner_text('.claim >> nth=0 >> ins') == '$640'
+        assert page.locator('#receiptSlot .paper').bounding_box()['y'] + page.locator('#receiptSlot .paper').bounding_box()['height'] <= 900
+        page.wait_for_function(done, timeout=180000)
+        print(page.inner_text('#status'), round(time.time() - t, 1), 's'); print(page.inner_text('#tally').replace('\n', ', '))
+        assert page.evaluate("[...document.fonts].filter(f => f.status === 'loaded').length") >= 2
+        page.click('.claim >> nth=2'); assert '6.4%' in page.inner_text('#receipt') and page.get_attribute('.claim >> nth=2', 'aria-pressed') == 'true'
+        page.focus('.claim >> nth=1'); page.keyboard.press('Enter'); assert '$108.20' in page.inner_text('#receipt')
+        page.keyboard.press('Tab'); page.keyboard.press(' '); assert '6.4%' in page.inner_text('#receipt')
+        chart = page.locator('.payoff svg'); assert chart.bounding_box()['width'] > 500 and '$636.80 missing' in chart.text_content()
+        page.screenshot(path=str(shots / 'page-1440.png'), full_page=True)
+        # the share link keeps everything after the # sign and reopens the same check
+        page.context.grant_permissions(['clipboard-read', 'clipboard-write'])
+        page.click('#copyCorrected'); copied = page.evaluate('navigator.clipboard.readText()'); assert '$640' in copied and '$3.20 per share' in copied
+        page.click('#shareLink'); link = page.evaluate('navigator.clipboard.readText()'); assert link.startswith(url + '#r=') and '?' not in link
+        other = page.context.new_page(); other.goto(link); other.wait_for_selector('.claim'); assert other.input_value('#example') == 'shared' and '$640' in other.inner_text('#headline'); other.close()
+        for i in ('1', '2', '3'):
+            page.select_option('#example', i); page.wait_for_function(done, timeout=60000)
+            for claim in page.locator('.claim').all():
+                claim.click(); assert page.locator('#receipt .verdict').count() == 1 and 'undefined' not in page.inner_text('#receipt')
+            assert page.evaluate('document.documentElement.scrollWidth - innerWidth') <= 0
+            page.click('.claim >> nth=0'); page.screenshot(path=str(shots / f'example-{i}.png'), full_page=True)
+        page.select_option('#example', '0'); page.wait_for_function(done, timeout=60000)
         for w in (820, 390, 320):
-            page.set_viewport_size({'width': w, 'height': 800})
+            page.set_viewport_size({'width': w, 'height': 844}); time.sleep(0.3)
             over = page.evaluate('document.documentElement.scrollWidth - innerWidth'); print(w, 'overflow', over); assert over <= 0
-            if w == 390: page.screenshot(path=str(shots / 'receipts-390.png'), full_page=True)
-        page.fill('[name=premium]', '0'); page.click('#run'); assert 'greater than zero' in page.inner_text('#error')
+            page.click('.claim >> nth=2')
+            assert page.evaluate("!!document.querySelector('.passage #receipt')") == (w < 700)
+            if w < 700: assert page.evaluate("document.querySelector('.claim[aria-pressed=true]').nextElementSibling.id") == 'receipt'
+        page.fill('[name=premium]', '0'); page.click('#run'); assert 'greater than zero' in page.inner_text('#error') and page.get_attribute('[name=premium]', 'aria-invalid') is not None
         page.fill('[name=premium]', '3'); page.fill('#text', ' '); page.click('#run'); assert 'Paste an explanation' in page.inner_text('#error')
+        still = b.new_page(reduced_motion='reduce'); still.goto(url); still.wait_for_selector('.claim'); still.click('.claim >> nth=1')
+        assert still.evaluate("document.getAnimations().length") == 0
         # model blocked: numbers must still work and wording must not be passed
-        page = b.new_page(); page.route('**/cdn.jsdelivr.net/**', lambda r: r.abort()); page.goto(f'http://127.0.0.1:{port}/'); page.click('#run')
-        page.wait_for_function("/could not load/.test(document.getElementById('status').textContent)"); assert page.locator('.reading').count() == 0
+        page = b.new_page(); page.route('**/cdn.jsdelivr.net/**', lambda r: r.abort()); page.goto(url)
+        page.wait_for_function("/could not load/.test(document.getElementById('status').textContent)")
+        assert page.locator('.claim.reading').count() == 0 and page.locator('.claim.unchecked').count() > 0 and '$640' in page.inner_text('#receipt')
         print('offline path ok; page errors:', errors); assert not errors
         b.close()
 finally: server.terminate()

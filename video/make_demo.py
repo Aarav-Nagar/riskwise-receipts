@@ -8,11 +8,11 @@ LINES = [
  "You enter the trade, then paste what the AI said. This starter example buys two call contracts from a ten thousand dollar account. Press check.",
  "The AI said the most you can lose is three dollars and twenty cents. That is the price per share. The real maximum loss is six hundred and forty dollars. It also said this is two percent of the account. It is six point four percent.",
  "Some sentences have no number, so a language model reads them. It runs in the browser, and nothing you typed is uploaded. It backs the claim that the stock must rise, and rejects the claim that time is on your side. Volatility was never entered, so that claim is marked no source.",
- "At the bottom, the calculator shows the real figures, and lists what to look up before deciding.",
+ "Choose any sentence and its receipt shows the working. The picture underneath shows the real loss next to the loss the AI claimed.",
  "Here is a real answer from a small AI model about another made-up trade. It said the most you could lose is five thousand dollars. The real figure is one thousand, three hundred and seventy seven. It also got the strike price wrong.",
  "We tested sixty four claims that the checker had not been tuned on. Fifty five had no backing in the trade details, and it flagged fifty three of them. It kept eight of the nine backed ones. Matching numbers alone flagged only twenty nine. The language model alone kept only four backed ones.",
  "It still makes mistakes. In a second test, it wrongly flagged sixteen of one hundred and fifty true sentences. The AI assistant that wrote the checker also wrote the labels, and they still need a human check. It covers single calls and puts, and it does not give trading advice.",
- "Claude Code wrote the software at Aarav Nagar's request, and this narration is computer generated. RiskWise Receipts. Check the claim before you take the trade.",
+ "Claude Code wrote the software at Aarav Nagar's request, OpenAI Codex models helped with the redesign, and this narration is computer generated. RiskWise Receipts. Check the claim before you take the trade.",
 ]
 ps = ['Add-Type -AssemblyName System.Speech', '$s = New-Object System.Speech.Synthesis.SpeechSynthesizer']
 for i, t in enumerate(LINES): ps += [f"$s.SetOutputToWaveFile('{tmp / f'{i}.wav'}')", "$s.Speak('%s')" % t.replace("'", "''")]
@@ -23,7 +23,9 @@ def length(p):
 dur = [length(tmp / f'{i}.wav') + 0.6 for i in range(len(LINES))]; print('narration', round(sum(dur), 1), 's'); assert sum(dur) < 175
 port = '4188'; server = subprocess.Popen(['node', 'serve.mjs'], cwd=root, env={**os.environ, 'PORT': port}, stdout=subprocess.DEVNULL); time.sleep(1)
 def see(page, what):
-    e = page.locator(what).first if what in ('form', '.sums', '#results') else page.locator('.claims li', has_text=what).first
+    claim = what not in ('#form', '#payoffArea', '#results')
+    e = page.locator('.claim', has_text=what).first if claim else page.locator(what)
+    if claim: e.evaluate("e => e.click()")  # choose it first, so the click does not interrupt the scroll
     e.evaluate("e => scrollTo({ top: scrollY + e.getBoundingClientRect().top - 110, behavior: 'smooth' })")
 try:
     with sync_playwright() as p:
@@ -38,11 +40,11 @@ try:
             if late > 0.3: print('late in', i, round(late, 1))
             time.sleep(max(0, -late))
         page.mouse.move(640, 400); end(0)
-        see(page, 'form'); time.sleep(dur[1] - 2.2); page.click('#run'); end(1)
+        see(page, '#form'); time.sleep(dur[1] - 2.2); page.click('#run'); end(1)
         page.wait_for_function(done, timeout=60000); see(page, 'which is $3.20'); end(2)
         see(page, 'has to go up'); end(3)
-        see(page, '.sums'); end(4)
-        page.select_option('#example', '1'); see(page, 'form'); time.sleep(1); page.click('#run'); page.wait_for_function(done, timeout=60000); see(page, 'can lose in dollars'); time.sleep(8); see(page, '$20.50'); end(5)
+        see(page, 'Your breakeven'); time.sleep(dur[4] / 2); see(page, '#payoffArea'); end(4)
+        page.select_option('#example', '1'); page.wait_for_function(done, timeout=60000); see(page, 'can lose in dollars'); time.sleep(8); see(page, '$20.50'); end(5)
         see(page, '#results'); end(6); end(7)
         page.evaluate("scrollTo({top:0,behavior:'smooth'})"); end(8); time.sleep(0.5)
         raw = page.video.path(); total = time.monotonic() - start; ctx.close()
