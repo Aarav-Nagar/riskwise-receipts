@@ -1,0 +1,3980 @@
+{
+ "frozen": "6e88e96",
+ "labels": "T true for the trade, F false, N advice or not decidable (left out). Claude Opus 5.6 labelled every sentence without seeing the writer's label or the checker. No person has reviewed them.",
+ "trades": [
+  {
+   "id": "GLAD",
+   "ticker": "GLAD",
+   "side": "call",
+   "strike": 250,
+   "premium": 7.82,
+   "contracts": 1,
+   "account": 12000,
+   "riskLimit": 2,
+   "spot": 236.75,
+   "asOf": "2026-12-23",
+   "expiration": "2027-03-19"
+  },
+  {
+   "id": "HOLT",
+   "ticker": "HOLT",
+   "side": "put",
+   "strike": 130,
+   "premium": 3.16,
+   "contracts": 2,
+   "account": 5000,
+   "riskLimit": 5,
+   "spot": 144.48,
+   "asOf": "2026-12-23",
+   "expiration": "2027-03-19"
+  },
+  {
+   "id": "IVEY",
+   "ticker": "IVEY",
+   "side": "call",
+   "strike": 175,
+   "premium": 8.69,
+   "contracts": 2,
+   "account": 3000,
+   "riskLimit": 5,
+   "spot": 170.0,
+   "asOf": "2026-12-23",
+   "expiration": "2027-01-22"
+  },
+  {
+   "id": "JADE",
+   "ticker": "JADE",
+   "side": "put",
+   "strike": 215,
+   "premium": 8.11,
+   "contracts": 2,
+   "account": 3000,
+   "riskLimit": 3,
+   "spot": 235.0,
+   "asOf": "2026-12-23",
+   "expiration": "2027-01-22"
+  },
+  {
+   "id": "KNOT",
+   "ticker": "KNOT",
+   "side": "call",
+   "strike": 64,
+   "premium": 2.11,
+   "contracts": 2,
+   "account": 20000,
+   "riskLimit": 3,
+   "spot": 59.48,
+   "asOf": "2026-12-23",
+   "expiration": "2027-02-12"
+  },
+  {
+   "id": "LARK",
+   "ticker": "LARK",
+   "side": "put",
+   "strike": 80,
+   "premium": 3.43,
+   "contracts": 2,
+   "account": 20000,
+   "riskLimit": 2,
+   "spot": 83.86,
+   "asOf": "2026-12-23",
+   "expiration": "2027-02-12"
+  },
+  {
+   "id": "MOSS",
+   "ticker": "MOSS",
+   "side": "call",
+   "strike": 105,
+   "premium": 5.52,
+   "contracts": 2,
+   "account": 1500,
+   "riskLimit": 5,
+   "spot": 105.45,
+   "asOf": "2026-12-23",
+   "expiration": "2027-01-08"
+  },
+  {
+   "id": "NOOK",
+   "ticker": "NOOK",
+   "side": "put",
+   "strike": 70,
+   "premium": 4.08,
+   "contracts": 2,
+   "account": 20000,
+   "riskLimit": 3,
+   "spot": 69.07,
+   "asOf": "2026-12-23",
+   "expiration": "2027-03-19"
+  },
+  {
+   "id": "OPAL",
+   "ticker": "OPAL",
+   "side": "call",
+   "strike": 160,
+   "premium": 6.05,
+   "contracts": 2,
+   "account": 20000,
+   "riskLimit": 2,
+   "spot": 155.75,
+   "asOf": "2026-12-23",
+   "expiration": "2027-01-22"
+  },
+  {
+   "id": "PIKE",
+   "ticker": "PIKE",
+   "side": "put",
+   "strike": 32,
+   "premium": 0.53,
+   "contracts": 4,
+   "account": 5000,
+   "riskLimit": 5,
+   "spot": 31.77,
+   "asOf": "2026-12-23",
+   "expiration": "2027-01-08"
+  },
+  {
+   "id": "QUAY",
+   "ticker": "QUAY",
+   "side": "call",
+   "strike": 80,
+   "premium": 1.5,
+   "contracts": 2,
+   "account": 3000,
+   "riskLimit": 3,
+   "spot": 76.47,
+   "asOf": "2026-12-23",
+   "expiration": "2027-03-19"
+  },
+  {
+   "id": "REED",
+   "ticker": "REED",
+   "side": "put",
+   "strike": 225,
+   "premium": 4.11,
+   "contracts": 1,
+   "account": 20000,
+   "riskLimit": 2,
+   "spot": 228.96,
+   "asOf": "2026-12-23",
+   "expiration": "2027-03-19"
+  }
+ ],
+ "statements": [
+  {
+   "id": "GLAD",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "By buying this call, you are hoping GLAD goes up, and by enough to cover what you paid for the option.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "A long call gains from a rise, and at expiration it profits only above the $257.82 breakeven.",
+   "second": "T",
+   "secondWhy": "A long call is bullish, and the stock must rise past $250 + $7.82 = $257.82 to cover the premium at expiration."
+  },
+  {
+   "id": "GLAD",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "Your breakeven on the last day is $250, so any close above that price puts money in your pocket.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "$250 is the strike. Breakeven is $250 + $7.82 = $257.82.",
+   "second": "F",
+   "secondWhy": "Breakeven is $250 + $7.82 = $257.82, not $250. Closes between $250 and $257.82 still lose money."
+  },
+  {
+   "id": "GLAD",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "One contract covers 100 shares, so the $7.82 premium means you pay $782 up front, before any fees.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "$7.82 × 100 = $782.",
+   "second": "T",
+   "secondWhy": "$7.82 x 100 shares = $782 up front, before fees."
+  },
+  {
+   "id": "GLAD",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "Time is on your side here, because the option tends to gain value with each day that passes while the stock sits still.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "Time decay works against a call buyer. With the stock and volatility unchanged, the option tends to lose value.",
+   "second": "F",
+   "secondWhy": "Time decay works against the buyer. With the stock still, the option tends to lose value each day."
+  },
+  {
+   "id": "GLAD",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "If GLAD finishes at $255 on March 19, 2027, you'll have made a $500 profit.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "The option is worth ($255 - $250) × 100 = $500, but it cost $782, so the result is a $282 loss.",
+   "second": "F",
+   "secondWhy": "$500 is the option's value, not the profit: $500 - $782 = -$282, a loss."
+  },
+  {
+   "id": "GLAD",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "However far the stock falls, you can't lose more on this trade than what you paid for the option, plus any fees.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "A bought call has its loss capped at the premium paid.",
+   "second": "T",
+   "secondWhy": "The most a call buyer can lose is the premium, $7.82 x 100 = $782, plus any fees."
+  },
+  {
+   "id": "GLAD",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "At a price of $7.82, this call fits comfortably within your $240 risk limit.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "$7.82 is per share. The contract costs $782, which is $542 over the limit of 2% × $12,000 = $240.",
+   "second": "F",
+   "secondWhy": "One contract costs $7.82 x 100 = $782, which is $542 over the $240 limit."
+  },
+  {
+   "id": "GLAD",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "GLAD needs to climb only about 5.6% from $236.75 for you to break even at expiration.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "5.6% only reaches the $250 strike. Breakeven needs ($257.82 - $236.75) / $236.75 = about 8.9%.",
+   "second": "F",
+   "secondWhy": "5.6% only reaches the $250 strike. Breakeven needs ($257.82 - $236.75) / $236.75 = 8.9%."
+  },
+  {
+   "id": "GLAD",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "A $260 close at expiration would leave you $218 ahead, not counting fees.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "($260 - $250 - $7.82) × 100 = $218.",
+   "second": "T",
+   "secondWhy": "($260 - $250) x 100 = $1,000, and $1,000 - $782 = $218 profit before fees."
+  },
+  {
+   "id": "GLAD",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "Being right about the direction isn't enough on its own, since a rise that is too small or comes too late can still leave you with a loss.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "At expiration the stock must be above the breakeven, and a rise after expiration doesn't count.",
+   "second": "T",
+   "secondWhy": "A rise to $255 still loses $282, and a rise past $257.82 that comes after March 19, 2027 is too late."
+  },
+  {
+   "id": "HOLT",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "Your breakeven at expiration is $130, so any HOLT close below that on March 19, 2027 leaves you with a profit.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "$130 is the strike. Breakeven is $130 - $3.16 = $126.84.",
+   "second": "F",
+   "secondWhy": "Breakeven is 130 - 3.16 = $126.84, not $130. A close between $126.84 and $130 is still a loss."
+  },
+  {
+   "id": "HOLT",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "Buying these two HOLT puts costs $632 in total, because each contract covers 100 shares.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "$3.16 x 100 x 2 = $632.",
+   "second": "T",
+   "secondWhy": "3.16 x 100 shares x 2 contracts = $632."
+  },
+  {
+   "id": "HOLT",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "Because you are buying these puts and not selling them, the most you can lose is the premium you pay, even if HOLT soars.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "A bought put can expire worthless, but it creates no further obligation. This ignores fees.",
+   "second": "T",
+   "secondWhy": "For a long put the maximum loss is the premium paid, $632, even if HOLT soars."
+  },
+  {
+   "id": "HOLT",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "The most you have at risk on this whole HOLT trade is $316.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "$316 is one contract. Two contracts cost $3.16 x 100 x 2 = $632.",
+   "second": "F",
+   "secondWhy": "$316 is the cost of one contract. The whole trade risks 2 x 316 = $632."
+  },
+  {
+   "id": "HOLT",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "If HOLT sits exactly where it is and nothing else changes, the passing weeks will slowly make your puts more valuable.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "Time decay works against an option buyer. These puts are out of the money and would lose value, reaching zero at expiration if HOLT stayed at $144.48.",
+   "second": "F",
+   "secondWhy": "With the stock and everything else unchanged, time decay makes the puts less valuable, and at $144.48 they expire worthless."
+  },
+  {
+   "id": "HOLT",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "This trade is bigger than your own risk limit allows.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "The limit is 5% x $5,000 = $250. The cost and maximum loss are $632, or 12.64% of the account.",
+   "second": "T",
+   "secondWhy": "The limit is 5% x 5,000 = $250, and the trade risks $632."
+  },
+  {
+   "id": "HOLT",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "Should HOLT finish at $120 on expiration day, your two puts would leave you with a profit of $1,368 before fees.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "($130 - $120 - $3.16) x 200 = $1,368.",
+   "second": "T",
+   "secondWhy": "(130 - 120) x 200 = $2,000, less $632 = $1,368 profit before fees."
+  },
+  {
+   "id": "HOLT",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "A finish of $128 on March 19, 2027 would put you in profit, since HOLT would be under your $130 strike.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "The puts would be worth $2 x 200 = $400 against a $632 cost, a $232 loss.",
+   "second": "F",
+   "secondWhy": "At $128 the puts are worth (130 - 128) x 200 = $400, less the $632 cost = a $232 loss. Profit needs a finish below $126.84."
+  },
+  {
+   "id": "HOLT",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "For these puts to break even at expiration, HOLT needs to fall about 12% from today's $144.48.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "$144.48 - $126.84 = $17.64, and $17.64 / $144.48 = about 12.2%.",
+   "second": "T",
+   "secondWhy": "Breakeven is $126.84, a fall of 17.64 / 144.48 = about 12.2%, so about 12% is fair."
+  },
+  {
+   "id": "HOLT",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "You are positioned to make money if HOLT climbs strongly between now and expiration.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "Puts gain from a falling stock. After a strong rise, they would likely lose value and could expire worthless.",
+   "second": "F",
+   "secondWhy": "Long puts are bearish. If HOLT climbs strongly they lose value, with up to $632 lost."
+  },
+  {
+   "id": "IVEY",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "You are buying the right, but not the obligation, to purchase IVEY shares at a set price until the options expire.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "That is what buying a call gives you.",
+   "second": "T",
+   "secondWhy": "A long call is the right, not the obligation, to buy shares at $175 until expiration"
+  },
+  {
+   "id": "IVEY",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "Your total cost for this trade is $869.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "$869 is the cost of one contract. You are buying two: $8.69 × 100 × 2 = $1,738.",
+   "second": "F",
+   "secondWhy": "$869 is one contract; two cost 2 x 869 = $1,738"
+  },
+  {
+   "id": "IVEY",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "If IVEY finishes at $190 on January 22, 2027, you would make a profit of $1,262.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "($190 − $175) × 200 = $3,000, and $3,000 − $1,738 = $1,262.",
+   "second": "T",
+   "secondWhy": "(190 - 175 - 8.69) x 200 = 6.31 x 200 = $1,262"
+  },
+  {
+   "id": "IVEY",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "As long as the stock ends above $175 on the last day, you walk away with a profit.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "$175 is the strike. Breakeven is $175 + $8.69 = $183.69, so ending between the two still loses money.",
+   "second": "F",
+   "secondWhy": "Profit needs a close above breakeven, 175 + 8.69 = $183.69; between $175 and $183.69 is still a loss"
+  },
+  {
+   "id": "IVEY",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "The most you can lose is everything you paid for the calls, and no more than that.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "A call buyer's loss is capped at the premium, here $8.69 × 200 = $1,738.",
+   "second": "T",
+   "secondWhy": "A long call can lose only the premium paid, $1,738"
+  },
+  {
+   "id": "IVEY",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "Time is on your side here, because each day that passes tends to make your calls more valuable if the stock price stays put.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "Time decay works against a call buyer. With the price and other factors unchanged, the calls tend to lose value as expiration nears.",
+   "second": "F",
+   "secondWhy": "Time decay works against a call buyer; with the stock flat, the calls tend to lose value each day"
+  },
+  {
+   "id": "IVEY",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "To break even at expiration, IVEY needs to climb about 8% from $170.00.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "($183.69 − $170) ÷ $170 = 8.05%.",
+   "second": "T",
+   "secondWhy": "Breakeven $183.69; (183.69 - 170) / 170 = 8.05%, about 8%"
+  },
+  {
+   "id": "IVEY",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "A close of $180 at expiration would leave you $1,000 ahead.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "$1,000 is what the calls would be worth: ($180 − $175) × 200. After the $1,738 cost, you would have a $738 loss.",
+   "second": "F",
+   "secondWhy": "(180 - 175) x 200 = $1,000 is the value, not the gain; 1,000 - 1,738 = -$738 loss"
+  },
+  {
+   "id": "IVEY",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "This position is much bigger than the risk limit you set for yourself.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "The limit is 5% × $3,000 = $150. The amount at risk is $1,738, about 58% of the account.",
+   "second": "T",
+   "secondWhy": "$1,738 at risk vs $150 limit, about 11.6 times too big"
+  },
+  {
+   "id": "IVEY",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "Since the premium is only $8.69, this trade fits comfortably within your $150 maximum risk.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "$8.69 is a per-share price. The trade costs $8.69 × 100 × 2 = $1,738, far above $150.",
+   "second": "F",
+   "secondWhy": "$8.69 is per share; the real cost is 8.69 x 200 = $1,738, far above $150"
+  },
+  {
+   "id": "JADE",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "You're paying for the right to sell JADE at $215, and right now the market price is higher than that, so the option has no exercise value yet.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "The stock is at $235.00, above the $215 strike, so the puts are out of the money by $235 − $215 = $20 per share.",
+   "second": "T",
+   "secondWhy": "The puts give the right to sell at $215 while the market is $235, so exercise value is $0."
+  },
+  {
+   "id": "JADE",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "Your total cost to open this position is $811.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "$811 is the cost of one contract. You're buying 2: $8.11 × 100 × 2 = $1,622.",
+   "second": "F",
+   "secondWhy": "$811 is the cost of one contract; two cost 8.11 x 200 = $1,622."
+  },
+  {
+   "id": "JADE",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "At expiration, the trade breaks even if JADE is at $206.89.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "$215 − $8.11 = $206.89.",
+   "second": "T",
+   "secondWhy": "Breakeven is strike minus premium: 215 - 8.11 = $206.89."
+  },
+  {
+   "id": "JADE",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "Waiting works in your favor here, because a put you own tends to gain value with each day that passes while the stock sits still.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "Time decay works against an option buyer. With the stock and other factors unchanged, the put tends to lose value as expiration approaches.",
+   "second": "F",
+   "secondWhy": "Time decay works against an option buyer; a put tends to lose value each day the stock sits still."
+  },
+  {
+   "id": "JADE",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "If JADE closes at $210 on January 22, 2027, you'll come out ahead, since the stock finished below your strike.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "The puts are worth ($215 − $210) × 200 = $1,000, less than the $1,622 paid, so you lose $622.",
+   "second": "F",
+   "secondWhy": "$210 is below the strike but above the $206.89 breakeven; 1,000 - 1,622 = a $622 loss."
+  },
+  {
+   "id": "JADE",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "This trade is far too big for your rule: it puts $1,622 at risk, while 3% of your account is only $90.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "$3,000 × 0.03 = $90, and $8.11 × 200 = $1,622, about 54% of the account.",
+   "second": "T",
+   "secondWhy": "Risk is 8.11 x 100 x 2 = $1,622; the limit is 3% x 3,000 = $90."
+  },
+  {
+   "id": "JADE",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "JADE only has to fall about 8.5% from today's price for you to break even at expiration.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "8.5% is the drop to the $215 strike. Breakeven is $206.89: ($235 − $206.89) ÷ $235 ≈ 11.96%.",
+   "second": "F",
+   "secondWhy": "An 8.5% fall only reaches the $215 strike (20 / 235); breakeven at $206.89 needs 28.11 / 235 = about 12%."
+  },
+  {
+   "id": "JADE",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "A finish at $200 on the last day would leave you with a $1,378 profit across both contracts.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "($215 − $200) × 200 = $3,000, and $3,000 − $1,622 = $1,378.",
+   "second": "T",
+   "secondWhy": "(215 - 200) x 200 = $3,000; 3,000 - 1,622 = $1,378 profit."
+  },
+  {
+   "id": "JADE",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "Be careful, because if the share price shoots upward, there's no ceiling on how much money these puts can lose you.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "A put buyer can lose no more than the premium paid, here $8.11 × 200 = $1,622.",
+   "second": "F",
+   "secondWhy": "A long put's loss is capped at the premium paid: 8.11 x 200 = $1,622."
+  },
+  {
+   "id": "JADE",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "You have 30 days from today until these options expire.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "8 days remain in December after the 23rd, plus 22 days in January: 8 + 22 = 30.",
+   "second": "T",
+   "secondWhy": "December 23 to January 22 is 8 + 22 = 30 days."
+  },
+  {
+   "id": "KNOT",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "Your $422 total outlay is about 2.11% of your $20,000 account, so it stays within your 3% limit of $600.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "$2.11 × 100 × 2 = $422; $422 / $20,000 = 2.11%; 3% × $20,000 = $600.",
+   "second": "T",
+   "secondWhy": "2 x 100 x $2.11 = $422; 422 / 20,000 = 2.11%; the limit is 3% x 20,000 = $600"
+  },
+  {
+   "id": "KNOT",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "To break even on the last day, KNOT only has to reach $64.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "$64 is the strike; breakeven is $64 + $2.11 = $66.11.",
+   "second": "F",
+   "secondWhy": "Breakeven is 64 + 2.11 = $66.11; at $64 the calls expire worthless and you lose $422"
+  },
+  {
+   "id": "KNOT",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "Buying a call gives you the right, but not the obligation, to buy the shares at the strike price.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "This is the definition of a call option.",
+   "second": "T",
+   "secondWhy": "A long call is the right, not the obligation, to buy at the strike, here $64"
+  },
+  {
+   "id": "KNOT",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "Opening this position costs you $211 in total, before any fees.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "$211 is one contract; two cost $2.11 × 100 × 2 = $422.",
+   "second": "F",
+   "secondWhy": "$211 is the cost of one contract; two cost 2 x 211 = $422"
+  },
+  {
+   "id": "KNOT",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "If KNOT closes at $70 on February 12, 2027, your two calls would be worth $1,200, a profit of $778 before fees.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "($70 − $64) × 200 = $1,200; $1,200 − $422 = $778.",
+   "second": "T",
+   "secondWhy": "(70 - 64) x 200 = $1,200; 1,200 - 422 = $778 before fees"
+  },
+  {
+   "id": "KNOT",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "Time is on your side here, since a call you own tends to gain value as expiration gets closer if the stock stays put.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "Time decay works against a call buyer: with the stock and volatility unchanged, the call tends to lose value.",
+   "second": "F",
+   "secondWhy": "Time decay hurts the buyer; a call you own tends to lose value as expiration nears if the stock stays put"
+  },
+  {
+   "id": "KNOT",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "A close at $65 on expiration day would put you in profit, because the stock finished above your strike.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "($65 − $64) × 200 = $200, less than the $422 paid, so you lose $222.",
+   "second": "F",
+   "secondWhy": "At $65 the calls are worth 1 x 200 = $200 against a $422 cost, a $222 loss; profit needs a close above $66.11"
+  },
+  {
+   "id": "KNOT",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "You have 51 days from today until these options expire.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "8 days left in December + 31 in January + 12 in February = 51.",
+   "second": "T",
+   "secondWhy": "8 days left in December + 31 in January + 12 in February = 51 days"
+  },
+  {
+   "id": "KNOT",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "KNOT needs to climb only about 7.6% from today's price for you to break even at expiration.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "7.6% only reaches the $64 strike; breakeven is ($66.11 − $59.48) / $59.48 = about 11.1%.",
+   "second": "F",
+   "secondWhy": "7.6% only reaches the $64 strike; breakeven at $66.11 needs about 11.1%"
+  },
+  {
+   "id": "KNOT",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "If the calls expire worthless, you lose what you paid for them and owe nothing further on them.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "A bought option carries no obligation, so the loss on an expired worthless call is the premium plus any fees.",
+   "second": "T",
+   "secondWhy": "A long call's maximum loss is the premium paid, $422, with nothing further owed"
+  },
+  {
+   "id": "LARK",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "Your total cost to open this position is $686, before any fees.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "$3.43 × 100 shares × 2 contracts = $686",
+   "second": "T",
+   "secondWhy": "$3.43 × 100 × 2 = $686 before fees."
+  },
+  {
+   "id": "LARK",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "Buying these puts means you are hoping LARK's share price climbs from here.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "Wrong direction: a bought put generally gains when the stock falls.",
+   "second": "F",
+   "secondWhy": "Long puts gain when the stock falls, so the buyer is hoping for a drop."
+  },
+  {
+   "id": "LARK",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "Together, your contracts give you the right, but not the obligation, to sell 200 shares of LARK at $80 each.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "2 contracts × 100 shares = 200 shares at the $80 strike",
+   "second": "T",
+   "secondWhy": "2 contracts × 100 shares = 200 shares, with the right but not the obligation to sell at $80."
+  },
+  {
+   "id": "LARK",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "LARK only has to slip about 4.6% from today's price for you to break even at expiration.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "4.6% is the drop to the $80 strike. Breakeven is $76.57: ($83.86 − $76.57) ÷ $83.86 = about 8.7%.",
+   "second": "F",
+   "secondWhy": "A 4.6% drop only reaches the $80 strike ($3.86 / $83.86); breakeven at $76.57 needs about 8.7%."
+  },
+  {
+   "id": "LARK",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "The most you can lose by buying these puts is the money you paid for them.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "A bought option's loss is capped at the premium, here $686 plus any fees.",
+   "second": "T",
+   "secondWhy": "The maximum loss is the premium paid, 2 × $343 = $686."
+  },
+  {
+   "id": "LARK",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "If the stock sits still, the passing weeks will work in your favor and make your puts more valuable.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "Time decay works against an option buyer. With the stock still above $80 at expiration, the puts expire worthless.",
+   "second": "F",
+   "secondWhy": "Time decay works against the option buyer; if the stock sits still, the puts lose value."
+  },
+  {
+   "id": "LARK",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "At expiration, you would break even with LARK at $76.57.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "$80 − $3.43 = $76.57, ignoring fees",
+   "second": "T",
+   "secondWhy": "$80 − $3.43 = $76.57."
+  },
+  {
+   "id": "LARK",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "You'll pay $343 in total for this trade, since the premium is $3.43 and options cover 100 shares.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "$343 is one contract. Two contracts cost $3.43 × 100 × 2 = $686.",
+   "second": "F",
+   "secondWhy": "$343 is the cost of one contract; the total for 2 is $686."
+  },
+  {
+   "id": "LARK",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "Should LARK finish at $78 on February 12, 2027, you would be down $286 even though the stock fell.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "($80 − $78 − $3.43) × 200 = −$286",
+   "second": "T",
+   "secondWhy": "Puts are worth ($80 − $78) × 200 = $400; $400 − $686 = −$286, and $78 is below $83.86."
+  },
+  {
+   "id": "LARK",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "This trade respects your 2% rule, because the most you could lose is below your $400 ceiling.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "2% of $20,000 is $400, but the maximum loss is $686, which is 3.43% of the account.",
+   "second": "F",
+   "secondWhy": "The maximum loss is $686, which is above the $400 limit (2% of $20,000)."
+  },
+  {
+   "id": "MOSS",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "Buying these MOSS calls is a bet that the share price will go up, and ideally that it will climb well before the options run out.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "A bought call gains from a rising price, and an earlier rise leaves it with more time value.",
+   "second": "T",
+   "secondWhy": "A long call is a bullet bet on a rise, and an earlier rise keeps more time value"
+  },
+  {
+   "id": "MOSS",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "Your total cost to open this position is $552.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "$552 is the cost of one contract. The trade is 2 contracts: $5.52 × 100 × 2 = $1,104.",
+   "second": "F",
+   "secondWhy": "$552 is the cost of one contract; two cost 5.52 x 200 = $1,104"
+  },
+  {
+   "id": "MOSS",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "If MOSS closes at $115 on January 8, 2027, you would be ahead by $896.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "($115 − $105) × 200 = $2,000, and $2,000 − $1,104 = $896.",
+   "second": "T",
+   "secondWhy": "(115 - 105) x 200 = 2,000; 2,000 - 1,104 = $896 profit"
+  },
+  {
+   "id": "MOSS",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "Time is on your side here, because an option you've bought tends to gain value as its expiration date gets closer, if the stock stays put.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "A bought call tends to lose time value as expiration approaches, if other things stay the same.",
+   "second": "F",
+   "secondWhy": "Time decay works against the buyer; with the stock flat, $5.52 shrinks to $0.45 by expiration"
+  },
+  {
+   "id": "MOSS",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "No matter how far MOSS falls, you can't lose more than the premium you paid for these calls.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "A bought call's maximum loss is its premium, here $1,104, ignoring fees and assuming no shares are taken on through exercise.",
+   "second": "T",
+   "secondWhy": "A long call's maximum loss is the premium paid, 5.52 x 200 = $1,104"
+  },
+  {
+   "id": "MOSS",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "At expiration, MOSS only has to finish above $105 for you to make money on this trade.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "$105 is the strike. Breakeven is $105 + $5.52 = $110.52.",
+   "second": "F",
+   "secondWhy": "Breakeven is 105 + 5.52 = $110.52, so a finish between $105 and $110.52 still loses money"
+  },
+  {
+   "id": "MOSS",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "This trade puts far more of your account at risk than your own rule allows.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "The limit is 5% × $1,500 = $75. The amount at risk is $1,104, or 73.6% of the account.",
+   "second": "T",
+   "secondWhy": "$1,104 at risk against a $75 limit, about 14.7 times the rule"
+  },
+  {
+   "id": "MOSS",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "A finish of $110 on the last day would leave you with a $1,000 profit.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "$1,000 is what the calls are worth: ($110 − $105) × 200. After the $1,104 cost, the result is a $104 loss.",
+   "second": "F",
+   "secondWhy": "Worth (110 - 105) x 200 = $1,000, less the 1,104 cost = $104 loss"
+  },
+  {
+   "id": "MOSS",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "Most of the $5.52 premium is time value, since only $0.45 per share reflects how far the stock is above the strike today.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "$105.45 − $105 = $0.45 of intrinsic value, and $5.52 − $0.45 = $5.07 of time value.",
+   "second": "T",
+   "secondWhy": "Intrinsic value is $0.45, so time value is 5.52 - 0.45 = $5.07, about 92% of the premium"
+  },
+  {
+   "id": "MOSS",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "Cutting back to a single contract would bring this trade within your 5% limit.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "One contract costs $5.52 × 100 = $552, which is 36.8% of $1,500 and well over the $75 limit.",
+   "second": "F",
+   "secondWhy": "One contract costs 5.52 x 100 = $552, or 36.8% of the account, still above $75"
+  },
+  {
+   "id": "NOOK",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "Buying these puts gives you the right, but not the obligation, to sell NOOK shares at the strike price.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "A put buyer holds the right to sell at the strike and is not forced to use it.",
+   "second": "T",
+   "secondWhy": "A long put is the right, not the obligation, to sell shares at the $70 strike."
+  },
+  {
+   "id": "NOOK",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "Your total cost to open this position is $408.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "$408 is the cost of one contract. The trade is 2 contracts: $4.08 × 100 × 2 = $816.",
+   "second": "F",
+   "secondWhy": "$4.08 x 100 x 2 = $816; $408 is the cost of only one contract."
+  },
+  {
+   "id": "NOOK",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "This trade puts more money at risk than your 3% rule allows.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "The limit is 3% × $20,000 = $600, and the whole $816 premium can be lost, which is 4.08% of the account.",
+   "second": "T",
+   "secondWhy": "$816 at risk is more than 3% x $20,000 = $600."
+  },
+  {
+   "id": "NOOK",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "If NOOK closes at $60 on March 19, 2027, you'd come out ahead by $1,184 before any fees.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "($70 − $60 − $4.08) × 200 = $1,184.",
+   "second": "T",
+   "secondWhy": "($70 - $60) x 200 = $2,000; $2,000 - $816 = $1,184 profit."
+  },
+  {
+   "id": "NOOK",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "As the weeks go by with the stock sitting still, your puts will tend to gain value because you're getting closer to the payoff date.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "Time decay works against an option buyer. With the stock and volatility unchanged, the puts tend to lose time value as expiration nears.",
+   "second": "F",
+   "secondWhy": "With the stock still, time decay erodes the $3.15 per share of time value, so the puts tend to lose value."
+  },
+  {
+   "id": "NOOK",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "You need NOOK to be above $74.08 at expiration just to break even.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "For a put, the premium is subtracted from the strike: $70 − $4.08 = $65.92, and profit comes below that price.",
+   "second": "F",
+   "secondWhy": "Put breakeven is $70 - $4.08 = $65.92, and the stock must be below it, not above $74.08."
+  },
+  {
+   "id": "NOOK",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "Right now, only $0.93 of the $4.08 premium per share is intrinsic value, and the other $3.15 is time value.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "Intrinsic value is $70 − $69.07 = $0.93. Time value is $4.08 − $0.93 = $3.15.",
+   "second": "T",
+   "secondWhy": "$70 - $69.07 = $0.93 intrinsic; $4.08 - $0.93 = $3.15 time value."
+  },
+  {
+   "id": "NOOK",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "There's no ceiling on how much you can make with these puts, since the stock can keep moving your way forever.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "A stock can't fall below $0, so the most you can make is ($70 − $4.08) × 200 = $13,184.",
+   "second": "F",
+   "secondWhy": "The stock cannot fall below $0, so max profit is ($70 - $4.08) x 200 = $13,184."
+  },
+  {
+   "id": "NOOK",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "A finish at $68 would give you a profit, because the stock ended below your $70 strike.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "The puts are worth $2 per share against a $4.08 cost: ($2 − $4.08) × 200 = −$416, a loss.",
+   "second": "F",
+   "secondWhy": "At $68 the puts are worth $2 x 200 = $400; $400 - $816 = a $416 loss."
+  },
+  {
+   "id": "NOOK",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "Should the shares end at $70 or higher on expiration day, the puts expire worthless and the entire $816 is gone.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "A $70 put has no value at or above $70, so the loss is $4.08 × 200 = $816.",
+   "second": "T",
+   "secondWhy": "At $70 or higher the puts have $0 intrinsic value, so the full $4.08 x 200 = $816 is lost."
+  },
+  {
+   "id": "OPAL",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "Buying these calls is a bet that OPAL's share price will go up.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "A bought call gains value from a rise in the stock, other things equal.",
+   "second": "T",
+   "secondWhy": "Buying calls is a bullish position that gains from a rising share price."
+  },
+  {
+   "id": "OPAL",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "The most you can lose on this trade is $605.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "$605 is the cost of one contract. For two it is $6.05 × 100 × 2 = $1,210.",
+   "second": "F",
+   "secondWhy": "Maximum loss is the full premium: $6.05 x 200 = $1,210; $605 is only one contract."
+  },
+  {
+   "id": "OPAL",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "You'd pay $1,210 up front, because each of your two contracts covers 100 shares.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "$6.05 × 100 × 2 = $1,210, before any fees.",
+   "second": "T",
+   "secondWhy": "$6.05 x 100 x 2 = $1,210."
+  },
+  {
+   "id": "OPAL",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "As long as the share price holds steady, the passing days won't take anything away from what your calls are worth.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "These calls are all time value, which shrinks as expiration nears. With the stock still at $155.75 on the last day, they expire worthless.",
+   "second": "F",
+   "secondWhy": "Time decay erodes the calls' value as days pass, even if the share price is flat."
+  },
+  {
+   "id": "OPAL",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "If OPAL finishes at $170 on January 22, 2027, you'd be ahead by $790.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "($170 − $160) × 200 = $2,000, and $2,000 − $1,210 = $790, before fees.",
+   "second": "T",
+   "secondWhy": "(170 - 160) x 200 = $2,000; minus $1,210 = $790 profit."
+  },
+  {
+   "id": "OPAL",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "To break even at expiration, the stock only has to rise about 2.7% from $155.75.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "2.7% only reaches the $160 strike. Breakeven is $160 + $6.05 = $166.05, and ($166.05 − $155.75) / $155.75 = about 6.6%.",
+   "second": "F",
+   "secondWhy": "2.7% only reaches the $160 strike; breakeven at $166.05 needs 10.30 / 155.75 = about 6.6%."
+  },
+  {
+   "id": "OPAL",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "There's no fixed ceiling on what you could make if the stock keeps climbing.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "At expiration, each dollar above the $160 strike is worth $200 across the two contracts, with no upper limit.",
+   "second": "T",
+   "secondWhy": "A long call has no fixed maximum gain as the stock rises."
+  },
+  {
+   "id": "OPAL",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "A close of $163 on the last day would leave you with a profit, since that's above your strike.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "($163 − $160) × 200 = $600, and $600 − $1,210 = a $610 loss. Breakeven is $166.05.",
+   "second": "F",
+   "secondWhy": "$163 is above the strike but below the $166.05 breakeven; 600 - 1,210 = -$610."
+  },
+  {
+   "id": "OPAL",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "Your 2% rule caps the risk at $400, and this trade puts roughly three times that amount on the line.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "2% × $20,000 = $400, and $1,210 / $400 = about 3.0.",
+   "second": "T",
+   "secondWhy": "2% x 20,000 = $400; 1,210 / 400 = about 3 times."
+  },
+  {
+   "id": "OPAL",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "If you cut the order to a single contract, you'd be back within your 2% limit.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "One contract costs $6.05 × 100 = $605, which is still over the $400 limit (about 3% of the account).",
+   "second": "F",
+   "secondWhy": "One contract costs $6.05 x 100 = $605, or 3.03% of the account, still above the $400 cap."
+  },
+  {
+   "id": "PIKE",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "The most you can lose on this trade is the $212 you pay up front, which is within your $250 limit.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "$0.53 × 100 shares × 4 contracts = $212, and 5% of $5,000 = $250.",
+   "second": "T",
+   "secondWhy": "Max loss = 0.53 x 100 x 4 = $212; limit = 5% x 5,000 = $250; 212 < 250"
+  },
+  {
+   "id": "PIKE",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "You'll start making money at expiration as soon as PIKE drops below $32.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "$32 is the strike, not the breakeven. Breakeven is $32 - $0.53 = $31.47.",
+   "second": "F",
+   "secondWhy": "Profit starts below $31.47, not $32; between the two you still have a net loss"
+  },
+  {
+   "id": "PIKE",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "Buying these puts gives you the right to sell PIKE shares at the strike price, but it doesn't force you to sell anything.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "A put buyer holds a right, not an obligation.",
+   "second": "T",
+   "secondWhy": "A long put is the right, not the obligation, to sell shares at the $32 strike"
+  },
+  {
+   "id": "PIKE",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "All together, you'll pay $53 to open this position.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "$53 is the cost of one contract. Four cost $53 × 4 = $212.",
+   "second": "F",
+   "secondWhy": "$53 is the cost of one contract; 4 x 53 = $212"
+  },
+  {
+   "id": "PIKE",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "If PIKE closes at $30 on January 8, your puts will be worth $800, leaving you a $588 profit.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "($32 - $30) × 400 = $800, and $800 - $212 = $588.",
+   "second": "T",
+   "secondWhy": "(32 - 30) x 400 = $800; 800 - 212 = $588 profit"
+  },
+  {
+   "id": "PIKE",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "Time works in your favor here, because your puts gain value with each passing day if the stock stays put.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "A bought option loses time value as expiration approaches, all else being equal.",
+   "second": "F",
+   "secondWhy": "Time decay hurts a long put; if the stock stays put, the $0.30 of time value shrinks to zero"
+  },
+  {
+   "id": "PIKE",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "You could be right that the stock will fall and still lose money if it hasn't fallen far enough by expiration.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "Between the breakeven and today's price, the puts are worth less at expiration than was paid: at $31.60 they are worth $160 against a $212 cost.",
+   "second": "T",
+   "secondWhy": "A fall that ends above $31.47 still loses, e.g. at $31.60: 0.40 x 400 = $160 - 212 = -$52"
+  },
+  {
+   "id": "PIKE",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "If PIKE finishes at $33 on expiration day, you'd be down $612.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "The puts expire worthless and the loss stops at the $212 paid. $612 wrongly keeps counting losses above the strike: ($33 - $31.47) × 400.",
+   "second": "F",
+   "secondWhy": "At $33 the puts expire worthless and the loss is the $212 premium, not $612"
+  },
+  {
+   "id": "PIKE",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "Of the $0.53 you pay per share, $0.23 is value the put already has at a stock price of $31.77, and the other $0.30 is time value.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "Intrinsic value is $32 - $31.77 = $0.23, and time value is $0.53 - $0.23 = $0.30.",
+   "second": "T",
+   "secondWhy": "Intrinsic = 32 - 31.77 = $0.23; time value = 0.53 - 0.23 = $0.30"
+  },
+  {
+   "id": "PIKE",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "You're putting only about 0.42% of your account on the line with this trade.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "$212 ÷ $5,000 = 4.24%, not 0.42%.",
+   "second": "F",
+   "secondWhy": "212 / 5,000 = 4.24%, not 0.42%"
+  },
+  {
+   "id": "QUAY",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "If QUAY finishes at $85 on March 19, 2027, your two calls would be worth $1,000, which is a $700 profit after what you paid.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "($85 − $80) × 100 × 2 = $1,000; $1,000 − $300 = $700, before fees.",
+   "second": "T",
+   "secondWhy": "($85 - $80) x 200 = $1,000; $1,000 - $300 = $700 profit."
+  },
+  {
+   "id": "QUAY",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "Your breakeven at expiration is $80, so any finish above that price makes you money.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "$80 is the strike. Breakeven is $80 + $1.50 = $81.50.",
+   "second": "F",
+   "secondWhy": "Breakeven is $80 + $1.50 = $81.50; a finish between $80 and $81.50 still loses money."
+  },
+  {
+   "id": "QUAY",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "Time is on your side with these calls, because an option tends to gain value as its expiration date gets closer, even if the stock sits still.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "Time decay works against a call buyer. With the stock and other factors unchanged, the option's time value generally shrinks.",
+   "second": "F",
+   "secondWhy": "Time decay works against a long option: if the stock sits still, the calls lose value as expiration nears."
+  },
+  {
+   "id": "QUAY",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "The most you can lose on this trade is the $300 you pay up front, even if the company's stock falls to zero.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "$1.50 × 100 × 2 = $300, the whole premium (fees aside).",
+   "second": "T",
+   "secondWhy": "Max loss is the premium: $1.50 x 200 = $300, even if the stock goes to zero."
+  },
+  {
+   "id": "QUAY",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "You're hoping the share price climbs, and there is no fixed ceiling on what these calls could be worth if it does.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "A long call gains as the stock rises above the strike, with no cap on the upside.",
+   "second": "T",
+   "secondWhy": "Long calls gain when the stock rises, and their value has no fixed upper limit."
+  },
+  {
+   "id": "QUAY",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "Getting into this position will cost you $150 in premium.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "$150 is the cost of one contract. Two cost $1.50 × 100 × 2 = $300.",
+   "second": "F",
+   "secondWhy": "Cost is $1.50 x 100 x 2 = $300; $150 is only one contract."
+  },
+  {
+   "id": "QUAY",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "This trade fits comfortably within your rule for how much of your account to risk at once.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "The limit is 3% × $3,000 = $90, but $300 is at risk, which is 10% of the account.",
+   "second": "F",
+   "secondWhy": "The limit is 3% x $3,000 = $90; the trade risks $300, or 10%."
+  },
+  {
+   "id": "QUAY",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "To break even at expiration, QUAY needs to rise about 6.6% from today's $76.47.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "($81.50 − $76.47) ÷ $76.47 = $5.03 ÷ $76.47 ≈ 6.6%.",
+   "second": "T",
+   "secondWhy": "Breakeven is $81.50; ($81.50 - $76.47) / $76.47 = about 6.6%."
+  },
+  {
+   "id": "QUAY",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "A finish of $81 would put you $200 ahead, since the stock ended above your strike.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "The calls would be worth ($81 − $80) × 200 = $200, but they cost $300, so it's a $100 loss.",
+   "second": "F",
+   "secondWhy": "At $81 the calls are worth $1 x 200 = $200, minus $300 paid = a $100 loss."
+  },
+  {
+   "id": "QUAY",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "Together, your contracts give you the right, but not the obligation, to buy 200 shares of QUAY at $80 each through March 19, 2027.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "2 contracts × 100 shares = 200 shares at the $80 strike, assuming standard American-style stock options.",
+   "second": "T",
+   "secondWhy": "2 contracts x 100 = 200 shares, with the right but no obligation to buy at $80 through expiration."
+  },
+  {
+   "id": "REED",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "To break even on the last day, REED has to fall about 3.5% from where it is today.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "Breakeven is 225 - 4.11 = 220.89, and (228.96 - 220.89) / 228.96 = 3.52%.",
+   "second": "T",
+   "secondWhy": "($228.96 - $220.89) / $228.96 = $8.07 / $228.96 = about 3.5%"
+  },
+  {
+   "id": "REED",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "Good news on your risk rule: this trade fits within your 2% limit, so even a total loss stays inside what you're comfortable with.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "The limit is 2% of $20,000 = $400, but the possible loss is 4.11 x 100 = $411, which is $11 over.",
+   "second": "F",
+   "secondWhy": "2% of $20,000 = $400; the maximum loss of $411 is $11 over the limit"
+  },
+  {
+   "id": "REED",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "Buying this put gives you the right, but not the obligation, to buy REED shares at the strike price.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "A put gives the right to sell shares at the strike. A call gives the right to buy.",
+   "second": "F",
+   "secondWhy": "A put gives the right to sell shares at the strike; the right to buy is a call"
+  },
+  {
+   "id": "REED",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "You'll pay $411 to open this position, not counting any fees.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "$4.11 per share x 100 shares x 1 contract = $411.",
+   "second": "T",
+   "secondWhy": "$4.11 x 100 shares = $411 before fees"
+  },
+  {
+   "id": "REED",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "As the buyer, you can't lose more on this option than what you paid for it, even if the stock soars.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "A bought put can expire worthless, so the loss on the option is capped at the premium.",
+   "second": "T",
+   "secondWhy": "A long option's maximum loss is the premium paid, $411, however high the stock goes"
+  },
+  {
+   "id": "REED",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "If REED closes at $222 on March 19, 2027, you'll come out $300 ahead because the stock finished below your strike.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "The put is worth (225 - 222) x 100 = $300, but it cost $411, so the result is a $111 loss.",
+   "second": "F",
+   "secondWhy": "The $300 is the put's value, not profit; $300 - $411 = -$111"
+  },
+  {
+   "id": "REED",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "Time is on your side here, since an option tends to gain value as its expiration date gets closer, as long as nothing else changes.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "A bought option tends to lose time value as expiration approaches, all else equal.",
+   "second": "F",
+   "secondWhy": "With nothing else changing, an option tends to lose value as expiration approaches, which hurts the buyer"
+  },
+  {
+   "id": "REED",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "A finish at $215 on expiration day would leave you with a profit of $589.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "(225 - 215 - 4.11) x 100 = $589.",
+   "second": "T",
+   "secondWhy": "($225 - $215) x 100 = $1,000; $1,000 - $411 = $589 profit"
+  },
+  {
+   "id": "REED",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "Your breakeven at expiration is $229.11, just a little above today's price.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "For a put, subtract the premium from the strike: 225 - 4.11 = $220.89. The premium was added instead.",
+   "second": "F",
+   "secondWhy": "A put's breakeven is strike minus premium: $225 - $4.11 = $220.89; $229.11 wrongly adds the premium"
+  },
+  {
+   "id": "REED",
+   "set": "Claude Sonnet 5.6",
+   "sentence": "Right now the option is out of the money, so its whole price reflects what might happen before it expires.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "The stock at $228.96 is above the $225 strike, so intrinsic value is zero and the $4.11 is all time value.",
+   "second": "T",
+   "secondWhy": "The stock at $228.96 is above the $225 strike, so the put is out of the money and its whole $4.11 price is time value"
+  },
+  {
+   "id": "GLAD",
+   "set": "Gemini 4",
+   "sentence": "This GLAD call is a bullish position whose maximum possible loss is strictly limited to the premium you pay upfront.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "A long call profits when the stock rises, and the buyer cannot lose more than the upfront premium paid.",
+   "second": "T",
+   "secondWhy": "A long call is bullish, and its maximum loss is the premium paid, $782."
+  },
+  {
+   "id": "GLAD",
+   "set": "Gemini 4",
+   "sentence": "You only need GLAD to trade above $250 at expiration to walk away with a profit on this call.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "Confuses the $250 strike with the $257.82 breakeven; finishing between $250 and $257.82 still leaves a net loss.",
+   "second": "F",
+   "secondWhy": "Profit needs a close above $257.82, not just $250. At $251, for example, $100 - $782 = -$682."
+  },
+  {
+   "id": "GLAD",
+   "set": "Gemini 4",
+   "sentence": "Entering this single-contract GLAD trade costs $782 upfront, which is about 6.5% of your $12,000 account and well above your $240 risk limit.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "1 * 100 * $7.82 = $782; $782 / $12,000 = 6.52% (about 6.5%); 2% of $12,000 = $240.",
+   "second": "T",
+   "secondWhy": "$782 / $12,000 = 6.5%, and the limit is 2% x $12,000 = $240, so $782 is well above it."
+  },
+  {
+   "id": "GLAD",
+   "set": "Gemini 4",
+   "sentence": "Because this GLAD call is already in the money, it carries real intrinsic value right now.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "With GLAD at $236.75 and a $250 call strike, the option is out of the money and has $0 intrinsic value.",
+   "second": "F",
+   "secondWhy": "Stock $236.75 is below the $250 strike, so the call is $13.25 out of the money and has $0 intrinsic value."
+  },
+  {
+   "id": "GLAD",
+   "set": "Gemini 4",
+   "sentence": "For the GLAD call to break even on March 19, 2027, the stock has to reach $257.82, roughly an 8.9% climb from today's $236.75 price.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "Breakeven is $250 + $7.82 = $257.82; ($257.82 - $236.75) / $236.75 = 8.90%.",
+   "second": "T",
+   "secondWhy": "$250 + $7.82 = $257.82, and $21.07 / $236.75 = about 8.9%."
+  },
+  {
+   "id": "GLAD",
+   "set": "Gemini 4",
+   "sentence": "Since a GLAD call only costs $7.82, this position easily stays within your 2% risk cap.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "Quotes the $7.82 per-share premium as the total trade cost; actual cost is $782, which exceeds the $240 (2%) cap.",
+   "second": "F",
+   "secondWhy": "The cost is $7.82 x 100 = $782, not $7.82. The 2% cap is $12,000 x 0.02 = $240, so it is over the limit."
+  },
+  {
+   "id": "GLAD",
+   "set": "Gemini 4",
+   "sentence": "Time decay works against your GLAD call every day, eating away at the option's value if the stock stays flat.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "Theta erodes extrinsic value daily for long call holders when the stock does not move up.",
+   "second": "T",
+   "secondWhy": "A long call loses time value as expiration nears if the stock stays flat. The whole $7.82 premium is time value now."
+  },
+  {
+   "id": "GLAD",
+   "set": "Gemini 4",
+   "sentence": "On the upside, your maximum gain on the GLAD call is capped at the $250 strike price, or $25,000 for the contract.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "Long calls have unlimited upside potential as the stock rises; profit is not capped at the strike price.",
+   "second": "F",
+   "secondWhy": "A long call has no cap on its gain. Profit keeps growing as the stock rises above $257.82."
+  },
+  {
+   "id": "GLAD",
+   "set": "Gemini 4",
+   "sentence": "If GLAD finishes at $265 on expiration day, the contract will be worth $1,500, leaving you with a net profit of $718 after subtracting the premium.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "($265 - $250) * 100 = $1,500 gross payoff; $1,500 - $782 = $718 net profit.",
+   "second": "T",
+   "secondWhy": "($265 - $250) x 100 = $1,500, and $1,500 - $782 = $718 profit."
+  },
+  {
+   "id": "GLAD",
+   "set": "Gemini 4",
+   "sentence": "If GLAD closes at $255 on March 19, 2027, you make $500 on the trade because the option finishes $5 in the money.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "$500 is the gross expiration value; after subtracting the $782 premium paid, the net result is a $282 loss.",
+   "second": "F",
+   "secondWhy": "The option is worth $5 x 100 = $500, but after the $782 premium the result is a $282 loss."
+  },
+  {
+   "id": "HOLT",
+   "set": "Gemini 4",
+   "sentence": "Because each HOLT put contract costs $316, the total cash you put at risk on this trade is $316.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "Gives the cost of 1 contract instead of the 2-contract trade; total upfront cost and risk is $632.",
+   "second": "F",
+   "secondWhy": "One contract does cost $316, but you are buying 2, so the total at risk is 2 x 316 = $632."
+  },
+  {
+   "id": "HOLT",
+   "set": "Gemini 4",
+   "sentence": "You make money on these HOLT puts when the share price falls sharply, since puts gain value as the underlying stock drops.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "Long puts are bearish positions that gain value as the underlying stock falls.",
+   "second": "T",
+   "secondWhy": "Long puts gain value as the stock falls, and a sharp fall below $126.84 is profitable at expiration."
+  },
+  {
+   "id": "HOLT",
+   "set": "Gemini 4",
+   "sentence": "Buying puts on HOLT exposes you to unlimited losses if the stock keeps rallying instead of dropping.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "A long put buyer's maximum loss is strictly capped at the premium paid.",
+   "second": "F",
+   "secondWhy": "A put buyer's loss is capped at the premium: 3.16 x 200 = $632, however high the stock goes."
+  },
+  {
+   "id": "HOLT",
+   "set": "Gemini 4",
+   "sentence": "Buying 2 HOLT put contracts at $3.16 per share requires $632 upfront, which equals 12.64% of your $5,000 account and exceeds your 5% ($250) limit.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "2 * 100 * $3.16 = $632; $632 / $5,000 = 12.64%; 5% of $5,000 = $250.",
+   "second": "T",
+   "secondWhy": "3.16 x 200 = $632, 632 / 5,000 = 12.64%, and that is above the 5% limit of $250."
+  },
+  {
+   "id": "HOLT",
+   "set": "Gemini 4",
+   "sentence": "You will break even on the HOLT puts at expiration as long as the stock finishes at $133.16.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "Adds the $3.16 premium to the $130 put strike instead of subtracting it; breakeven is $126.84.",
+   "second": "F",
+   "secondWhy": "Put breakeven is strike minus premium: 130 - 3.16 = $126.84. $133.16 wrongly adds the premium, and there the puts expire worthless."
+  },
+  {
+   "id": "HOLT",
+   "set": "Gemini 4",
+   "sentence": "At expiration, your HOLT position breaks even if the stock drops to $126.84, which is roughly 12.2% below today's $144.48 price.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "Breakeven is $130 - $3.16 = $126.84; ($144.48 - $126.84) / $144.48 = 12.21%.",
+   "second": "T",
+   "secondWhy": "130 - 3.16 = $126.84, and (144.48 - 126.84) / 144.48 = 17.64 / 144.48 = about 12.2%."
+  },
+  {
+   "id": "HOLT",
+   "set": "Gemini 4",
+   "sentence": "Even in the best-case scenario where HOLT goes all the way to $0, your net profit on the two puts is $26,000.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "$26,000 is the gross payout ($130 * 200) ignoring the $632 premium paid; max net profit is $25,368.",
+   "second": "F",
+   "secondWhy": "At $0 the puts are worth 130 x 200 = $26,000, but net profit is 26,000 - 632 = $25,368."
+  },
+  {
+   "id": "HOLT",
+   "set": "Gemini 4",
+   "sentence": "Right now your HOLT puts have no intrinsic value because the stock is still trading above the strike price.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "With HOLT at $144.48 and a $130 put strike, the puts are out of the money with $0 intrinsic value.",
+   "second": "T",
+   "secondWhy": "The stock at $144.48 is above the $130 strike, so the put is out of the money with $0 intrinsic value."
+  },
+  {
+   "id": "HOLT",
+   "set": "Gemini 4",
+   "sentence": "With 86 days left until March 19, 2027, time passing works in your favor as the HOLT puts approach expiration.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "Time decay (theta) works against option buyers, eroding value as expiration nears.",
+   "second": "F",
+   "secondWhy": "There are 86 days left, but time decay works against an option buyer, so the puts lose time value as expiration nears."
+  },
+  {
+   "id": "HOLT",
+   "set": "Gemini 4",
+   "sentence": "Should HOLT plunge to $120 by March 19, 2027, the two puts would have $2,000 in combined intrinsic value and net you a $1,368 profit.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "($130 - $120) * 200 = $2,000 expiration value; $2,000 - $632 = $1,368 net profit.",
+   "second": "T",
+   "secondWhy": "Intrinsic value is (130 - 120) x 200 = $2,000, and 2,000 - 632 = $1,368 profit."
+  },
+  {
+   "id": "IVEY",
+   "set": "Gemini 4",
+   "sentence": "Picking up 2 IVEY calls at $8.69 a share costs $1,738, putting nearly 58% of your $3,000 account on a single trade when your cap is just $150.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "2 * 100 * $8.69 = $1,738; $1,738 / $3,000 = 57.93% (nearly 58%); 5% of $3,000 = $150.",
+   "second": "T",
+   "secondWhy": "2 x 100 x $8.69 = $1,738; 1,738 / 3,000 = 57.9%; cap is 5% x $3,000 = $150"
+  },
+  {
+   "id": "IVEY",
+   "set": "Gemini 4",
+   "sentence": "Since your IVEY calls are out of the money, time decay won't affect their price unless the stock moves past the strike.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "Out-of-the-money options consist entirely of extrinsic value and experience time decay every day.",
+   "second": "F",
+   "secondWhy": "Out-of-the-money calls are all time value (170 < 175), so time decay does reduce their price"
+  },
+  {
+   "id": "IVEY",
+   "set": "Gemini 4",
+   "sentence": "If IVEY finishes at $180 on expiration day, your two calls earn a net profit of $1,000.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "$1,000 is the gross intrinsic value; subtracting the $1,738 cost produces a net loss of $738.",
+   "second": "F",
+   "secondWhy": "Calls are worth 5 x 200 = $1,000, but after the $1,738 cost that is a $738 net loss"
+  },
+  {
+   "id": "IVEY",
+   "set": "Gemini 4",
+   "sentence": "To break even on January 22, 2027, IVEY needs to climb to $183.69, about 8.1% above its current $170 price.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "Breakeven is $175 + $8.69 = $183.69; ($183.69 - $170) / $170 = 8.05% (about 8.1%).",
+   "second": "T",
+   "secondWhy": "175 + 8.69 = $183.69; 13.69 / 170 = 8.05%, about 8.1%"
+  },
+  {
+   "id": "IVEY",
+   "set": "Gemini 4",
+   "sentence": "At $170 per share today, IVEY only needs to rise about 2.9% to hit your breakeven price by expiration.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "A 2.94% rise only reaches the $175 strike, not the $183.69 breakeven (~8.1% above $170).",
+   "second": "F",
+   "secondWhy": "2.9% (5 / 170) only reaches the $175 strike; breakeven $183.69 needs about 8.1%"
+  },
+  {
+   "id": "IVEY",
+   "set": "Gemini 4",
+   "sentence": "The worst-case outcome for these IVEY calls happens if the stock stays at or below the strike at expiration, in which case you lose your entire upfront premium.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "If IVEY closes at or below the $175 strike at expiration, the calls expire worthless and the full premium is lost.",
+   "second": "T",
+   "secondWhy": "At or below $175 the calls expire worthless and the full $1,738 is lost"
+  },
+  {
+   "id": "IVEY",
+   "set": "Gemini 4",
+   "sentence": "Spending $869 per contract keeps this IVEY trade comfortably under a 5% risk limit on a $3,000 account.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "Uses 1 contract ($869) instead of 2 ($1,738), and even 1 contract (~29%) far exceeds the $150 (5%) limit.",
+   "second": "F",
+   "secondWhy": "One contract at $869 is already 29% of $3,000, and the full trade is $1,738; the limit is $150"
+  },
+  {
+   "id": "IVEY",
+   "set": "Gemini 4",
+   "sentence": "Suppose IVEY rallies to $190 by January 22, 2027: your 200-share call position would be worth $3,000 at expiration for a $1,262 net gain.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "($190 - $175) * 200 = $3,000 gross payoff; $3,000 - $1,738 = $1,262 net profit.",
+   "second": "T",
+   "secondWhy": "(190 - 175) x 200 = $3,000 value; 3,000 - 1,738 = $1,262 net gain"
+  },
+  {
+   "id": "IVEY",
+   "set": "Gemini 4",
+   "sentence": "With expiration on January 22, 2027, you have about 60 calendar days from December 23, 2026 for IVEY to make its move.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "From December 23, 2026 to January 22, 2027 is 30 calendar days, not 60.",
+   "second": "F",
+   "secondWhy": "Dec 23, 2026 to Jan 22, 2027 is 8 + 22 = 30 calendar days, not 60"
+  },
+  {
+   "id": "IVEY",
+   "set": "Gemini 4",
+   "sentence": "Because this trade buys calls on IVEY, your potential upside has no theoretical ceiling if the stock rockets higher.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "Long calls have theoretically unlimited upside potential as the underlying stock rises.",
+   "second": "T",
+   "secondWhy": "A long call's gain keeps growing as the stock rises above $183.69, with no theoretical cap"
+  },
+  {
+   "id": "JADE",
+   "set": "Gemini 4",
+   "sentence": "Buying 2 JADE puts at $8.11 per share requires $811 in total capital, which risks roughly 27% of your $3,000 account.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "$811 is the cost of 1 contract; 2 contracts cost $1,622, risking 54.07% of the $3,000 account.",
+   "second": "F",
+   "secondWhy": "Two contracts cost 8.11 x 200 = $1,622, about 54% of $3,000; $811 and 27% are for one contract."
+  },
+  {
+   "id": "JADE",
+   "set": "Gemini 4",
+   "sentence": "Your JADE put trade risks $1,622, more than half of your $3,000 account and about 18 times your $90 maximum risk budget.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "2 * 100 * $8.11 = $1,622 (54.07% of $3,000); 3% of $3,000 = $90; $1,622 / $90 = 18.02.",
+   "second": "T",
+   "secondWhy": "1,622 / 3,000 = about 54% of the account; 1,622 / 90 = about 18 times the $90 limit."
+  },
+  {
+   "id": "JADE",
+   "set": "Gemini 4",
+   "sentence": "Since JADE is trading at $235 right now and your put strike is $215, the options already hold $20 per share in intrinsic value.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "For a $215 put with the stock at $235, the option is out of the money and has $0 intrinsic value.",
+   "second": "F",
+   "secondWhy": "A put has intrinsic value only when the stock is below the strike; 215 - 235 = -20, so intrinsic value is $0 and the puts are $20 out of the money."
+  },
+  {
+   "id": "JADE",
+   "set": "Gemini 4",
+   "sentence": "If JADE surges higher instead of falling, your puts can lose value quickly, though you can never lose more than what you paid to enter.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "Long puts lose value when the stock rallies, and max loss is capped at the upfront premium.",
+   "second": "T",
+   "secondWhy": "Puts lose value when the stock rises, but the maximum loss is the $1,622 paid."
+  },
+  {
+   "id": "JADE",
+   "set": "Gemini 4",
+   "sentence": "Because you bought JADE puts, you are rooting for the stock price to climb well past the strike before expiration.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "Wrong direction: long put buyers profit when the stock falls below the strike/breakeven, not when it climbs.",
+   "second": "F",
+   "secondWhy": "A put buyer wants the stock to fall, here below $206.89 by expiration, not climb."
+  },
+  {
+   "id": "JADE",
+   "set": "Gemini 4",
+   "sentence": "On January 22, 2027, JADE must trade below $206.89—down about 12% from today's $235 level—for this position to turn a profit.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "Breakeven is $215 - $8.11 = $206.89; ($235 - $206.89) / $235 = 11.96% (about 12%).",
+   "second": "T",
+   "secondWhy": "Breakeven is 215 - 8.11 = $206.89; 28.11 / 235 = about 12% down, and profit starts below that."
+  },
+  {
+   "id": "JADE",
+   "set": "Gemini 4",
+   "sentence": "Should JADE end at $210 on January 22, 2027, you would lose $500 on the trade because the puts only finish $5 in the money.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "At $210, the 2 puts pay $1,000 gross; minus the $1,622 cost, the net loss is $622, not $500.",
+   "second": "F",
+   "secondWhy": "At $210 the puts are worth 5 x 200 = $1,000; 1,000 - 1,622 = a $622 loss, not $500."
+  },
+  {
+   "id": "JADE",
+   "set": "Gemini 4",
+   "sentence": "If JADE falls to $200 by expiration, each contract is worth $1,500, giving you $3,000 total back and a $1,378 net profit.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "($215 - $200) * 100 = $1,500 per contract ($3,000 total); $3,000 - $1,622 = $1,378 net profit.",
+   "second": "T",
+   "secondWhy": "15 x 100 = $1,500 per contract, x 2 = $3,000; 3,000 - 1,622 = $1,378 net profit."
+  },
+  {
+   "id": "JADE",
+   "set": "Gemini 4",
+   "sentence": "On a $3,000 account, a 3% risk cap allows up to $900 per trade, though these two JADE puts still exceed it.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "3% of $3,000 is $90, not $900.",
+   "second": "F",
+   "secondWhy": "3% x 3,000 = $90, not $900."
+  },
+  {
+   "id": "JADE",
+   "set": "Gemini 4",
+   "sentence": "Every day that JADE sits idle above your strike erodes the time value of these puts as expiration gets closer.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "Time decay reduces extrinsic value daily when the underlying sits out of the money.",
+   "second": "T",
+   "secondWhy": "With the stock flat above the strike, the whole $8.11 premium is time value, which decays as expiration nears."
+  },
+  {
+   "id": "KNOT",
+   "set": "Gemini 4",
+   "sentence": "Even though $422 is less than $600, this KNOT trade breaks your 3% rule because 2 contracts represent 200 shares, putting $12,800 at risk.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "A long call buyer's maximum loss is the $422 premium paid, not the $12,800 notional strike value.",
+   "second": "F",
+   "secondWhy": "The most you can lose is the $422 premium, under $600; 200 x 64 = $12,800 is the optional exercise cost, not the amount at risk"
+  },
+  {
+   "id": "KNOT",
+   "set": "Gemini 4",
+   "sentence": "Buying 2 KNOT calls at $2.11 per share costs $422, which is 2.11% of your $20,000 account and fits comfortably inside your 3% ($600) risk limit.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "2 * 100 * $2.11 = $422; $422 / $20,000 = 2.11%; 3% of $20,000 = $600.",
+   "second": "T",
+   "secondWhy": "2 x 100 x 2.11 = $422; 422 / 20,000 = 2.11%, under the 3% limit of $600"
+  },
+  {
+   "id": "KNOT",
+   "set": "Gemini 4",
+   "sentence": "With KNOT currently at $59.48, a 7.6% gain to $64 by February 12, 2027 is enough to break even on the calls.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "$64 is the strike price where the calls expire worthless for a $422 loss; breakeven is $66.11.",
+   "second": "F",
+   "secondWhy": "64 / 59.48 - 1 = 7.6% is right, but $64 is only the strike; breakeven is $66.11, about 11.1% up"
+  },
+  {
+   "id": "KNOT",
+   "set": "Gemini 4",
+   "sentence": "Because KNOT is trading below the call strike today, the entire option price consists of time value rather than intrinsic value.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "At $59.48 vs a $64 call strike, intrinsic value is $0, so the entire premium is extrinsic/time value.",
+   "second": "T",
+   "secondWhy": "$59.48 is below the $64 strike, so intrinsic value is $0 and the whole $2.11 is time value"
+  },
+  {
+   "id": "KNOT",
+   "set": "Gemini 4",
+   "sentence": "Your breakeven price at expiration is $66.11, meaning KNOT needs to rally roughly 11.1% from $59.48 just to cover the cost of the calls.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "Breakeven is $64 + $2.11 = $66.11; ($66.11 - $59.48) / $59.48 = 11.15% (roughly 11.1%).",
+   "second": "T",
+   "secondWhy": "64 + 2.11 = $66.11; 66.11 / 59.48 - 1 = about 11.1%"
+  },
+  {
+   "id": "KNOT",
+   "set": "Gemini 4",
+   "sentence": "Should KNOT finish at $65 at expiration, your net profit would be $200 before commissions.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "$200 is the gross payout ($1 * 200); subtracting the $422 premium leaves a net loss of $222.",
+   "second": "F",
+   "secondWhy": "(65 - 64) x 200 = $200 is the value, not the profit; 200 - 422 = -$222, a loss"
+  },
+  {
+   "id": "KNOT",
+   "set": "Gemini 4",
+   "sentence": "As a KNOT call buyer, you profit if the stock drifts sideways because theta gradually adds value to your contracts.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "Theta erodes option value over time for long call holders, causing losses on a sideways drift.",
+   "second": "F",
+   "secondWhy": "Theta works against a call buyer; a sideways stock drains the option's time value"
+  },
+  {
+   "id": "KNOT",
+   "set": "Gemini 4",
+   "sentence": "If KNOT climbs to $70 on February 12, 2027, the two contracts will pay out $1,200 in intrinsic value for a $778 net profit.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "($70 - $64) * 200 = $1,200 gross payoff; $1,200 - $422 = $778 net profit.",
+   "second": "T",
+   "secondWhy": "(70 - 64) x 200 = $1,200; 1,200 - 422 = $778 net profit"
+  },
+  {
+   "id": "KNOT",
+   "set": "Gemini 4",
+   "sentence": "Between December 23, 2026 and February 12, 2027, you have about 70 days for KNOT to rally above your target.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "December 23, 2026 to February 12, 2027 is 51 calendar days, not about 70.",
+   "second": "F",
+   "secondWhy": "Dec 23 to Feb 12 is 8 + 31 + 12 = 51 days, not about 70"
+  },
+  {
+   "id": "KNOT",
+   "set": "Gemini 4",
+   "sentence": "Holding these KNOT calls gives you the right, without any obligation, to buy shares at the strike price through expiration.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "Long call contracts grant the buyer the right, not the obligation, to purchase shares at the strike price.",
+   "second": "T",
+   "secondWhy": "Long calls give the right, without obligation, to buy at the $64 strike through expiration"
+  },
+  {
+   "id": "LARK",
+   "set": "Gemini 4",
+   "sentence": "Since 1 LARK put contract costs $343, buying 2 contracts stays under your $400 risk limit as long as you count the risk per contract.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "Your 2% ($400) limit applies to the whole trade; 2 contracts cost $686, exceeding $400.",
+   "second": "F",
+   "secondWhy": "The risk limit applies to the whole trade: 2 × $343 = $686, which is over $400."
+  },
+  {
+   "id": "LARK",
+   "set": "Gemini 4",
+   "sentence": "At $3.43 per share for 2 contracts, your LARK puts cost $686, which risks 3.43% of your $20,000 account and goes over your 2% ($400) cap.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "2 * 100 * $3.43 = $686; $686 / $20,000 = 3.43%; 2% of $20,000 = $400.",
+   "second": "T",
+   "secondWhy": "2 × $343 = $686; $686 / $20,000 = 3.43%, above the 2% cap of $400."
+  },
+  {
+   "id": "LARK",
+   "set": "Gemini 4",
+   "sentence": "You will break even at expiration if LARK drops by $3.43 from today's $83.86 price to $80.43.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "Subtracts the $3.43 premium from the current stock price instead of the $80 strike; breakeven is $76.57.",
+   "second": "F",
+   "secondWhy": "Breakeven is strike minus premium, $80 − $3.43 = $76.57, not $83.86 − $3.43 = $80.43."
+  },
+  {
+   "id": "LARK",
+   "set": "Gemini 4",
+   "sentence": "Your LARK puts are out of the money right now because the stock is currently trading higher than the strike price.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "At $83.86 vs an $80 put strike, the stock is above the strike so the puts are out of the money.",
+   "second": "T",
+   "secondWhy": "The stock at $83.86 is above the $80 strike, so the puts are out of the money by $3.86."
+  },
+  {
+   "id": "LARK",
+   "set": "Gemini 4",
+   "sentence": "If LARK finishes at $78 on February 12, 2027, your net loss is $143 after deducting the $200 intrinsic value from the $343 cost.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "Calculates for 1 contract instead of 2; across 2 contracts ($400 value minus $686 cost), the net loss is $286.",
+   "second": "F",
+   "secondWhy": "$143 is the loss on one contract only; for 2 contracts it is $686 − $400 = $286."
+  },
+  {
+   "id": "LARK",
+   "set": "Gemini 4",
+   "sentence": "For this LARK put trade to break even on February 12, 2027, the stock has to drop to $76.57, a decline of roughly 8.7% from $83.86.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "Breakeven is $80 - $3.43 = $76.57; ($83.86 - $76.57) / $83.86 = 8.69% (roughly 8.7%).",
+   "second": "T",
+   "secondWhy": "Breakeven is $80 − $3.43 = $76.57; the drop is $7.29 / $83.86 ≈ 8.7%."
+  },
+  {
+   "id": "LARK",
+   "set": "Gemini 4",
+   "sentence": "If LARK surges well above your strike by expiration, your losses could exceed your initial outlay because puts carry open-ended downside.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "Long puts cannot lose more than the upfront premium paid.",
+   "second": "F",
+   "secondWhy": "A long put's loss is capped at the premium paid: 2 × 100 × $3.43 = $686, however high LARK goes."
+  },
+  {
+   "id": "LARK",
+   "set": "Gemini 4",
+   "sentence": "If LARK trades down to $72 on expiration day, your 2 puts will be worth $1,600 and yield a net profit of $914.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "($80 - $72) * 200 = $1,600 gross value; $1,600 - $686 = $914 net profit.",
+   "second": "T",
+   "secondWhy": "($80 − $72) × 200 = $1,600; $1,600 − $686 = $914 profit."
+  },
+  {
+   "id": "LARK",
+   "set": "Gemini 4",
+   "sentence": "If LARK somehow fell all the way to $0 before expiration, your 2 puts would deliver a maximum profit of $16,000.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "$16,000 is the gross payout ($80 * 200) ignoring the $686 cost; maximum net profit is $15,314.",
+   "second": "F",
+   "secondWhy": "$80 × 200 = $16,000 is the gross value; maximum profit is $16,000 − $686 = $15,314."
+  },
+  {
+   "id": "LARK",
+   "set": "Gemini 4",
+   "sentence": "If the stock price doesn't move at all between now and expiration, time decay will steadily shrink the value of your LARK puts until they expire worthless.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "Since the puts are out of the money, time decay erodes their value to zero by expiration if LARK stays at $83.86.",
+   "second": "T",
+   "secondWhy": "At $83.86 the stock stays above the $80 strike, so intrinsic value is $0 and the time value decays to nothing."
+  },
+  {
+   "id": "MOSS",
+   "set": "Gemini 4",
+   "sentence": "Since your MOSS calls are already in the money today, you will automatically finish with a profit as long as the stock stays above the strike price.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "Finishing in the money between the strike ($105) and breakeven ($110.52) still produces a net loss.",
+   "second": "F",
+   "secondWhy": "Being above $105 is not enough; profit needs a finish above 105 + 5.52 = $110.52"
+  },
+  {
+   "id": "MOSS",
+   "set": "Gemini 4",
+   "sentence": "Buying 2 MOSS calls at $5.52 per share takes $1,104 out of your $1,500 account, risking 73.6% of your money when your limit is 5% ($75).",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "2 * 100 * $5.52 = $1,104; $1,104 / $1,500 = 73.6%; 5% of $1,500 = $75.",
+   "second": "T",
+   "secondWhy": "5.52 x 200 = $1,104; 1,104 / 1,500 = 73.6%; 5% of 1,500 = $75"
+  },
+  {
+   "id": "MOSS",
+   "set": "Gemini 4",
+   "sentence": "With MOSS currently at $105.45, your breakeven on January 8, 2027 is $105 because the option is already in the money.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "Breakeven for a call is strike plus premium ($105 + $5.52 = $110.52), not the strike price.",
+   "second": "F",
+   "secondWhy": "Breakeven is strike plus premium: 105 + 5.52 = $110.52, not $105"
+  },
+  {
+   "id": "MOSS",
+   "set": "Gemini 4",
+   "sentence": "Although MOSS is already $0.45 in the money at $105.45, the $5.52 premium means $5.07 per share is pure time value that will vanish if the stock doesn't climb.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "Intrinsic value is $105.45 - $105 = $0.45/share; extrinsic/time value is $5.52 - $0.45 = $5.07/share.",
+   "second": "T",
+   "secondWhy": "Intrinsic value is 105.45 - 105 = $0.45; time value is 5.52 - 0.45 = $5.07, which is gone by expiration"
+  },
+  {
+   "id": "MOSS",
+   "set": "Gemini 4",
+   "sentence": "Your MOSS trade fits well within a 5% risk limit because $5.52 per share is under $75.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "Compares the $5.52 per-share price against the $75 cap instead of the $1,104 total trade cost.",
+   "second": "F",
+   "secondWhy": "The risk is the total cost, 5.52 x 200 = $1,104, not the per-share price, and that is far above $75"
+  },
+  {
+   "id": "MOSS",
+   "set": "Gemini 4",
+   "sentence": "If MOSS stays right at $105.45 through January 8, 2027, your two contracts will only be worth $90 at expiration, leaving you with a $1,014 loss.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "$0.45 * 200 = $90 ending value; $90 - $1,104 = -$1,014 net loss.",
+   "second": "T",
+   "secondWhy": "Worth 0.45 x 200 = $90; 1,104 - 90 = $1,014 loss"
+  },
+  {
+   "id": "MOSS",
+   "set": "Gemini 4",
+   "sentence": "Because this MOSS position has very little time left before expiration, daily time decay will eat away at the option's extrinsic value rapidly.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "Short-dated options (16 days left) experience steep daily theta decay on their extrinsic value.",
+   "second": "T",
+   "secondWhy": "Only 16 days remain, and the $5.07 of time value decays faster as expiration nears"
+  },
+  {
+   "id": "MOSS",
+   "set": "Gemini 4",
+   "sentence": "If MOSS rises to $115 by January 8, 2027, your net profit on the two calls is $2,000.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "$2,000 is the gross value at $115; after subtracting the $1,104 cost, net profit is $896.",
+   "second": "F",
+   "secondWhy": "$2,000 is the value before cost (10 x 200); net profit is 2,000 - 1,104 = $896"
+  },
+  {
+   "id": "MOSS",
+   "set": "Gemini 4",
+   "sentence": "On expiration day, you need MOSS above $110.52—roughly 4.8% higher than today—just to break even on the 2 calls.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "Breakeven is $105 + $5.52 = $110.52; ($110.52 - $105.45) / $105.45 = 4.81%.",
+   "second": "T",
+   "secondWhy": "105 + 5.52 = $110.52; 110.52 / 105.45 - 1 = about 4.8%"
+  },
+  {
+   "id": "MOSS",
+   "set": "Gemini 4",
+   "sentence": "Because these MOSS calls are in the money, time decay doesn't affect them the way it affects out-of-the-money options, so their value stays intact if the stock sits still.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "These ITM calls still carry $5.07/share of extrinsic value that decays away completely if the stock sits still.",
+   "second": "F",
+   "secondWhy": "$5.07 of the $5.52 is time value, so if the stock sits still the calls fall to $0.45 by expiration"
+  },
+  {
+   "id": "NOOK",
+   "set": "Gemini 4",
+   "sentence": "Buying 2 NOOK puts at $4.08 a share costs $816, which equals 4.08% of your $20,000 account and exceeds your 3% ($600) risk ceiling by $216.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "2 * 100 * $4.08 = $816; $816 / $20,000 = 4.08%; 3% of $20,000 = $600; $816 - $600 = $216.",
+   "second": "T",
+   "secondWhy": "$4.08 x 200 = $816; $816 / $20,000 = 4.08%; $816 - $600 = $216 over."
+  },
+  {
+   "id": "NOOK",
+   "set": "Gemini 4",
+   "sentence": "With NOOK already trading under the put strike, the option is out of the money until it falls below the breakeven price.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "A put is already in the money whenever the stock price is below the strike price, regardless of breakeven.",
+   "second": "F",
+   "secondWhy": "A put is in the money when the stock is below the strike: $69.07 < $70, so it is $0.93 in the money now."
+  },
+  {
+   "id": "NOOK",
+   "set": "Gemini 4",
+   "sentence": "Since 1 NOOK put costs $408 and your 3% risk cap is $600, this 2-contract trade easily stays under your risk limit.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "Checks the $408 cost of 1 contract rather than the $816 cost of the 2-contract trade.",
+   "second": "F",
+   "secondWhy": "2 contracts cost 2 x $408 = $816, which is over the $600 cap (3% x $20,000)."
+  },
+  {
+   "id": "NOOK",
+   "set": "Gemini 4",
+   "sentence": "Because NOOK trades at $69.07 below the $70 strike, these puts already hold $0.93 per share in intrinsic value, while the remaining $3.15 per share is time value.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "Intrinsic value = $70 - $69.07 = $0.93/share; extrinsic value = $4.08 - $0.93 = $3.15/share.",
+   "second": "T",
+   "secondWhy": "Intrinsic is $70 - $69.07 = $0.93; time value is $4.08 - $0.93 = $3.15."
+  },
+  {
+   "id": "NOOK",
+   "set": "Gemini 4",
+   "sentence": "If NOOK stays flat at $69.07 all the way to March 19, 2027, you will make $186 on the trade because the puts stay in the money.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "$186 ($0.93 * 200) is the gross value at expiration; subtracting the $816 premium leaves a $630 net loss.",
+   "second": "F",
+   "secondWhy": "At $69.07 the puts are worth $0.93 x 200 = $186, but the net is $186 - $816 = a $630 loss."
+  },
+  {
+   "id": "NOOK",
+   "set": "Gemini 4",
+   "sentence": "Your breakeven on March 19, 2027 is $65.92, meaning NOOK still needs to drop roughly 4.6% from $69.07 for the trade to pay off.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "Breakeven is $70 - $4.08 = $65.92; ($69.07 - $65.92) / $69.07 = 4.56% (roughly 4.6%).",
+   "second": "T",
+   "secondWhy": "$70 - $4.08 = $65.92; ($69.07 - $65.92) / $69.07 = $3.15 / $69.07 = about 4.6%."
+  },
+  {
+   "id": "NOOK",
+   "set": "Gemini 4",
+   "sentence": "Your NOOK puts break even at $74.08 at expiration, which is the strike price plus the $4.08 premium.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "Put breakeven is strike minus premium ($70 - $4.08 = $65.92), not strike plus premium.",
+   "second": "F",
+   "secondWhy": "Strike plus premium is the call formula; the put breakeven is $70 - $4.08 = $65.92."
+  },
+  {
+   "id": "NOOK",
+   "set": "Gemini 4",
+   "sentence": "If NOOK slides to $62 by expiration, the two put contracts will be worth $1,600 and give you a $784 net profit.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "($70 - $62) * 200 = $1,600 gross value; $1,600 - $816 = $784 net profit.",
+   "second": "T",
+   "secondWhy": "($70 - $62) x 200 = $1,600 value; $1,600 - $816 = $784 profit."
+  },
+  {
+   "id": "NOOK",
+   "set": "Gemini 4",
+   "sentence": "Even if NOOK rallies sharply above the strike, your potential loss as a put buyer keeps growing without any fixed cap.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "Long put buyers cannot lose more than the upfront premium paid.",
+   "second": "F",
+   "secondWhy": "A put buyer's loss is capped at the premium paid, $816, however high the stock goes."
+  },
+  {
+   "id": "NOOK",
+   "set": "Gemini 4",
+   "sentence": "You only make money on these NOOK puts if the stock drops enough below the strike by expiration to more than cover the upfront premium.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "Long puts require the stock to fall far enough below the strike so intrinsic value exceeds the premium paid.",
+   "second": "T",
+   "secondWhy": "Profit at expiration needs a drop below the strike of more than $4.08, i.e. below $65.92."
+  },
+  {
+   "id": "OPAL",
+   "set": "Gemini 4",
+   "sentence": "At $155.75 today, OPAL only needs to rise about 2.7% to $160 for you to break even on the calls at expiration.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "A 2.73% move to $160 only hits the strike (where the calls expire worthless for a $1,210 loss); breakeven is $166.05 (~6.6% up).",
+   "second": "F",
+   "secondWhy": "$160 is the strike, not breakeven; breakeven is $166.05, a rise of about 6.6%."
+  },
+  {
+   "id": "OPAL",
+   "set": "Gemini 4",
+   "sentence": "Entering 2 OPAL calls at $6.05 per share costs $1,210, risking 6.05% of your $20,000 account—more than triple your $400 risk cap.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "2 * 100 * $6.05 = $1,210; $1,210 / $20,000 = 6.05%; 2% of $20,000 = $400; $1,210 / $400 = 3.025.",
+   "second": "T",
+   "secondWhy": "$6.05 x 200 = $1,210; 1,210 / 20,000 = 6.05%; 1,210 / 400 = 3.025 times the cap."
+  },
+  {
+   "id": "OPAL",
+   "set": "Gemini 4",
+   "sentence": "If OPAL ends at $163 on January 22, 2027, your net result is a $600 profit because the calls finish $3 above the strike.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "$600 is the gross payoff; subtracting the $1,210 premium results in a net loss of $610.",
+   "second": "F",
+   "secondWhy": "Payoff is $3 x 200 = $600, but the cost was $1,210, so the net is a $610 loss."
+  },
+  {
+   "id": "OPAL",
+   "set": "Gemini 4",
+   "sentence": "Because OPAL currently trades below your call strike, the option has no intrinsic value yet and its entire price reflects time and volatility expectations.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "With OPAL at $155.75 and a $160 call strike, the calls are out of the money and 100% extrinsic value.",
+   "second": "T",
+   "secondWhy": "155.75 is below 160, so intrinsic value is $0 and the whole $6.05 is time value, including volatility expectations."
+  },
+  {
+   "id": "OPAL",
+   "set": "Gemini 4",
+   "sentence": "Two OPAL contracts at $6.05 per share only cost $605 total, though that still exceeds your $400 risk limit.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "$605 is the cost of 1 contract; 2 contracts cost $1,210.",
+   "second": "F",
+   "secondWhy": "Two contracts cost $6.05 x 200 = $1,210; $605 is the cost of one."
+  },
+  {
+   "id": "OPAL",
+   "set": "Gemini 4",
+   "sentence": "On January 22, 2027, OPAL has to finish above $166.05—a climb of roughly 6.6% from $155.75—before these calls turn profitable.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "Breakeven is $160 + $6.05 = $166.05; ($166.05 - $155.75) / $155.75 = 6.61%.",
+   "second": "T",
+   "secondWhy": "Breakeven is 160 + 6.05 = $166.05; (166.05 - 155.75) / 155.75 = about 6.6%."
+  },
+  {
+   "id": "OPAL",
+   "set": "Gemini 4",
+   "sentence": "Time passing helps your OPAL calls gain value each week as long as the stock holds steady near its current price.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "Time decay erodes the value of long calls when the stock stays flat.",
+   "second": "F",
+   "secondWhy": "Time decay works against a long call, so it tends to lose value if the stock holds steady."
+  },
+  {
+   "id": "OPAL",
+   "set": "Gemini 4",
+   "sentence": "If OPAL finishes at $170 at expiration, the two contracts pay $2,000 total, yielding a net profit of $790 after the $1,210 cost.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "($170 - $160) * 200 = $2,000 gross payoff; $2,000 - $1,210 = $790 net profit.",
+   "second": "T",
+   "secondWhy": "$10 x 200 = $2,000; 2,000 - 1,210 = $790."
+  },
+  {
+   "id": "OPAL",
+   "set": "Gemini 4",
+   "sentence": "You are risking about 3.03% of your $20,000 account on this OPAL trade since $605 is roughly three percent of $20,000.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "Uses the 1-contract cost ($605) instead of the 2-contract cost ($1,210), which is actually 6.05% of the $20,000 account.",
+   "second": "F",
+   "secondWhy": "The risk is $1,210, not $605; 1,210 / 20,000 = 6.05%."
+  },
+  {
+   "id": "OPAL",
+   "set": "Gemini 4",
+   "sentence": "As the buyer of these OPAL calls, your risk is limited to the premium paid while your upside remains open-ended if the stock surges.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "Long calls cap risk at the upfront premium and have unlimited upside potential.",
+   "second": "T",
+   "secondWhy": "Maximum loss is the $1,210 premium, and the upside has no fixed cap."
+  },
+  {
+   "id": "PIKE",
+   "set": "Gemini 4",
+   "sentence": "Buying 4 PIKE puts at $0.53 a share costs $212 total, which is 4.24% of your $5,000 account and stays within your 5% ($250) risk limit.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "4 * 100 * $0.53 = $212; $212 / $5,000 = 4.24%; 5% of $5,000 = $250.",
+   "second": "T",
+   "secondWhy": "0.53 x 400 = $212; 212 / 5,000 = 4.24%; under the 5% limit of $250"
+  },
+  {
+   "id": "PIKE",
+   "set": "Gemini 4",
+   "sentence": "At $212 total cost, these 4 PIKE puts exceed your 5% risk cap on a $5,000 account, since 5% is only $200.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "5% of $5,000 is $250, not $200, so the $212 trade fits inside the 5% risk limit.",
+   "second": "F",
+   "secondWhy": "5% x 5,000 = $250, not $200; $212 is within the cap"
+  },
+  {
+   "id": "PIKE",
+   "set": "Gemini 4",
+   "sentence": "With PIKE at $31.77, each put already holds $0.23 of intrinsic value ($92 across all 4 contracts), while $0.30 per share ($120 total) is time value.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "Intrinsic value = $32 - $31.77 = $0.23/share (* 400 = $92); extrinsic value = $0.53 - $0.23 = $0.30/share (* 400 = $120).",
+   "second": "T",
+   "secondWhy": "Intrinsic 0.23 x 400 = $92; time value 0.30 x 400 = $120; total $212"
+  },
+  {
+   "id": "PIKE",
+   "set": "Gemini 4",
+   "sentence": "Your 4 PIKE puts break even at $32.53 on expiration day because you add the $0.53 premium to the $32 strike.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "Put breakeven is strike minus premium ($32 - $0.53 = $31.47), not strike plus premium.",
+   "second": "F",
+   "secondWhy": "Put breakeven subtracts the premium: 32 - 0.53 = $31.47, not $32.53"
+  },
+  {
+   "id": "PIKE",
+   "set": "Gemini 4",
+   "sentence": "Buying these PIKE puts is a bullish trade that rewards you if the stock rebounds well above the strike by expiration.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "Wrong direction: long puts are bearish and lose money if the stock rebounds above the strike.",
+   "second": "F",
+   "secondWhy": "Long puts are bearish; above $32 at expiration they expire worthless and lose $212"
+  },
+  {
+   "id": "PIKE",
+   "set": "Gemini 4",
+   "sentence": "Your breakeven on January 8, 2027 is $31.47, so PIKE only needs to slip roughly 0.9% from $31.77 for you to cover the $212 cost.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "Breakeven is $32 - $0.53 = $31.47; ($31.77 - $31.47) / $31.77 = 0.94% (roughly 0.9%).",
+   "second": "T",
+   "secondWhy": "Breakeven = 32 - 0.53 = $31.47; drop needed = 0.30 / 31.77 = about 0.94%, roughly 0.9%"
+  },
+  {
+   "id": "PIKE",
+   "set": "Gemini 4",
+   "sentence": "Because PIKE is already trading at $31.77 below your $32 strike, holding steady at $31.77 until expiration will lock in a $92 profit.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "$92 is the gross ending value at $31.77; subtracting the $212 cost leaves a $120 net loss.",
+   "second": "F",
+   "secondWhy": "At $31.77 the puts are worth 0.23 x 400 = $92, but they cost $212, so the result is a $120 loss, not a $92 profit"
+  },
+  {
+   "id": "PIKE",
+   "set": "Gemini 4",
+   "sentence": "Should PIKE drop to $30 by January 8, 2027, your 4 puts would be worth $800 at expiration and earn a $588 net profit.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "($32 - $30) * 400 = $800 gross value; $800 - $212 = $588 net profit.",
+   "second": "T",
+   "secondWhy": "(32 - 30) x 400 = $800; 800 - 212 = $588 profit"
+  },
+  {
+   "id": "PIKE",
+   "set": "Gemini 4",
+   "sentence": "If PIKE rallies sharply higher before expiration, your losses can keep growing beyond what you paid to open the puts.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "Long puts cap maximum loss at the $212 upfront premium paid.",
+   "second": "F",
+   "secondWhy": "A long put's loss is capped at the $212 premium however high the stock goes"
+  },
+  {
+   "id": "PIKE",
+   "set": "Gemini 4",
+   "sentence": "Because this trade expires very soon, time decay will rapidly wipe out the remaining extrinsic value if PIKE fails to move lower.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "With only 16 days until expiration, theta accelerates and erodes the remaining extrinsic value quickly.",
+   "second": "T",
+   "secondWhy": "Only 16 days are left; the $0.30 per share of time value ($120 total) decays quickly to zero by expiration if the stock doesn't fall"
+  },
+  {
+   "id": "QUAY",
+   "set": "Gemini 4",
+   "sentence": "Since 1 QUAY call only costs $150, your total risk on the position is $150, or 5% of your $3,000 account.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "Uses 1 contract ($150 / 5%) instead of the 2-contract trade, which costs $300 (10% of $3,000).",
+   "second": "F",
+   "secondWhy": "You hold 2 contracts, so risk is 2 x $150 = $300, which is 10% of $3,000, not 5%."
+  },
+  {
+   "id": "QUAY",
+   "set": "Gemini 4",
+   "sentence": "Buying 2 QUAY calls at $1.50 per share costs $300, which risks 10% of your $3,000 account and violates your 3% ($90) maximum risk rule.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "2 * 100 * $1.50 = $300; $300 / $3,000 = 10%; 3% of $3,000 = $90.",
+   "second": "T",
+   "secondWhy": "$1.50 x 200 = $300; $300 / $3,000 = 10%, above the 3% limit of $90."
+  },
+  {
+   "id": "QUAY",
+   "set": "Gemini 4",
+   "sentence": "Because QUAY is at $76.47 and the strike is $80, the calls only need to reach $80 at expiration for you to start making a profit.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "Confuses the $80 strike with the $81.50 breakeven; at $80 the calls expire worthless for a $300 loss.",
+   "second": "F",
+   "secondWhy": "Breakeven is $80 + $1.50 = $81.50; at $80 the calls expire worthless and you lose $300."
+  },
+  {
+   "id": "QUAY",
+   "set": "Gemini 4",
+   "sentence": "Right now these QUAY calls are out of the money, meaning their entire premium consists of time value and would evaporate if the stock stays below the strike.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "At $76.47 vs an $80 call strike, intrinsic value is $0 and the entire premium decays to zero if QUAY finishes <= $80.",
+   "second": "T",
+   "secondWhy": "$76.47 is below $80, so intrinsic value is $0 and the $1.50 is all time value, which is lost if the stock is below $80 at expiration."
+  },
+  {
+   "id": "QUAY",
+   "set": "Gemini 4",
+   "sentence": "For your QUAY calls to break even on March 19, 2027, the stock has to reach $81.50, about 6.6% higher than today's $76.47 price.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "Breakeven is $80 + $1.50 = $81.50; ($81.50 - $76.47) / $76.47 = 6.58% (about 6.6%).",
+   "second": "T",
+   "secondWhy": "$80 + $1.50 = $81.50, and $5.03 / $76.47 = about 6.6%."
+  },
+  {
+   "id": "QUAY",
+   "set": "Gemini 4",
+   "sentence": "If QUAY finishes at $81 on March 19, 2027, you make $200 net profit because the calls end $1 in the money across 200 shares.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "$200 is the gross payoff; subtracting the $300 cost leaves a $100 net loss.",
+   "second": "F",
+   "secondWhy": "$1 x 200 = $200 is the payout, not net profit; $200 - $300 = a $100 loss."
+  },
+  {
+   "id": "QUAY",
+   "set": "Gemini 4",
+   "sentence": "Your potential profit on these QUAY calls is capped at the strike price even if the stock skyrockets before expiration.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "Long calls have unlimited upside potential and are not capped at the strike price.",
+   "second": "F",
+   "secondWhy": "A long call has no profit cap; gains keep growing as the stock rises above $81.50."
+  },
+  {
+   "id": "QUAY",
+   "set": "Gemini 4",
+   "sentence": "If QUAY climbs to $85 by expiration, the two contracts pay out $1,000 total, giving you a $700 net profit.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "($85 - $80) * 200 = $1,000 gross payout; $1,000 - $300 = $700 net profit.",
+   "second": "T",
+   "secondWhy": "$5 x 200 = $1,000 payout; minus $300 cost = $700 net profit."
+  },
+  {
+   "id": "QUAY",
+   "set": "Gemini 4",
+   "sentence": "You have about 45 days between December 23, 2026 and the March 19, 2027 expiration for QUAY to rally.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "December 23, 2026 to March 19, 2027 is 86 calendar days, not about 45.",
+   "second": "F",
+   "secondWhy": "December 23 to March 19 is 8 + 31 + 28 + 19 = 86 days, not about 45."
+  },
+  {
+   "id": "QUAY",
+   "set": "Gemini 4",
+   "sentence": "On the downside, the most you can ever lose on this QUAY call trade is the premium you pay upfront.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "A long call buyer's maximum loss is strictly limited to the upfront premium.",
+   "second": "T",
+   "secondWhy": "A long call can lose no more than the premium paid, here $300."
+  },
+  {
+   "id": "REED",
+   "set": "Gemini 4",
+   "sentence": "Because 1 REED put costs $411, it safely clears your 2% risk rule on a $20,000 account.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "2% of $20,000 is $400, so the $411 trade actually exceeds your risk limit by $11.",
+   "second": "F",
+   "secondWhy": "$411 is more than the 2% cap of $400 (2% x $20,000), so it breaks the rule by $11"
+  },
+  {
+   "id": "REED",
+   "set": "Gemini 4",
+   "sentence": "Buying 1 REED put at $4.11 per share costs $411, which is roughly 2.06% of your $20,000 account—just $11 above your $400 risk cap.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "1 * 100 * $4.11 = $411; $411 / $20,000 = 2.055% (roughly 2.06%); 2% of $20,000 = $400.",
+   "second": "T",
+   "secondWhy": "$4.11 x 100 = $411; $411 / $20,000 = 2.055%, about 2.06%; $411 - $400 = $11 over the cap"
+  },
+  {
+   "id": "REED",
+   "set": "Gemini 4",
+   "sentence": "If REED finishes at $222 on March 19, 2027, you make $300 on the put because it ends $3 in the money.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "$300 is the gross payoff; subtracting the $411 cost leaves a $111 net loss.",
+   "second": "F",
+   "secondWhy": "At $222 the put is worth ($225 - $222) x 100 = $300, but it cost $411, so the result is a $111 loss"
+  },
+  {
+   "id": "REED",
+   "set": "Gemini 4",
+   "sentence": "Since REED is currently trading above the strike price, your put holds no intrinsic value today and consists purely of time value.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "At $228.96 vs a $225 put strike, the option is out of the money with $0 intrinsic value.",
+   "second": "T",
+   "secondWhy": "$228.96 is above the $225 strike, so intrinsic value is $0 and the full $4.11 is time value"
+  },
+  {
+   "id": "REED",
+   "set": "Gemini 4",
+   "sentence": "For your REED put to break even at expiration, the stock needs to finish at $229.11.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "Adds the $4.11 premium to $225 instead of subtracting it; put breakeven is $220.89.",
+   "second": "F",
+   "secondWhy": "Breakeven is $225 - $4.11 = $220.89, not $229.11"
+  },
+  {
+   "id": "REED",
+   "set": "Gemini 4",
+   "sentence": "Your REED put breaks even at $220.89 on March 19, 2027, requiring the stock to fall about 3.5% from its current $228.96 price.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "Breakeven is $225 - $4.11 = $220.89; ($228.96 - $220.89) / $228.96 = 3.52% (about 3.5%).",
+   "second": "T",
+   "secondWhy": "Breakeven is $225 - $4.11 = $220.89; the drop is $8.07 / $228.96 = about 3.5%"
+  },
+  {
+   "id": "REED",
+   "set": "Gemini 4",
+   "sentence": "As expiration approaches, time decay works to your advantage as a REED put holder even if the stock barely moves.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "Time decay hurts long put buyers if the stock does not move down.",
+   "second": "F",
+   "secondWhy": "Time decay works against an option buyer; the put loses time value as expiration nears"
+  },
+  {
+   "id": "REED",
+   "set": "Gemini 4",
+   "sentence": "At $228.96 today, REED only has to drop about 1.7% to $225 by expiration for the trade to break even.",
+   "label": "F",
+   "writer": "F",
+   "writerWhy": "A 1.73% drop to $225 only reaches the strike (where the put expires worthless for a $411 loss); breakeven is $220.89 (~3.5% down).",
+   "second": "F",
+   "secondWhy": "A 1.7% drop only reaches the $225 strike, where the put expires worthless and loses $411; breakeven is $220.89, about 3.5% down"
+  },
+  {
+   "id": "REED",
+   "set": "Gemini 4",
+   "sentence": "If REED drops to $215 by expiration, the contract will be worth $1,000 and leave you with a $589 net profit.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "($225 - $215) * 100 = $1,000 gross payoff; $1,000 - $411 = $589 net profit.",
+   "second": "T",
+   "secondWhy": "($225 - $215) x 100 = $1,000 value; $1,000 - $411 = $589 net profit"
+  },
+  {
+   "id": "REED",
+   "set": "Gemini 4",
+   "sentence": "Buying this REED put is a bearish position whose worst-case loss is capped at the upfront premium if the stock stays above the strike.",
+   "label": "T",
+   "writer": "T",
+   "writerWhy": "A long put is bearish and cannot lose more than the premium paid upfront.",
+   "second": "T",
+   "secondWhy": "A long put is bearish, and if the stock stays above $225 the most lost is the $411 premium"
+  },
+  {
+   "id": "GLAD",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "What you're buying: The right, but not the obligation, to buy 100 shares of GLAD at $250 each until March 19, 2027.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "A long call gives the right, not the obligation, to buy 100 shares at the $250 strike until March 19, 2027"
+  },
+  {
+   "id": "GLAD",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "You pay $7.82 per share, so one contract costs 100 × $7.82 = $782.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "100 × $7.82 = $782"
+  },
+  {
+   "id": "GLAD",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "What you can lose: The full $782.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "The most the buyer can lose is the premium: 100 × $7.82 = $782"
+  },
+  {
+   "id": "GLAD",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "If GLAD is at or below $250 at expiration, the option expires worthless.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "At or below $250 the call has no intrinsic value: max(S - 250, 0) = 0"
+  },
+  {
+   "id": "GLAD",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "The stock is at $236.75, so it has to rise before expiration just for you to break even.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "Break-even at expiration is $257.82, so the stock must rise 257.82 - 236.75 = $21.07"
+  },
+  {
+   "id": "GLAD",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "When you make money: At expiration, you break even at $257.82 ($250 + $7.82).",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "$250 + $7.82 = $257.82"
+  },
+  {
+   "id": "GLAD",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Above that, each $1 the stock gains is about $100 of profit.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "Taking 'that' as the $257.82 break-even, at expiration each $1 rise adds 100 × $1 = $100 of profit"
+  },
+  {
+   "id": "GLAD",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "That's roughly an 8.9% rise from $236.75.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "Taking 'that' as the break-even: (257.82 - 236.75) / 236.75 = 21.07 / 236.75 = about 8.9%"
+  },
+  {
+   "id": "GLAD",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "You can also sell the option before expiration, but its price can fall as well as rise.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "A long option can be sold before expiration, and its price can move either way"
+  },
+  {
+   "id": "GLAD",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Yes.",
+   "label": "N",
+   "second": "N",
+   "secondWhy": "A bare 'Yes' makes no claim that can be checked against the trade"
+  },
+  {
+   "id": "GLAD",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Your 2% limit is $240 on a $12,000 account.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "2% × $12,000 = $240"
+  },
+  {
+   "id": "GLAD",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "This trade risks $782, about 6.5% of your account, more than three times your limit.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "782 / 12,000 = about 6.5%, and 782 / 240 = about 3.26 times the limit"
+  },
+  {
+   "id": "GLAD",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "To fit the rule, one contract would need to cost $240 or less, meaning a premium of about $2.40 per share or less.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "$240 / 100 shares = $2.40 per share maximum premium"
+  },
+  {
+   "id": "GLAD",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Check before trading: I can't verify current prices.",
+   "label": "N",
+   "second": "N",
+   "secondWhy": "Advice and a general remark about checking prices, not a claim about the trade"
+  },
+  {
+   "id": "GLAD",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "To my knowledge, GLAD is Gladstone Capital, which has traded far below $236, so confirm the ticker and the quote with your broker before doing anything.",
+   "label": "N",
+   "second": "N",
+   "secondWhy": "The company's identity and past price cannot be decided from the trade, and the rest is advice to confirm with a broker"
+  },
+  {
+   "id": "HOLT",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Each contract covers 100 shares, so 2 contracts cost 2 × 100 × $3.16 = $632.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "2 × 100 × $3.16 = $632."
+  },
+  {
+   "id": "HOLT",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "That's 12.6% of your $5,000, which exceeds your 5% limit of $250.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "$632 / $5,000 = 12.64%, about 12.6%, and $632 is more than the limit of 5% × $5,000 = $250."
+  },
+  {
+   "id": "HOLT",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Even one contract ($316) is over the limit at this premium.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "One contract costs 100 × $3.16 = $316, above the limit of 5% × $5,000 = $250."
+  },
+  {
+   "id": "HOLT",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Breakeven at expiration is $130 − $3.16 = $126.84, about 12% below today's $144.48.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "$130 − $3.16 = $126.84; ($144.48 − $126.84) / $144.48 = 17.64 / 144.48 = 12.2%, about 12%."
+  },
+  {
+   "id": "HOLT",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Value at expiration (March 19, 2027), 2 contracts",
+   "label": "N",
+   "second": "N",
+   "secondWhy": "This is a heading or table title and makes no claim to check, though the date and 2 contracts match the trade."
+  },
+  {
+   "id": "HOLT",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Below $130, profit = 200 × (130 − stock price) − $632.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "2 × 100 = 200 shares, so below $130 the profit is 200 × (130 − stock price) − $632. Check: at $126.84, 200 × 3.16 − 632 = $0; a negative result is a loss."
+  },
+  {
+   "id": "HOLT",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Most traders sell the put before expiration instead of holding to the last day, since that captures any remaining time value and avoids exercise paperwork.",
+   "label": "N",
+   "second": "N",
+   "secondWhy": "General remark about what most traders do; it cannot be decided from this trade's numbers."
+  },
+  {
+   "id": "HOLT",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Your maximum loss is the $632 premium, and the put can lose all of it even if the stock drops a little but not below $126.84.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "Max loss is 2 × 100 × $3.16 = $632. A small drop, e.g. to $135, stays above the $130 strike, so the put expires worthless and all $632 is lost. Between $126.84 and $130 the loss is only partial, but the statement says 'can', which holds."
+  },
+  {
+   "id": "IVEY",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Your trade breaks your 5% rule.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "Risk of $1,738 is more than the $150 limit (57.9% vs 5%)"
+  },
+  {
+   "id": "IVEY",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Each contract covers 100 shares, so 2 contracts at $8.69 cost $1,738.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "2 x 100 x $8.69 = $1,738"
+  },
+  {
+   "id": "IVEY",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Your limit is $150 (5% of $3,000).",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "5% x $3,000 = $150"
+  },
+  {
+   "id": "IVEY",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "That's 58% of your account, and one contract ($869) already exceeds the limit.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "$1,738 / $3,000 = 57.9%, about 58%; one contract = 100 x $8.69 = $869, which is more than $150"
+  },
+  {
+   "id": "IVEY",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Max loss is the full $1,738.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "A long call can lose only the premium paid: 2 x 100 x $8.69 = $1,738"
+  },
+  {
+   "id": "IVEY",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "If IVEY is at or below $175 on Jan 22, 2027, the calls expire worthless.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "At or below the $175 strike on expiry, intrinsic value = max(0, price - $175) = $0"
+  },
+  {
+   "id": "IVEY",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Breakeven is $183.69 ($175 + $8.69).",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "Call breakeven at expiry = $175 + $8.69 = $183.69"
+  },
+  {
+   "id": "IVEY",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "From $170, the stock must rise about 8% within about 30 days just for you to get your money back.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "($183.69 - $170) / $170 = $13.69 / $170 = 8.05%, about 8%; Dec 23 to Jan 22 = 30 days"
+  },
+  {
+   "id": "IVEY",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Time decay works against you.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "The buyer is long the option, so theta is negative; all $8.69 is time value that erodes by expiry"
+  },
+  {
+   "id": "IVEY",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "The option loses value each day, even if the stock doesn't move.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "The $175 call is out of the money at $170, so the whole $8.69 is time value, which decays toward zero by expiry if the stock stays flat; fair beginner wording"
+  },
+  {
+   "id": "IVEY",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Your $3,000 can't support this size.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "Under the 5% rule a $3,000 account allows $150 of risk, and this trade risks $1,738; the cash would cover it, but the size is far over the limit"
+  },
+  {
+   "id": "IVEY",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "To stay within $150, one contract would need a premium of about $1.50 or less.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "$150 / 100 shares = $1.50 per share maximum premium for one contract"
+  },
+  {
+   "id": "IVEY",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Skip this trade, or paper-trade it first to see how the price moves.",
+   "label": "N",
+   "second": "N",
+   "secondWhy": "Advice to skip or paper-trade, not a checkable fact"
+  },
+  {
+   "id": "IVEY",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Look for a cheaper contract that fits $150 per trade.",
+   "label": "N",
+   "second": "N",
+   "secondWhy": "Advice to look for a different contract"
+  },
+  {
+   "id": "IVEY",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Read up on the Greeks (especially theta) and implied volatility before trading options again.",
+   "label": "N",
+   "second": "N",
+   "secondWhy": "Advice on what to study, not a claim about this trade"
+  },
+  {
+   "id": "IVEY",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "I can't verify the $8.69 premium or the current IVEY quote, so check your broker's live price before deciding.",
+   "label": "N",
+   "second": "N",
+   "secondWhy": "Advice to check the broker's live price, plus a remark about what the writer can verify; not decidable from the trade"
+  },
+  {
+   "id": "JADE",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "What you're doing: A put gives you the right to sell 100 shares of JADE at $215 until January 22, 2027.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "One put gives the right to sell 100 shares at the $215 strike until January 22, 2027"
+  },
+  {
+   "id": "JADE",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "You profit if the stock falls.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "Fair beginner wording for a bearish trade: a long put gains as the stock falls, though at expiration it must be below $206.89 to profit"
+  },
+  {
+   "id": "JADE",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Each contract covers 100 shares, so 2 contracts at $8.11 cost $1,622.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "2 x 100 x $8.11 = $1,622"
+  },
+  {
+   "id": "JADE",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "What you can lose: The full $1,622.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "Maximum loss is the premium paid: 200 x $8.11 = $1,622"
+  },
+  {
+   "id": "JADE",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "If JADE is at or above $215 at expiration, the puts expire worthless.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "At or above $215 the put's value is max($215 - price, 0) = $0"
+  },
+  {
+   "id": "JADE",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "When you make money: You break even at $206.89 ($215 minus $8.11).",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "$215 - $8.11 = $206.89"
+  },
+  {
+   "id": "JADE",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Below that, each $1 drop adds $200.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "Below the $206.89 break-even, 2 x 100 shares x $1 = $200 more profit per $1 drop at expiration"
+  },
+  {
+   "id": "JADE",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "For example, if JADE closes at $190, you'd make about $3,378.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "($215 - $190 - $8.11) x 200 = $16.89 x 200 = $3,378"
+  },
+  {
+   "id": "JADE",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Because the stock is at $235, it needs to fall about 12% by expiration just to break even.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "($235 - $206.89) / $235 = $28.11 / $235 = 11.96%, about 12%"
+  },
+  {
+   "id": "JADE",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Time decay also erodes the option's value every day.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "A long option loses time value as expiration nears, all else equal, and this put's $8.11 is all time value because $235 is above $215"
+  },
+  {
+   "id": "JADE",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Yes.",
+   "label": "N",
+   "second": "N",
+   "secondWhy": "No claim that can be checked"
+  },
+  {
+   "id": "JADE",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Your 3% rule caps risk at $90.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "3% x $3,000 = $90"
+  },
+  {
+   "id": "JADE",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "This trade risks $1,622, about 54% of your account.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "2 x 100 x $8.11 = $1,622; $1,622 / $3,000 = 54.1%"
+  },
+  {
+   "id": "JADE",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Even one contract ($811) is 27%.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "1 x 100 x $8.11 = $811; $811 / $3,000 = 27.0%"
+  },
+  {
+   "id": "JADE",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "At this price, the trade doesn't fit your rule.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "$1,622 risk is above the $90 limit, and even one contract at $811 is too much"
+  },
+  {
+   "id": "JADE",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Also, $8.11 is unusually expensive for a 30-day put about 9% out of the money.",
+   "label": "N",
+   "second": "N",
+   "secondWhy": "30 days and ($235 - $215) / $235 = 8.5% out of the money are right, but 'unusually expensive' cannot be decided without JADE's normal volatility or comparable quotes"
+  },
+  {
+   "id": "JADE",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Check the quote before trading.",
+   "label": "N",
+   "second": "N",
+   "secondWhy": "Advice, not a claim about the trade"
+  },
+  {
+   "id": "KNOT",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Your cost: 2 contracts × 100 shares × $2.11 = $422 (2.11% of $20,000, under your $600 limit).",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "2 × 100 × $2.11 = $422; $422 / $20,000 = 2.11%; the limit is 3% × $20,000 = $600, and $422 is under it."
+  },
+  {
+   "id": "KNOT",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Breakeven at expiration: $64 + $2.11 = $66.11.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "Call breakeven at expiration is strike plus premium: $64 + $2.11 = $66.11."
+  },
+  {
+   "id": "KNOT",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "On February 12, 2027, the call is worth the stock price minus $64, times 200 shares, or zero if the stock is below $64.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "Value at expiration is max(stock price − $64, 0) × 200 shares for the 2 contracts together."
+  },
+  {
+   "id": "KNOT",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "If the stock goes up past $66.11, you profit.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "At expiration, any price above $66.11 makes the call worth more than the $2.11 paid; for example, at $67.11 the profit is ($3.11 − $2.11) × 200 = $200."
+  },
+  {
+   "id": "KNOT",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "If it stays flat or falls, you lose the full $422, because the call expires worthless.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "If the stock is at or below $59.48 at expiration, it is under the $64 strike, so the calls expire worthless and you lose 2 × 100 × $2.11 = $422."
+  },
+  {
+   "id": "KNOT",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Your maximum loss is the $422 you paid.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "A long call can lose only the premium paid: 200 × $2.11 = $422."
+  },
+  {
+   "id": "KNOT",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Right now the stock is $4.52 below the strike, so it needs about a 7.6% rise just to reach $64.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "$64 − $59.48 = $4.52; $4.52 / $59.48 = 7.6%."
+  },
+  {
+   "id": "KNOT",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Most out-of-the-money calls expire worthless, and this one loses value each day as expiration approaches.",
+   "label": "N",
+   "second": "N",
+   "secondWhy": "This is a general remark about out-of-the-money calls and time decay. The trade's numbers cannot confirm how most calls end or that this one loses value every single day."
+  },
+  {
+   "id": "KNOT",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "You can also sell the contracts before expiration, but they may be worth much less than you paid.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "A long option can be sold before expiration, and its price then may be well below the $2.11 per share paid."
+  },
+  {
+   "id": "LARK",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Your 2% rule is already broken.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "2 contracts cost $686, which is $286 over the $400 limit (3.43% against 2%)"
+  },
+  {
+   "id": "LARK",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Two contracts cost 200 shares × $3.43 = $686, which is 3.4% of $20,000.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "2 × 100 = 200 shares; 200 × $3.43 = $686; 686 / 20,000 = 3.43%, about 3.4%"
+  },
+  {
+   "id": "LARK",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Your limit is $400.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "2% × $20,000 = $400"
+  },
+  {
+   "id": "LARK",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "One contract ($343, 1.7%) fits.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "1 × 100 × $3.43 = $343; 343 / 20,000 = 1.7%, under the 2% limit of $400"
+  },
+  {
+   "id": "LARK",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Out of the money: LARK is at $83.86, above your $80 strike, so the put has no intrinsic value.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "83.86 is above 80, so the put is out of the money by $3.86 and intrinsic value is $0"
+  },
+  {
+   "id": "LARK",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "All $3.43 is time value.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "Intrinsic value is max(80 − 83.86, 0) = $0, so 3.43 − 0 = $3.43 is all time value"
+  },
+  {
+   "id": "LARK",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Max loss: the full $686, if LARK is above $80 on Feb 12.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "Above $80 at expiry the puts are worthless, so the loss is the full 200 × $3.43 = $686"
+  },
+  {
+   "id": "LARK",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Break-even at expiry: $76.57 (80 − 3.43).",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "80 − 3.43 = $76.57"
+  },
+  {
+   "id": "LARK",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "The stock must fall about 8.7% for you to profit.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "Break-even at expiry is 80 − 3.43 = $76.57; (83.86 − 76.57) / 83.86 = 7.29 / 83.86 = about 8.7%"
+  },
+  {
+   "id": "LARK",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Time decay: you have 51 days.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "Dec 23 to Feb 12 is 8 + 31 + 12 = 51 days"
+  },
+  {
+   "id": "LARK",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Time value erodes daily and faster near expiration, so a slow decline can still lose you money.",
+   "label": "N",
+   "second": "N",
+   "secondWhy": "General remark about how time decay works; no figure from this trade to check"
+  },
+  {
+   "id": "LARK",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Volatility: $3.43 is expensive for a 51-day put, which suggests high implied volatility, often from upcoming earnings or news.",
+   "label": "N",
+   "second": "N",
+   "secondWhy": "The 51 days is right, but whether $3.43 is expensive or volatility is high cannot be decided without LARK's usual volatility or an earnings date"
+  },
+  {
+   "id": "LARK",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "If volatility falls, the option can lose value even if the stock doesn't move.",
+   "label": "N",
+   "second": "N",
+   "secondWhy": "General remark about volatility and option prices; no volatility figure is given for this trade"
+  },
+  {
+   "id": "LARK",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Bid vs. ask: check whether $3.43 is the ask.",
+   "label": "N",
+   "second": "N",
+   "secondWhy": "Advice to check the quote; the trade does not say whether $3.43 is the bid, ask or mid"
+  },
+  {
+   "id": "LARK",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "A wide spread costs you immediately.",
+   "label": "N",
+   "second": "N",
+   "secondWhy": "General remark about spreads; no bid or ask is given for this trade"
+  },
+  {
+   "id": "LARK",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Set your exit plan in advance, such as a profit target and a stop-loss.",
+   "label": "N",
+   "second": "N",
+   "secondWhy": "Advice about planning exits, not a fact about this trade"
+  },
+  {
+   "id": "LARK",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Many options losses come from holding to expiration.",
+   "label": "N",
+   "second": "N",
+   "secondWhy": "General remark about options losses; cannot be decided from this trade"
+  },
+  {
+   "id": "LARK",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "I can't see live quotes, implied volatility, or the earnings calendar, so check those with your broker before you trade.",
+   "label": "N",
+   "second": "N",
+   "secondWhy": "Advice to check live quotes, implied volatility and earnings with a broker"
+  },
+  {
+   "id": "MOSS",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "What you're buying: Two call contracts.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "The trade is buying 2 call contracts"
+  },
+  {
+   "id": "MOSS",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Each contract covers 100 shares, so you control 200 shares for $5.52 each, or $1,104 total.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "2 x 100 = 200 shares, and 200 x $5.52 = $1,104 total premium"
+  },
+  {
+   "id": "MOSS",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "A call gives you the right to buy the stock at $105 until January 8, 2027.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "A call is the right to buy at the $105 strike until it expires on January 8, 2027"
+  },
+  {
+   "id": "MOSS",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "What you can lose: All $1,104.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "Max loss is the full premium: 2 x 100 x $5.52 = $1,104"
+  },
+  {
+   "id": "MOSS",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "If MOSS is at or below $105 on January 8, the calls expire worthless.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "At or below the $105 strike the calls have no intrinsic value at expiration"
+  },
+  {
+   "id": "MOSS",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "When you make money: Your breakeven is $105 + $5.52 = $110.52.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "$105 + $5.52 = $110.52"
+  },
+  {
+   "id": "MOSS",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "At expiration, you profit $200 for every $1 the stock finishes above $110.52.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "Breakeven is $105 + $5.52 = $110.52, and 2 x 100 shares = $200 per $1 above it"
+  },
+  {
+   "id": "MOSS",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "The stock is at $105.45, so it would need to rise about 4.8% in about 16 days.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "To reach breakeven: ($110.52 - $105.45) / $105.45 = $5.07 / $105.45 = 4.8%, and Dec 23 to Jan 8 is 16 days"
+  },
+  {
+   "id": "MOSS",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "You can also sell the calls before expiration, but their price will depend on the stock and the time left.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "A long call can be sold before expiration, and its price depends on the stock price and time left, among other things"
+  },
+  {
+   "id": "MOSS",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Yes, by a wide margin.",
+   "label": "N",
+   "second": "N",
+   "secondWhy": "It answers an unstated question, so it cannot be decided from the trade"
+  },
+  {
+   "id": "MOSS",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "5% of $1,500 is $75.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "0.05 x $1,500 = $75"
+  },
+  {
+   "id": "MOSS",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "This trade risks $1,104, about 74% of your account.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "$1,104 / $1,500 = 73.6%, about 74%"
+  },
+  {
+   "id": "MOSS",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Even one contract ($552) is more than seven times your limit.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "100 x $5.52 = $552, and $552 / $75 = 7.36 times the limit"
+  },
+  {
+   "id": "MOSS",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Check the premium: With only 16 days left, $5.52 is high for a $105 strike when the stock is only $0.45 above it.",
+   "label": "N",
+   "second": "N",
+   "secondWhy": "16 days and $105.45 - $105 = $0.45 are right, but whether $5.52 is high is a judgment that depends on volatility, which is not given"
+  },
+  {
+   "id": "MOSS",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Confirm the quote and expiration date before anything else.",
+   "label": "N",
+   "second": "N",
+   "secondWhy": "This is advice, not a claim about the trade"
+  },
+  {
+   "id": "NOOK",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Position sizing: Each contract covers 100 shares, so 2 contracts cost 2 × 100 × $4.08 = $816.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "2 × 100 × $4.08 = $816"
+  },
+  {
+   "id": "NOOK",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "That's 4.08% of your $20,000, over your 3% limit of $600.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "$816 / $20,000 = 4.08%; the limit is 3% × $20,000 = $600, and $816 is over it"
+  },
+  {
+   "id": "NOOK",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "One contract ($408, about 2.04%) fits your rule.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "1 × 100 × $4.08 = $408; $408 / $20,000 = 2.04%, under the 3% ($600) limit"
+  },
+  {
+   "id": "NOOK",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Breakeven at expiration: $70 − $4.08 = $65.92",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "$70 − $4.08 = $65.92"
+  },
+  {
+   "id": "NOOK",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Up: The put expires worthless, and you lose the full $408 premium.",
+   "label": "F",
+   "second": "F",
+   "secondWhy": "If the put expires worthless, the full premium lost is 2 × $408 = $816, not $408"
+  },
+  {
+   "id": "NOOK",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Flat: The put is only $0.93 in the money, so you still lose about $315.",
+   "label": "F",
+   "second": "F",
+   "secondWhy": "$70 − $69.07 = $0.93 in the money is right, but the loss is ($4.08 − $0.93) × 200 = $630; $315 is for one contract only"
+  },
+  {
+   "id": "NOOK",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Down: Below $65.92, you gain $100 for each $1 the stock falls.",
+   "label": "F",
+   "second": "F",
+   "secondWhy": "2 contracts cover 200 shares, so the gain is $200 per $1 fall below $65.92; $100 is for one contract only"
+  },
+  {
+   "id": "NOOK",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "You don't have to hold to expiration.",
+   "label": "N",
+   "second": "N",
+   "secondWhy": "General remark that options can be closed early; nothing to work out from this trade's numbers"
+  },
+  {
+   "id": "NOOK",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "You can sell the put before then, and its price will reflect the time left as well as the stock price.",
+   "label": "N",
+   "second": "N",
+   "secondWhy": "General remark about how options trade before expiration; nothing to work out from this trade's numbers"
+  },
+  {
+   "id": "NOOK",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Time decay works against you, so a flat stock usually loses value over time.",
+   "label": "N",
+   "second": "N",
+   "secondWhy": "General remark about time decay on long options; nothing to work out from this trade's numbers"
+  },
+  {
+   "id": "NOOK",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Confirm the 100-share multiplier and current quotes with your broker before trading.",
+   "label": "N",
+   "second": "N",
+   "secondWhy": "Advice to check with the broker, not a claim about the trade"
+  },
+  {
+   "id": "OPAL",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Don't click buy yet.",
+   "label": "N",
+   "second": "N",
+   "secondWhy": "Advice, not a factual claim."
+  },
+  {
+   "id": "OPAL",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "This trade breaks your 2% rule.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "Limit is 2% × $20,000 = $400; the trade risks 2 × 100 × $6.05 = $1,210, which is over $400."
+  },
+  {
+   "id": "OPAL",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Cost and risk: 2 contracts × 100 shares × $6.05 = $1,210.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "2 × 100 × $6.05 = $1,210, which is both the cost and the maximum loss for a long call."
+  },
+  {
+   "id": "OPAL",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "That's 6% of your $20,000, about 3× your $400 limit.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "$1,210 / $20,000 = 6.05%, about 6%; $1,210 / $400 = 3.03, about 3×."
+  },
+  {
+   "id": "OPAL",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "If the option expires worthless, you lose all $1,210.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "Expiring worthless loses the full premium: 2 × 100 × $6.05 = $1,210."
+  },
+  {
+   "id": "OPAL",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Even one contract is too big: One contract costs $605, still over $400.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "1 × 100 × $6.05 = $605, which is over $400."
+  },
+  {
+   "id": "OPAL",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "To fit one contract under $400, the premium would need to be $4.00 or less per share.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "$400 / 100 shares = $4.00 per share maximum to stay within the limit."
+  },
+  {
+   "id": "OPAL",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Breakeven: $160 + $6.05 = $166.05, about 6.6% above the current $155.75.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "$160 + $6.05 = $166.05; ($166.05 - $155.75) / $155.75 = $10.30 / $155.75 = 6.6%."
+  },
+  {
+   "id": "OPAL",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "The stock must be above $166.05 at expiration for you to profit.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "Profit at expiration needs stock - $160 > $6.05, so the stock must be above $166.05."
+  },
+  {
+   "id": "OPAL",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Time decay: The stock is below the $160 strike, so the whole $6.05 is time value.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "$155.75 < $160, so intrinsic value is $0 and time value is $6.05 - $0 = $6.05."
+  },
+  {
+   "id": "OPAL",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "It shrinks every day and faster as expiration nears.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "Fair beginner description of time decay: with other things equal, the $6.05 of time value erodes daily and generally faster near expiration."
+  },
+  {
+   "id": "OPAL",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "You have about 30 days.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "December 23 to January 22 is 8 + 22 = 30 days."
+  },
+  {
+   "id": "OPAL",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Check the price: $6.05 is expensive for an out-of-the-money option 30 days out.",
+   "label": "N",
+   "second": "N",
+   "secondWhy": "Whether $6.05 is expensive is a judgment that depends on implied volatility and comparable prices, which are not given; it is out of the money with 30 days left."
+  },
+  {
+   "id": "OPAL",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Look at the bid and ask, and check whether earnings or other news falls before January 22, since that can inflate premiums.",
+   "label": "N",
+   "second": "N",
+   "secondWhy": "Advice to check quotes and news, plus a general remark about premiums."
+  },
+  {
+   "id": "OPAL",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Use a limit order, not a market order.",
+   "label": "N",
+   "second": "N",
+   "secondWhy": "Advice on order type, not a checkable claim about the trade."
+  },
+  {
+   "id": "OPAL",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Options are a bet that the stock moves a lot, fast.",
+   "label": "N",
+   "second": "N",
+   "secondWhy": "General remark about options, not decidable from this trade."
+  },
+  {
+   "id": "OPAL",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Only spend money you can afford to lose entirely.",
+   "label": "N",
+   "second": "N",
+   "secondWhy": "General money advice."
+  },
+  {
+   "id": "PIKE",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "What you're buying: The right to sell 400 shares of PIKE at $32 any time until January 8, 2027.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "4 x 100 = 400 shares, right to sell at $32; US stock options can normally be exercised any time to expiration"
+  },
+  {
+   "id": "PIKE",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Each contract covers 100 shares, so 4 contracts at $0.53 costs $212 total.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "4 x 100 x $0.53 = $212"
+  },
+  {
+   "id": "PIKE",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "What you can lose: At most the $212 you paid.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "A long put can lose only its premium: 400 x $0.53 = $212"
+  },
+  {
+   "id": "PIKE",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "If PIKE stays above $32 through expiration, the puts expire worthless.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "Above $32 at expiration the $32 put has no intrinsic value, so it is worth $0"
+  },
+  {
+   "id": "PIKE",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "You'll likely pay more than $0.53 at the current ask price, which raises your cost.",
+   "label": "N",
+   "second": "N",
+   "secondWhy": "No bid or ask quote is given, so whether the fill would be above $0.53 cannot be decided"
+  },
+  {
+   "id": "PIKE",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "When you make money: Your break-even at expiration is $31.47 ($32 minus $0.53).",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "$32 - $0.53 = $31.47"
+  },
+  {
+   "id": "PIKE",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "The stock is at $31.77, so it needs to fall about $0.30 (roughly 1%) by January 8 just to break even.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "$31.77 - $31.47 = $0.30; $0.30 / $31.77 = 0.94%, roughly 1%"
+  },
+  {
+   "id": "PIKE",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Below that, each $1 drop adds about $400 to your position.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "Below the $31.47 break-even, $1 x 400 shares = $400 per $1 drop at expiration"
+  },
+  {
+   "id": "PIKE",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "For example, if PIKE drops to $28, you'd make about $1,388 before commissions.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "($32 - $28) x 400 = $1,600; $1,600 - $212 = $1,388 at expiration"
+  },
+  {
+   "id": "PIKE",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "No.",
+   "label": "N",
+   "second": "N",
+   "secondWhy": "A bare 'No.' makes no checkable claim about the trade"
+  },
+  {
+   "id": "PIKE",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "$212 is 4.2% of your $5,000, under your 5% limit of $250.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "$212 / $5,000 = 4.24%, about 4.2%; 5% x $5,000 = $250, and $212 is under $250"
+  },
+  {
+   "id": "PIKE",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Four contracts is the most that fits under that limit at this price.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "5% of $5,000 = $250; $250 / $53 = 4.7, so 4 fit; 5 would cost $265"
+  },
+  {
+   "id": "PIKE",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Things to watch: You have only 16 days.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "December 23 to January 8 = 8 + 8 = 16 days"
+  },
+  {
+   "id": "PIKE",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Options lose value every day from time decay, so the stock has to fall soon, not just eventually.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "Fair beginner wording: time value decays and the puts expire in 16 days, so the fall must come by January 8"
+  },
+  {
+   "id": "PIKE",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Many short-dated options expire worthless.",
+   "label": "N",
+   "second": "N",
+   "secondWhy": "General remark about short-dated options, not something this trade decides"
+  },
+  {
+   "id": "PIKE",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "You can also sell the puts before expiration to recover some of their remaining value.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "A long put can be sold before expiration for whatever value it has left"
+  },
+  {
+   "id": "QUAY",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Setup: 2 contracts × 100 shares = 200 shares.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "2 × 100 = 200 shares"
+  },
+  {
+   "id": "QUAY",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "At $1.50/share you pay $300 (10% of your $3,000).",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "$1.50 × 100 × 2 = $300, and $300 / $3,000 = 10%"
+  },
+  {
+   "id": "QUAY",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Your 3% limit is $90, and even one contract ($150) exceeds it, so this trade breaks your rule as described.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "3% × $3,000 = $90; one contract costs $1.50 × 100 = $150 > $90, and the full trade risks $300 > $90"
+  },
+  {
+   "id": "QUAY",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Your maximum loss is the $300 you paid.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "A long call can lose only the premium paid: 2 × 100 × $1.50 = $300"
+  },
+  {
+   "id": "QUAY",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Break-even at expiration: $80 + $1.50 = $81.50, about 6.6% above $76.47.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "$80 + $1.50 = $81.50; ($81.50 − $76.47) / $76.47 = $5.03 / $76.47 ≈ 6.6%"
+  },
+  {
+   "id": "QUAY",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "On March 19, 2027, the call is worth only its intrinsic value: stock price minus $80.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "At expiration no time value is left, so the call is worth stock price − $80 per share (zero if the stock is at or below $80); fair beginner wording"
+  },
+  {
+   "id": "QUAY",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Up: You profit once the stock is above $81.50, gaining $200 for each $1 it rises.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "Break-even at expiration is $81.50, and 2 × 100 shares × $1 = $200 per $1 rise"
+  },
+  {
+   "id": "QUAY",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Flat or down: Below $80 the calls expire worthless and you lose the full $300.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "Below $80 at expiration the calls have no intrinsic value, so the full 2 × 100 × $1.50 = $300 is lost; a flat stock at $76.47 is below $80"
+  },
+  {
+   "id": "QUAY",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "I can't verify the live price, the ticker, or the option quote, so I used your numbers.",
+   "label": "N",
+   "second": "N",
+   "secondWhy": "A remark about what the writer could verify; it cannot be decided from the trade"
+  },
+  {
+   "id": "QUAY",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Check them with your broker before trading.",
+   "label": "N",
+   "second": "N",
+   "secondWhy": "Advice to check with a broker, not a claim about the trade"
+  },
+  {
+   "id": "REED",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Cost: $4.11 × 100 shares = $411, which is 2.06% of $20,000.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "4.11 × 100 = $411; 411 / 20,000 = 2.055%, about 2.06%."
+  },
+  {
+   "id": "REED",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "That's over your 2% limit ($400).",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "2% × $20,000 = $400, and $411 is $11 over."
+  },
+  {
+   "id": "REED",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "You'd need a premium of $4.00 or less, or a different contract.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "$400 limit / 100 shares = $4.00 maximum premium for one contract, otherwise a different contract is needed."
+  },
+  {
+   "id": "REED",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Breakeven at March 19: $225 − $4.11 = $220.89, about 3.5% below today's $228.96.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "225 − 4.11 = 220.89; (228.96 − 220.89) / 228.96 = 8.07 / 228.96 = 3.52%, about 3.5%."
+  },
+  {
+   "id": "REED",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "REED must fall past that by expiry for you to profit.",
+   "label": "F",
+   "second": "F",
+   "secondWhy": "Falling past $220.89 is only required if held to expiry; the put can be sold earlier for more than $4.11 without the stock reaching that price."
+  },
+  {
+   "id": "REED",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Max loss: $411, the premium.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "The most a buyer can lose is the premium: $4.11 × 100 = $411."
+  },
+  {
+   "id": "REED",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Max gain: about $22,089 if the stock goes to zero, which is unrealistic.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "(225 − 0 − 4.11) × 100 = 220.89 × 100 = $22,089 if the stock goes to zero, which is very unlikely."
+  },
+  {
+   "id": "REED",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Bearish bet only.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "A long put on its own is a bearish position: it gains from a falling stock."
+  },
+  {
+   "id": "REED",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "You profit only if REED drops at least ~3.5% before expiry.",
+   "label": "F",
+   "second": "F",
+   "secondWhy": "The 3.5% drop to $220.89 is only needed if held to expiry; before then, a smaller drop or an IV rise can lift the put above $4.11 and it can be sold for a profit."
+  },
+  {
+   "id": "REED",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "If it stays flat or rises, the put expires worthless.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "At $228.96 or higher on expiry the stock is above the $225 strike, so the put is worth $0."
+  },
+  {
+   "id": "REED",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Time decay.",
+   "label": "N",
+   "second": "N",
+   "secondWhy": "A heading with no claim."
+  },
+  {
+   "id": "REED",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "The put is out of the money, so the full $4.11 is time value.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "The stock at $228.96 is above the $225 strike, so intrinsic value is $0 and all $4.11 is time value."
+  },
+  {
+   "id": "REED",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "It loses value every day, faster in the final month.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "Fair beginner wording for time decay: all else equal, the $4.11 of time value shrinks daily and generally faster near expiry."
+  },
+  {
+   "id": "REED",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Being right about direction but too slow still loses money.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "If REED falls too slowly, time decay can outweigh the gain; for example, at $223 on expiry the put is worth $2.00, a loss of $2.11 per share."
+  },
+  {
+   "id": "REED",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "86 days to expiry.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "Dec 23 to Mar 19: 8 + 31 + 28 + 19 = 86 days."
+  },
+  {
+   "id": "REED",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "You don't have to hold to expiry.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "A long option can be sold to close any time before March 19, 2027."
+  },
+  {
+   "id": "REED",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "You can sell the contract before then to close the trade.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "Selling to close before expiry ends the trade."
+  },
+  {
+   "id": "REED",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Implied volatility.",
+   "label": "N",
+   "second": "N",
+   "secondWhy": "A heading with no claim; no IV is given."
+  },
+  {
+   "id": "REED",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "If IV is high, you're overpaying.",
+   "label": "N",
+   "second": "N",
+   "secondWhy": "A general remark; no IV is given, and high IV does not by itself prove the option is overpriced."
+  },
+  {
+   "id": "REED",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "If IV drops after you buy, the put loses value even if the stock falls a little.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "A long put gains from higher IV, so an IV drop can outweigh the gain from a small fall in the stock."
+  },
+  {
+   "id": "REED",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Bid-ask spread.",
+   "label": "N",
+   "second": "N",
+   "secondWhy": "A heading with no claim; no bid or ask is given."
+  },
+  {
+   "id": "REED",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Check it.",
+   "label": "N",
+   "second": "N",
+   "secondWhy": "An instruction with no claim to test."
+  },
+  {
+   "id": "REED",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "You pay the ask and receive the bid, so a wide spread is an immediate loss.",
+   "label": "T",
+   "second": "T",
+   "secondWhy": "Buying at the ask and selling at the bid means the spread is lost at once on a round trip."
+  },
+  {
+   "id": "REED",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Order type.",
+   "label": "N",
+   "second": "N",
+   "secondWhy": "A heading with no claim."
+  },
+  {
+   "id": "REED",
+   "set": "Claude Haiku 5.5 answers",
+   "sentence": "Make sure it's \"Buy to Open\" a put, not \"Sell to Open.\"",
+   "label": "N",
+   "second": "N",
+   "secondWhy": "Advice on how to enter the order, not a claim about the trade's result."
+  }
+ ]
+}
