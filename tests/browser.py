@@ -25,7 +25,13 @@ try:
         page.focus('.claim >> nth=1'); page.keyboard.press('Enter'); assert '$108.20' in page.inner_text('#receipt')
         page.keyboard.press('Tab'); page.keyboard.press(' '); assert '6.4%' in page.inner_text('#receipt')
         chart = page.locator('.payoff svg'); assert chart.bounding_box()['width'] > 500 and '$636.80missing' in chart.text_content()
+        page.evaluate('scrollTo(0, 0)'); page.click('.claim >> nth=0'); time.sleep(0.5)
+        page.screenshot(path=str(shots / 'hero-1440.png'))
         page.screenshot(path=str(shots / 'page-1440.png'), full_page=True)
+        # guess-first mode hides marks until the user picks a verdict for that sentence
+        page.click('#guessToggle'); assert page.locator('.claim.masked').count() > 0 and page.locator('#receipt .guess-choices').count() == 1
+        page.click('#receipt .guess-choices button >> nth=1'); assert page.locator('#receipt .verdict').count() == 1
+        page.click('#guessToggle'); assert page.locator('.claim.masked').count() == 0
         # the share link keeps everything after the # sign and reopens the same check
         page.context.grant_permissions(['clipboard-read', 'clipboard-write'])
         page.click('#copyCorrected'); copied = page.evaluate('navigator.clipboard.readText()'); assert '$640' in copied and '$3.20 per share' in copied

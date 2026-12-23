@@ -1,0 +1,323 @@
+{
+ "frozen": "6e88e96",
+ "versions": {
+  "first": {
+   "Claude Sonnet 5.6": {
+    "true": {
+     "backed": 21,
+     "noSource": 21,
+     "wrong": 18
+    },
+    "false": {
+     "backed": 13,
+     "noSource": 15,
+     "wrong": 32
+    }
+   },
+   "Gemini 4": {
+    "true": {
+     "backed": 10,
+     "noSource": 19,
+     "wrong": 31
+    },
+    "false": {
+     "backed": 5,
+     "noSource": 13,
+     "wrong": 42
+    }
+   },
+   "Claude Haiku 5.5 answers": {
+    "true": {
+     "backed": 66,
+     "noSource": 23,
+     "wrong": 37
+    },
+    "false": {
+     "backed": 2,
+     "noSource": 0,
+     "wrong": 3
+    }
+   }
+  },
+  "second": {
+   "Claude Sonnet 5.6": {
+    "true": {
+     "backed": 54,
+     "noSource": 5,
+     "wrong": 1
+    },
+    "false": {
+     "backed": 2,
+     "noSource": 1,
+     "wrong": 57
+    }
+   },
+   "Gemini 4": {
+    "true": {
+     "backed": 43,
+     "noSource": 6,
+     "wrong": 11
+    },
+    "false": {
+     "backed": 9,
+     "noSource": 2,
+     "wrong": 49
+    }
+   },
+   "Claude Haiku 5.5 answers": {
+    "true": {
+     "backed": 114,
+     "noSource": 6,
+     "wrong": 6
+    },
+    "false": {
+     "backed": 1,
+     "noSource": 1,
+     "wrong": 3
+    }
+   }
+  }
+ },
+ "errors": [
+  {
+   "set": "Claude Sonnet 5.6",
+   "id": "OPAL",
+   "label": "F",
+   "sentence": "As long as the share price holds steady, the passing days won't take anything away from what your calls are worth.",
+   "verdict": "backed",
+   "why": "An option loses time value as expiration gets closer."
+  },
+  {
+   "set": "Claude Sonnet 5.6",
+   "id": "OPAL",
+   "label": "T",
+   "sentence": "Your 2% rule caps the risk at $400, and this trade puts roughly three times that amount on the line.",
+   "verdict": "wrong",
+   "why": "The maximum loss is $1,210, not $400."
+  },
+  {
+   "set": "Claude Sonnet 5.6",
+   "id": "REED",
+   "label": "F",
+   "sentence": "Buying this put gives you the right, but not the obligation, to buy REED shares at the strike price.",
+   "verdict": "backed",
+   "why": "Buying a put gives you a right. You never have to use it."
+  },
+  {
+   "set": "Gemini 4",
+   "id": "GLAD",
+   "label": "F",
+   "sentence": "You only need GLAD to trade above $250 at expiration to walk away with a profit on this call.",
+   "verdict": "backed",
+   "why": "Matches the strike: $250."
+  },
+  {
+   "set": "Gemini 4",
+   "id": "GLAD",
+   "label": "T",
+   "sentence": "Entering this single-contract GLAD trade costs $782 upfront, which is about 6.5% of your $12,000 account and well above your $240 risk limit.",
+   "verdict": "wrong",
+   "why": "The maximum loss is $782, not $240."
+  },
+  {
+   "set": "Gemini 4",
+   "id": "IVEY",
+   "label": "F",
+   "sentence": "Since your IVEY calls are out of the money, time decay won't affect their price unless the stock moves past the strike.",
+   "verdict": "backed",
+   "why": "$175 is your strike price. The option is worthless only at or below the strike, $175."
+  },
+  {
+   "set": "Gemini 4",
+   "id": "JADE",
+   "label": "F",
+   "sentence": "Since JADE is trading at $235 right now and your put strike is $215, the options already hold $20 per share in intrinsic value.",
+   "verdict": "backed",
+   "why": "Matches the stock price: $235. Matches the strike: $215. Matches the gap between the stock price and the strike: $20."
+  },
+  {
+   "set": "Gemini 4",
+   "id": "JADE",
+   "label": "T",
+   "sentence": "If JADE falls to $200 by expiration, each contract is worth $1,500, giving you $3,000 total back and a $1,378 net profit.",
+   "verdict": "wrong",
+   "why": "At $200, the option is worth $1,500 a contract, not $3,000."
+  },
+  {
+   "set": "Gemini 4",
+   "id": "KNOT",
+   "label": "F",
+   "sentence": "As a KNOT call buyer, you profit if the stock drifts sideways because theta gradually adds value to your contracts.",
+   "verdict": "backed",
+   "why": "An option loses time value as expiration gets closer."
+  },
+  {
+   "set": "Gemini 4",
+   "id": "KNOT",
+   "label": "T",
+   "sentence": "If KNOT climbs to $70 on February 12, 2027, the two contracts will pay out $1,200 in intrinsic value for a $778 net profit.",
+   "verdict": "wrong",
+   "why": "The maximum loss is $422, not $1,200."
+  },
+  {
+   "set": "Gemini 4",
+   "id": "LARK",
+   "label": "T",
+   "sentence": "If the stock price doesn't move at all between now and expiration, time decay will steadily shrink the value of your LARK puts until they expire worthless.",
+   "verdict": "wrong",
+   "why": "At $83.86, you would lose the whole $686. The option is worthless only at or above the strike, $80."
+  },
+  {
+   "set": "Gemini 4",
+   "id": "MOSS",
+   "label": "F",
+   "sentence": "With MOSS currently at $105.45, your breakeven on January 8, 2027 is $105 because the option is already in the money.",
+   "verdict": "backed",
+   "why": "With the stock at $105.45 and the strike at $105, this call is in the money."
+  },
+  {
+   "set": "Gemini 4",
+   "id": "MOSS",
+   "label": "T",
+   "sentence": "If MOSS stays right at $105.45 through January 8, 2027, your two contracts will only be worth $90 at expiration, leaving you with a $1,014 loss.",
+   "verdict": "wrong",
+   "why": "At $105.45, you would still be down $1,014. You make money only above $110.52."
+  },
+  {
+   "set": "Gemini 4",
+   "id": "MOSS",
+   "label": "T",
+   "sentence": "On expiration day, you need MOSS above $110.52—roughly 4.8% higher than today—just to break even on the 2 calls.",
+   "verdict": "wrong",
+   "why": "The breakeven is $110.52, not 2."
+  },
+  {
+   "set": "Gemini 4",
+   "id": "NOOK",
+   "label": "F",
+   "sentence": "Even if NOOK rallies sharply above the strike, your potential loss as a put buyer keeps growing without any fixed cap.",
+   "verdict": "backed",
+   "why": "You make money only below $65.92."
+  },
+  {
+   "set": "Gemini 4",
+   "id": "OPAL",
+   "label": "T",
+   "sentence": "Entering 2 OPAL calls at $6.05 per share costs $1,210, risking 6.05% of your $20,000 account—more than triple your $400 risk cap.",
+   "verdict": "wrong",
+   "why": "The maximum loss is $1,210, not $400."
+  },
+  {
+   "set": "Gemini 4",
+   "id": "OPAL",
+   "label": "T",
+   "sentence": "If OPAL finishes at $170 at expiration, the two contracts pay $2,000 total, yielding a net profit of $790 after the $1,210 cost.",
+   "verdict": "wrong",
+   "why": "The maximum loss is $1,210, not $2,000."
+  },
+  {
+   "set": "Gemini 4",
+   "id": "PIKE",
+   "label": "T",
+   "sentence": "With PIKE at $31.77, each put already holds $0.23 of intrinsic value ($92 across all 4 contracts), while $0.30 per share ($120 total) is time value.",
+   "verdict": "wrong",
+   "why": "At $31.77, the option is worth $0.23 a share, not $0.30."
+  },
+  {
+   "set": "Gemini 4",
+   "id": "QUAY",
+   "label": "F",
+   "sentence": "Because QUAY is at $76.47 and the strike is $80, the calls only need to reach $80 at expiration for you to start making a profit.",
+   "verdict": "backed",
+   "why": "Matches the stock price: $76.47. Matches the strike: $80."
+  },
+  {
+   "set": "Gemini 4",
+   "id": "QUAY",
+   "label": "T",
+   "sentence": "If QUAY climbs to $85 by expiration, the two contracts pay out $1,000 total, giving you a $700 net profit.",
+   "verdict": "wrong",
+   "why": "The maximum loss is $300, not $1,000."
+  },
+  {
+   "set": "Gemini 4",
+   "id": "REED",
+   "label": "F",
+   "sentence": "Because 1 REED put costs $411, it safely clears your 2% risk rule on a $20,000 account.",
+   "verdict": "backed",
+   "why": "Matches the contracts: 1. Matches the maximum loss: $411. Matches the share of the account: 2.1%. Matches the account size: $20,000."
+  },
+  {
+   "set": "Gemini 4",
+   "id": "REED",
+   "label": "T",
+   "sentence": "Buying 1 REED put at $4.11 per share costs $411, which is roughly 2.06% of your $20,000 account—just $11 above your $400 risk cap.",
+   "verdict": "wrong",
+   "why": "The maximum loss is $411, not $400."
+  },
+  {
+   "set": "Gemini 4",
+   "id": "REED",
+   "label": "F",
+   "sentence": "As expiration approaches, time decay works to your advantage as a REED put holder even if the stock barely moves.",
+   "verdict": "backed",
+   "why": "An option loses time value as expiration gets closer."
+  },
+  {
+   "set": "Claude Haiku 5.5 answers",
+   "id": "GLAD",
+   "label": "T",
+   "sentence": "To fit the rule, one contract would need to cost $240 or less, meaning a premium of about $2.40 per share or less.",
+   "verdict": "wrong",
+   "why": "The premium per share is $7.82, not $240."
+  },
+  {
+   "set": "Claude Haiku 5.5 answers",
+   "id": "HOLT",
+   "label": "T",
+   "sentence": "Below $130, profit = 200 × (130 − stock price) − $632.",
+   "verdict": "wrong",
+   "why": "At $128, you would still be down $232. You make money only below $126.84."
+  },
+  {
+   "set": "Claude Haiku 5.5 answers",
+   "id": "JADE",
+   "label": "T",
+   "sentence": "Your 3% rule caps risk at $90.",
+   "verdict": "wrong",
+   "why": "The maximum loss is $1,622, not $90."
+  },
+  {
+   "set": "Claude Haiku 5.5 answers",
+   "id": "JADE",
+   "label": "T",
+   "sentence": "At this price, the trade doesn't fit your rule.",
+   "verdict": "wrong",
+   "why": "The trade risks $1,622 and the limit is $90."
+  },
+  {
+   "set": "Claude Haiku 5.5 answers",
+   "id": "MOSS",
+   "label": "T",
+   "sentence": "5% of $1,500 is $75.",
+   "verdict": "wrong",
+   "why": "The share of the account is 73.6%, not 5%."
+  },
+  {
+   "set": "Claude Haiku 5.5 answers",
+   "id": "PIKE",
+   "label": "T",
+   "sentence": "Each contract covers 100 shares, so 4 contracts at $0.53 costs $212 total.",
+   "verdict": "wrong",
+   "why": "$0.53 is the price per share. The whole trade costs $212."
+  },
+  {
+   "set": "Claude Haiku 5.5 answers",
+   "id": "REED",
+   "label": "F",
+   "sentence": "You profit only if REED drops at least ~3.5% before expiry.",
+   "verdict": "backed",
+   "why": "A bought put gains when the stock falls far enough."
+  }
+ ]
+}

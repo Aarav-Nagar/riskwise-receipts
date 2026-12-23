@@ -43,7 +43,18 @@ The app itself needs no build step or API key.
 
 **Matched true and false sentences**, 150 of each: all 150 false sentences were flagged, and so were 16 of 150 true ones. All 16 were wording claims.
 
-How the test was run:
+**Second unseen test (`eval/data/test-2.json`, 12 new trades, 371 scored T/F statements):** After rebuilding the payoff engine (`docs/payoff.js`), table parser (`docs/read.js`), and worked-sum checks and freezing commit `6e88e96` before `test-2.json` was written:
+
+| Statement set | v1 true backed / wrong | v2 (`6e88e96`) true backed / wrong | v2 false caught (wrong or no source) |
+|---|---|---|---|
+| Claude Sonnet 5.6 (60 T, 60 F) | 21 / 18 | 54 / 1 | 58 of 60 |
+| Gemini 4 (60 T, 60 F) | 10 / 31 | 43 / 11 | 51 of 60 |
+| Claude Haiku 5.5 answers (126 T, 5 F) | 66 / 37 | 114 / 6 | 4 of 5 |
+
+- After `eval/results-2.json` ran on `6e88e96`, we fixed the bugs surfaced by `test-2` (risk-cap precedence, contractions like `doesn't`, `calls`/`puts` counts, `pay out` payoffs, date spans inside phrases, `to trade above`, `profit =` formulas, and intrinsic/time-value wording). On `test-2` after those fixes, true claims marked wrong fell from 18 to 0 (228 of 246 backed, 0 wrong, and 124 of 125 false claims caught).
+- We also added **Test yourself first** mode (`guessToggle`) so students can guess whether each sentence is backed, wrong, or has no source before opening the receipt.
+
+How the first test was run:
 
 - The checker was tuned on 10 trades, then frozen in commit `fc7f0e4`. Labels were committed before the first scored run.
 - Fourteen test answers were generated. The 11 that were ready when labelling began were used.

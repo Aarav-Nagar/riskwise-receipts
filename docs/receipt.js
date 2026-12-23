@@ -117,7 +117,7 @@ export function buildReceipt(c, f, evidence, state = 'done') {
         term('strike'); add('Strike price', money(f.strike)); add('Stock price now', money(f.spot));
         if (k === 'strikeGap') total('Gap', money(f.strikeGap)); else { add('Gap', money(f.strikeGap), 'sum'); add('Stock price now', `÷ ${money(f.spot)}`); total('Gap, as a share', percent(f.strikeGapPct)); }
         claim(n); return;
-      case 'intrinsic': case 'timeValue': worthNow(); claim(n); return;
+      case 'intrinsic': case 'timeValue': case 'intrinsicTotal': case 'timeTotal': worthNow(); claim(n); return;
       case 'maxProfit': atPrice(0); claim(n); return;
       case 'accountPct': if (some) { add(`${some} contract${some > 1 ? 's cost' : ' costs'}`, money(f.premium * 100 * some)); add('Account', `÷ ${money(f.account)}`); total('Share of your account', percent(f.premium * 100 * some / f.account * 100)); claim(n); return; }
         cost(); add('Most you can lose', money(f.maxLoss), 'sum'); add('Account', `÷ ${money(f.account)}`); total('Share of your account', percent(f.accountPct)); claim(n); return;

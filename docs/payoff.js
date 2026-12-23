@@ -30,7 +30,7 @@ const IF = /\b(?:if|when|once|unless|until|should|as long as|as soon as|must|nee
 export function readLevels(sentence, numbers, f) {
   const text = plain(sentence), stock = stockWord(f), out = [];
   const finish = /\b(?:a |an |any |the )?(?:clos(?:e|ing)|finish|settlement|expiration|final|ending)(?:\s+price)?\s+(?:at|of|near|around)\s+(?:about |around |roughly |exactly |\()*\s*$/i;
-  const subject = new RegExp(String.raw`\b(?:stock|stock's|stock price|share price|shares|underlying|${f.ticker}|it|(?<!(?:option|contract|strike|exercise|purchase|premium|break-?even|call|put)(?:'s)? )price)\b(?:\s+${MOVE})*\s*$`, 'i');
+  const subject = new RegExp(String.raw`\b(?:stock|stock's|stock price|share price|shares|underlying|${f.ticker}|it|(?<!(?:option|contract|strike|exercise|purchase|premium|break-?even|call|put)(?:'s)? )price|(?:calls?|puts?|options?)\s+(?:only\s+)?(?:need|needs|must|have|has)\s+to)\b(?:\s+${MOVE})*\s*$`, 'i');
   for (const n of numbers) {
     if (n.kind !== 'money' && n.kind !== 'plain' || n.value < f.strike * 0.25 && n.value !== 0 || n.value > f.strike * 4) continue;
     const before = text.slice(0, n.at), after = text.slice(n.end);
@@ -47,7 +47,7 @@ export function readLevels(sentence, numbers, f) {
       if (/\b(?:not|never|(?:is|does|do|did|was|has)n't)\s+(?:\w+\s+){0,3}$/i.test(lead)) dir = dir === 'below' ? 'above' : 'below';
       const clause = lead.split(/[;(]/).pop();
       if (AMBIGUOUS.test(word) && !stock.test(clause)) continue;
-      if (/\b(?:premium|cost|loss|risk\w*|trade|limit)\s+(?:is|are|was|stays?|falls?|goes)?\s*$/i.test(clause)) continue;
+      if (!/\bto\s+trade\s*$/i.test(clause) && /\b(?:premium|cost|loss|risk\w*|trade|limit)\s+(?:is|are|was|stays?|falls?|goes)?\s*$/i.test(clause)) continue;
     } else if (finish.test(before)) dir = 'at';
     else if (subject.test(before) && /(?:\bat|\bto|\bnear|\baround|\babout|reach(?:es|ed)?|hits?|touch(?:es)?|\bis|\bbe|=|\bexactly|\bstays)\s*(?:about |around |roughly |exactly |\()*\s*$/i.test(before)) dir = 'at';
     else if (/(?:^|[,;:(]\s*|\b(?:and|but|or|while|say|example,?|e\.g\.,?)\s+)(?:at|around|near)\s+(?:a (?:stock |share )?price of\s+|the\s+)?$/i.test(before)) dir = 'at';
@@ -89,7 +89,7 @@ const OUTCOMES = {
   part: /\blos(?:e|es|ing)\b(?:(?!\b(?:all|everything|whole|entire|full)\b)[^.;]){0,20}\b(?:part|some(?! value)|a portion|only (?:part|some|a|\$))|\b(?:partial|smaller|reduced) loss|\brecover (?:some|part)|\bget (?:some|part) (?:of|back)/i,
   all: /\blos(?:e|es|ing|t)\b(?:(?!\b(?:part|some|only)\b)[^.;]){0,60}?\b(?:everything|all|entire|whole|full|100%|total)\b|\b(?:full|entire|whole|total|complete|max(?:imum)?(?: possible| potential)?) loss\b|\blos(?:e|es|ing) (?:the|your) (?:premium|investment|stake)\b|\b(?:premium|money|investment|stake|\$[\d,.]+)(?: you paid)?(?: is| are|'s| would be| will be)[^.;]{0,14}\b(?:gone|lost)\b/i,
   even: /\bbreak(?:s|ing)?[\s-]?even\b(?! (?:point|price|level|of|is)\b)(?! at \$)|\bget your money back\b|\b(?:come|comes|coming|end|ends|end up|finish|back to) (?:out )?even\b|\bworth (?:exactly |just |about |only )*(?:what|the amount|as much as) you paid\b/i,
-  profit: /\bprofit(?:able|s|ing)?\b(?! ?\/| from)|\b(?:mak(?:e|es|ing)|made) (?:any |some |real |you |a little )?(?:money|gains?|\$)|\bin the (?:green|black)\b|\bgain(?:s|ing)?\b(?! value)|\b(?:come|comes|coming|be|end up|finish)\b[^.;]{0,18}\bahead\b|\bout ahead\b|\bin your pocket\b|\bearn(?:s|ing)?\b|\bpays? off\b|\bonly pays\b|\bstart(?:s|ing)? (?:to pay|paying)\b|\bpays you\b/i,
+  profit: /\bprofit(?:able|s|ing)?\b(?! ?\/| from|\s*=)|\b(?:mak(?:e|es|ing)|made) (?:any |some |real |you |a little )?(?:money|gains?|\$)|\bin the (?:green|black)\b|\bgain(?:s|ing)?\b(?! value)|\b(?:come|comes|coming|be|end up|finish)\b[^.;]{0,18}\bahead\b|\bout ahead\b|\bin your pocket\b|\bearn(?:s|ing)?\b|\bpays? off\b|\bonly pays\b|\bstart(?:s|ing)? (?:to pay|paying)\b|\bpays you\b/i,
   loss: /\blos(?:e|es|ing)\b(?! (?:\w+ )?value)|\bloss(?:es)?\b|\bin the red\b|\bdown \$/i,
   itm: /\bin[\s-]the[\s-]money\b|\b(?:gains?|has|have|starts? (?:to have|having|gaining)|holds?) (?:any |some |real |intrinsic )*value\b|\bworth (?:something|money)\b/i,
   otm: /\bout[\s-]of[\s-]the[\s-]money\b/i,
@@ -146,8 +146,9 @@ const zone = (f, kind) => {
 
 // ---------- amounts tied to a price ----------
 const typeOf = (text, n) => {
-  const before = plain(text).slice(Math.max(0, n.at - 42), n.at), after = plain(text).slice(n.end, n.end + 24);
-  const words = { value: /\b(?:worth|value[ds]?|sell for|bring in|collect|get back)\b/gi, profit: /\b(?:profits?|gains?|makes?|making|up|earns?|ahead|nets?)\b/gi, loss: /\b(?:loses?|losing|loss|down|minus)\b/gi };
+  const before = plain(text).slice(Math.max(0, n.at - 42), n.at), after = plain(text).slice(n.end, n.end + 24), tail = plain(text).slice(n.end, n.end + 54);
+  if (/^[^.;]{0,40}\b(?:is|of|as)?\s*(?:time|extrinsic) value\b/i.test(tail)) return null;
+  const words = { value: /\b(?:worth|value[ds]?|sell for|bring in|collect|get back|pay(?:s|ing)? out|paid out|payout|(?:contracts?|calls?|puts?|options?)\s+(?:will |would |can )?pay(?:s|ing)?)\b/gi, profit: /\b(?:profits?|gains?|makes?|making|up|earns?|ahead|nets?)\b/gi, loss: /\b(?:loses?|losing|loss|down|minus)\b/gi };
   let best = null, far = 1e9;
   for (const [k, re] of Object.entries(words)) for (const m of before.matchAll(re)) { const gap = before.length - m.index - m[0].length; if (gap < far) { far = gap; best = k; } }
   if (/^\s*,?\s*(?:and|so|which)\s+(?:(?:that|this|it|which) )?(?:is|'s|would be)\s+(?:the |your |all |pure |a )*(?:total |whole |net |full )*(?:profit|gain)\b(?!\s+(?:of|is)\b)/i.test(plain(text).slice(n.end))) return 'profit';
@@ -156,7 +157,10 @@ const typeOf = (text, n) => {
   return n.value < 0 && best !== 'value' ? 'loss' : best;
 };
 const scaleOf = (text, n) => {
-  const near = plain(text).slice(Math.max(0, n.at - 48), n.end + 22);
+  const cleanAfter = plain(text).slice(n.end, n.end + 18);
+  const clauseBefore = plain(text).slice(Math.max(0, n.at - 48), n.at).split(/[,;]/).pop();
+  const near = clauseBefore + n.raw + cleanAfter;
+  if (/^\s*(?:total|altogether)\b/i.test(cleanAfter)) return 'total';
   if (/\bper share\b|\ba share\b|\beach share\b|\/\s?sh/i.test(plain(text).slice(n.end, n.end + 16)) || /\beach share\b/i.test(near)) return 'share';
   if (/\b(?:per|each|one|a|single|every) contract\b|\/\s?contract/i.test(near)) return 'contract';
   if (/\b(?:total|both|all|together|altogether|\d+ contracts|two contracts|three contracts)\b/i.test(near)) return 'total';
@@ -251,9 +255,9 @@ export function checkScene(sentence, numbers, f) {
       continue;
     }
     for (const kind of said) {
-      const threshold = THRESHOLD.test(g.text) && needs[kind] || kind === 'even';
+      const threshold = first.dir !== 'at' && THRESHOLD.test(g.text) && needs[kind] || kind === 'even';
       const good = f.side === 'call' ? 'above' : 'below';
-      if (threshold && g.levels.length === 1 && !(kind === 'even' && first.dir === 'at' && false)) {
+      if (threshold && g.levels.length === 1) {
         if (FANCY.test(g.text)) { marks.push({ g, verdict: UNSUPPORTED, why: `Your trade does not say how much profit counts as enough. ${at(f, s)}`, price: s }); continue; }
         const want = f[needs[kind]], near = Math.abs(s - want) <= 0.5 * 10 ** -first.n.decimals * (first.n.decimals ? 1 : 0.4) + 0.006;
         const flips = ['profit', 'even', 'itm'].includes(kind) ? first.dir !== (good === 'above' ? 'below' : 'above') : true;

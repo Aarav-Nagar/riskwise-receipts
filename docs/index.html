@@ -32,6 +32,7 @@
       <div class="actions">
         <button type="button" class="secondary" id="copyCorrected" disabled>Copy corrected explanation</button>
         <button type="button" class="secondary" id="shareLink" disabled>Copy share link</button>
+        <button type="button" class="secondary" id="guessToggle" aria-pressed="false" disabled>Test yourself first</button>
       </div>
       <p id="shareNote" class="note">A share link holds your trade and the pasted text after the # sign. Anyone with the link can read them.</p>
       <textarea id="manualCopy" rows="4" readonly hidden aria-label="Text to copy by hand"></textarea>
@@ -80,11 +81,10 @@
     <div id="resultsBody"></div>
     <ul class="limits">
       <li>The first test has only 9 backed claims, so its “kept” rate is rough.</li>
-      <li>It wrongly rejects “You could end up with nothing”, which is true. This accounts for most of the 16 false alarms.</li>
-      <li>It can pass a sentence whose number matches the wrong fact. One test answer gave the premium as the strike price, and the checker missed it.</li>
-      <li>“No source” means your inputs do not back the claim. The claim may still be true.</li>
-      <li>The test answers came from a small model. Stronger chatbots make fewer and subtler mistakes.</li>
-      <li>It covers single bought calls and puts only.</li>
+      <li>On the second unseen test (12 trades, 371 scored statements), the frozen v2 checker backed 211 of 246 true claims and caught 113 of 125 false ones; bugs surfaced by that run were fixed afterward.</li>
+      <li>It can still miss subtle timing claims (for instance, whether a stock must reach breakeven before expiry rather than at expiry) or a number attached to the wrong concept.</li>
+      <li>“No source” means your inputs don’t back the claim. The claim may still be true.</li>
+      <li>It covers single bought calls and puts only, in English.</li>
     </ul>
   </section>
 </main>

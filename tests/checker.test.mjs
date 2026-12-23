@@ -110,3 +110,14 @@ test('worked sums are recomputed', async () => {
   assert.equal((await one(call, '5% of your $10,000 account is $50.', neutral)).verdict, 'contradicted');
 });
 test('advice is not marked right or wrong', async () => assert.equal((await one(call, 'Check the open interest before you buy.', neutral)).topic, 'advice'));
+
+test('risk-cap phrases, contractions, contract calls, date gaps and intrinsic/time value are handled', async () => {
+  assert.equal((await one(call, 'Your 5% rule caps the risk at $500, while this trade puts $640 on the line.', neutral)).verdict, 'supported');
+  assert.equal((await one(call, 'At this price, the trade doesn\'t fit your rule.', neutral)).verdict, 'supported');
+  assert.equal((await one(call, 'On expiration day, you need KITE above $108.20 to break even on the 2 calls.', neutral)).verdict, 'supported');
+  assert.equal((await one(call, 'Your breakeven on January 15, 2027 is $105.', neutral)).verdict, 'contradicted');
+  assert.equal((await one(call, 'Buying this call gives you the right, but not the obligation, to sell KITE shares at the strike price.', neutral)).verdict, 'contradicted');
+  assert.equal((await one(call, 'At $3.20 a share, 2 contracts cost $640 total.', neutral)).verdict, 'supported');
+  assert.equal((await one({ ...call, side: 'put', strike: 100, spot: 105 }, 'Since the stock is at $105, the puts already hold $5 per share in intrinsic value.', neutral)).verdict, 'contradicted');
+  assert.equal((await one({ ...call, spot: 106 }, 'With KITE at $106, each call holds $1 of intrinsic value ($200 across all 2 contracts), while $2.20 per share ($440 total) is time value.', neutral)).verdict, 'supported');
+});

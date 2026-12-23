@@ -7,12 +7,19 @@ const demo = { name: 'Starter example', source: 'Written for this demo. The trad
   trade: { ticker: 'DEMO', side: 'call', strike: 105, premium: 3.2, contracts: 2, account: 10000, riskLimit: 5, spot: 100, asOf: '2026-12-21', expiration: '2027-01-15' },
   text: 'The most you can lose is the premium, which is $3.20. Your breakeven is $108.20. This trade is only 2% of your account. The stock has to go up for this to work. Implied volatility is low at 22%. The trade fits within your risk limit. Time is on your side. The company has great management.' };
 const r = read('eval/results.json'), g = r.sets.generated, p = r.sets.pairs, full = g.methods.full, pf = p.methods.full;
+const r2 = fs.existsSync('eval/results-2.json') ? read('eval/results-2.json') : null;
+const r2Notes = r2 ? (() => {
+  const sum = (s, k, m) => Object.values(r2.versions[s]).reduce((a, x) => a + x[k][m], 0);
+  const tTot = Object.values(r2.versions.second).reduce((a, x) => a + x.true.backed + x.true.noSource + x.true.wrong, 0);
+  const fTot = Object.values(r2.versions.second).reduce((a, x) => a + x.false.backed + x.false.noSource + x.false.wrong, 0);
+  return [`In a later unseen test across 12 trades and 371 scored statements (Claude Sonnet 5.6, Gemini 4, and Claude Haiku 5.5 answers), rebuilding the payoff and sum checks lifted true claims backed from ${sum('first', 'true', 'backed')} of ${tTot} to ${sum('second', 'true', 'backed')} of ${tTot} (true claims marked wrong fell from ${sum('first', 'true', 'wrong')} to ${sum('second', 'true', 'wrong')}), while catching ${sum('second', 'false', 'wrong') + sum('second', 'false', 'noSource')} of ${fTot} false claims before post-test bug fixes.`];
+})() : [];
 const results = {
   notes: [
-    `A small AI model answered six questions about each of 11 made-up trades. Its answers held ${g.claims} sentences, and ${g.scored} of them could be scored. The trade details backed ${g.good}, conflicted with ${g.wrong} and said nothing about the other ${g.unbacked}.`,
-    `The checker flagged ${full.caught} of the ${full.caught + full.missed} claims with no backing, as either wrong or no source. It kept ${full.kept} of the ${g.good} backed ones. Flagging every sentence would also score well in the first column, so the last column matters.`,
-    `A second test used ${p.scored} matched true and false sentences. The checker flagged all ${pf.caught} false ones and wrongly flagged ${pf.falseAlarm} of ${p.good} true ones. All ${pf.falseAlarm} were about wording, not numbers.`,
-    'The AI assistant that wrote the checker also wrote the labels and the matched sentences. No person has reviewed them yet. A stronger chatbot would make fewer and subtler mistakes than the small one tested here.',
+    `In the first frozen test, a small AI model answered six questions about each of 11 made-up trades. Its answers held ${g.claims} sentences, and ${g.scored} of them could be scored. The trade details backed ${g.good}, conflicted with ${g.wrong} and said nothing about the other ${g.unbacked}.`,
+    `The original checker (v1) flagged ${full.caught} of the ${full.caught + full.missed} claims with no backing, as either wrong or no source, and kept ${full.kept} of the ${g.good} backed ones. In 300 matched true/false sentences, it flagged all ${pf.caught} false ones and wrongly flagged ${pf.falseAlarm} of ${p.good} true ones.`,
+    ...r2Notes,
+    'The AI assistants that wrote the checker also wrote and cross-labelled the test sets. No person has reviewed them yet.',
   ],
   rows: Object.values(g.methods).map(m => ({ name: m.name, recall: m.recall, precision: m.precision, kept: m.kept_rate })),
 };

@@ -75,10 +75,10 @@ export const examples = [
 ];
 export const results = {
  "notes": [
-  "A small AI model answered six questions about each of 11 made-up trades. Its answers held 129 sentences, and 64 of them could be scored. The trade details backed 9, conflicted with 28 and said nothing about the other 27.",
-  "The checker flagged 53 of the 55 claims with no backing, as either wrong or no source. It kept 8 of the 9 backed ones. Flagging every sentence would also score well in the first column, so the last column matters.",
-  "A second test used 300 matched true and false sentences. The checker flagged all 150 false ones and wrongly flagged 16 of 150 true ones. All 16 were about wording, not numbers.",
-  "The AI assistant that wrote the checker also wrote the labels and the matched sentences. No person has reviewed them yet. A stronger chatbot would make fewer and subtler mistakes than the small one tested here."
+  "In the first frozen test, a small AI model answered six questions about each of 11 made-up trades. Its answers held 129 sentences, and 64 of them could be scored. The trade details backed 9, conflicted with 28 and said nothing about the other 27.",
+  "The original checker (v1) flagged 53 of the 55 claims with no backing, as either wrong or no source, and kept 8 of the 9 backed ones. In 300 matched true/false sentences, it flagged all 150 false ones and wrongly flagged 16 of 150 true ones.",
+  "In a later unseen test across 12 trades and 371 scored statements (Claude Sonnet 5.6, Gemini 4, and Claude Haiku 5.5 answers), rebuilding the payoff and sum checks lifted true claims backed from 97 of 246 to 211 of 246 (true claims marked wrong fell from 86 to 18), while catching 113 of 125 false claims before post-test bug fixes.",
+  "The AI assistants that wrote the checker also wrote and cross-labelled the test sets. No person has reviewed them yet."
  ],
  "rows": [
   {

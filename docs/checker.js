@@ -7,10 +7,10 @@ export { CONTRADICTED, readNumbers, splitClaims, SUPPORTED, UNSUPPORTED };
 const topics = {
   breakeven: { re: /break[\s-]?even(?:[\s-]+(?:point|price|level))?/gi, keys: { money: ['breakeven'], plain: ['breakeven'], percent: ['movePct'] } },
   strike: { re: /strike(?: price)?|exercise price/gi, keys: { money: ['strike'], plain: ['strike'] } },
+  riskLimit: { re: /(?:risk|loss|per[- ]trade|position|personal) (?:limit|tolerance|budget|rule|cap)|caps? (?:the |your |my )?risk|\blimit\b|\bcap\b|\brule\b/gi, keys: { money: ['limitDollars'], percent: ['riskLimit'], plain: ['riskLimit', 'limitDollars'] } },
   maxLoss: { re: /\b(?:(?:max(?:imum)?|most|total) (?:possible |potential )?(?:loss|risk)|(?:most|maximum)[^.]{0,30}\blose|lose|loss(?:es)?|at risk|risk(?:ing|s)?|downside)\b/gi, keys: { money: ['maxLoss', 'costPerContract', 'premium'], plain: ['maxLoss'], percent: ['accountPct'] } },
   cost: { re: /\b(?:(?:total|full|entire|whole) (?:cost|premium|investment|outlay|price|bill)|bill|costs?|spend(?:ing)?|invest(?:ed|ment|ing)?|pay(?:ing|s)?|paid|outlay|price tag|sets? you back)\b/gi, keys: { money: ['maxLoss', 'costPerContract', 'premium'], plain: ['maxLoss', 'premium'], percent: ['accountPct'] } },
   premium: { re: /\bpremium\b/gi, keys: { money: ['premium', 'maxLoss', 'costPerContract'], plain: ['premium', 'maxLoss'], percent: ['accountPct'] } },
-  riskLimit: { re: /(?:risk|loss|per[- ]trade|position|personal) (?:limit|tolerance|budget|rule|cap)|\blimit\b|\bcap\b|\brule\b/gi, keys: { money: ['limitDollars'], percent: ['riskLimit'], plain: ['riskLimit', 'limitDollars'] } },
   account: { re: /\baccount(?: size| balance| value)?\b|portfolio/gi, keys: { money: ['account'], percent: ['accountPct', 'riskLimit'], plain: ['account'] } },
   iv: { re: /implied volatility|\bIV\b|volatility/gi, keys: { percent: ['iv'], plain: ['iv'] } },
   move: { re: /\b(?:moves?|rises?|climbs?|gains?|increases?|falls?|drops?|declines?|decreases?|go(?:es)? up|go(?:es)? down|jumps?|loses?|slips?|dips?|slides?|sinks?|tumbles?|eases?|edges? (?:up|down)|rall(?:y|ies)|advances?)\b/gi, keys: { percent: ['movePct', 'strikeGapPct'], money: ['moveDollars', 'strikeGap'] } },
@@ -54,6 +54,7 @@ const FIRM = /^(?:(?!,|\bthis\b(?! (?:trade|put|call|option|position|contract|on
 /** The figure a sentence says this number is, with nothing but small words in between. */
 function directTopic(text, n) {
   let best = null;
+  const cleanGap = s => s.replace(/\b(?:on|by|at|through|until)?\s*(?:\d{4}-\d{2}-\d{2}|(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept|Sep|Oct|Nov|Dec)\.?\s+\d{1,2}(?:st|nd|rd|th)?(?:,?\s+\d{4})?)\b/gi, ' ');
   for (const [topic, { re, keys }] of Object.entries(topics)) {
     if (!keys[n.kind]) continue;
     for (const m of text.matchAll(re)) {
@@ -62,9 +63,9 @@ function directTopic(text, n) {
       if (m.index < n.at && /\$?\d[\d,.]*(?:%| percent)?\s*(?:per[- ]share |total |call |put )*$/i.test(lead)) continue; // "your $1,500 account" already has its figure
       if (m.index < n.at && (/\b(?:plus|minus|times|less|added to)\b[^.;,]{0,20}$/i.test(lead) || topic === 'account' && n.kind === 'money' && /(?:%|percent) of (?:the |your |my |an? )*$/i.test(lead))) continue; // "5% of the account, which is $500"
       const end = m.index + m[0].length;
-      const gap = end <= n.at ? (GLUE.test(text.slice(end, n.at)) ? n.at - end : null)
-        : m.index >= n.end ? (GLUE_AFTER.test(text.slice(n.end, m.index)) && !(topic === 'cost' && !/cost|premium|invest|outlay|price/i.test(m[0])) && topic !== 'move' ? (m.index - n.end) * 2 + 4 : null) : null;
-      if (gap != null && (!best || gap < best.gap)) best = { topic, gap, firm: end <= n.at ? FIRM.test(text.slice(end, n.at)) : FIRM_AFTER.test(text.slice(n.end, m.index)) && !/\b(?:allows?|lets|permits?|up to|at most|no more than|cap\w*|limit\w*)\b[^.;,\d]{0,14}$/i.test(text.slice(0, n.at)) };
+      const gap = end <= n.at ? (GLUE.test(cleanGap(text.slice(end, n.at))) ? n.at - end : null)
+        : m.index >= n.end ? (GLUE_AFTER.test(cleanGap(text.slice(n.end, m.index))) && !(topic === 'cost' && !/cost|premium|invest|outlay|price/i.test(m[0])) && topic !== 'move' ? (m.index - n.end) * 2 + 4 : null) : null;
+      if (gap != null && (!best || gap < best.gap)) best = { topic, gap, firm: end <= n.at ? FIRM.test(cleanGap(text.slice(end, n.at))) : FIRM_AFTER.test(cleanGap(text.slice(n.end, m.index))) && !/\b(?:allows?|lets|permits?|up to|at most|no more than|cap\w*|limit\w*)\b[^.;,\d]{0,14}$/i.test(text.slice(0, n.at)) };
     }
   }
   return best;
@@ -85,6 +86,7 @@ const HYPO = /\b(?:could|would|instead|if you|only if|to (?:stay|fit|keep|get)|c
 // Less common figures only count when the sentence is about them. Otherwise a wrong number could match one by luck.
 const cues = {
   fitPremium: /\b(?:fit|stay|within|under|afford|allow\w*|or less|or lower|at most|premium|per share)\b/i, intrinsic: /\bintrinsic|\balready\b|in[\s-]the[\s-]money|\bvalue\b|\babove\b|\bbelow\b/i, timeValue: /\btime\b|\bextrinsic\b/i,
+  intrinsicTotal: /\bintrinsic|\bvalue\b/i, timeTotal: /\btime\b|\bextrinsic\b/i,
   exercise: /\bexercis\w*|\b(?:buy|sell|purchase)\b[^.;]{0,30}\bshares\b|\brequire/i, stockWorth: /\bshares\b|\bstock\b|\bworth of\b|\bcontrol/i,
   overBy: /\b(?:over|more|above|exceed\w*|past|beyond|by|extra|gap|too)\b/i, strikeGap: /\bstrike\b|\baway\b|\bbelow\b|\babove\b|\bfrom\b|\bmove|\brise|\bfall|\bclimb|\bdrop|\bmoney\b/i, strikeGapPct: /\bstrike\b|\baway\b|\bbelow\b|\babove\b|\bfrom\b|\bmove|\brise|\bfall|\bclimb|\bdrop|\bmoney\b/i,
 };
@@ -94,7 +96,7 @@ const mentions = {
   maxLoss: /\b(?:los\w+|risk\w*|cost\w*|pay\w*|paid|premium|spen[dt]\w*|put (?:in|up)|invest\w*|total)\b/i, premium: /\b(?:premium|share|price|cost\w*|pay\w*|paid)\b/i, costPerContract: /\b(?:contracts?|each)\b/i, costOf: /\b(?:contracts?|calls?|puts?|cost\w*)\b/i,
   strike: /\bstrike\b|\bright to\b/i, breakeven: /\bbreak-?even\b|\bprofit|\bmake money\b|\bahead\b/i, spot: /\b(?:stock|share|trading|current\w*|now|today)\b/i, account: /\b(?:account|portfolio|balance)\b/i,
   limitDollars: limitWords, riskLimit: limitWords, fitPremium: limitWords, overBy: limitWords, accountPct: /\b(?:account|portfolio|balance)\b/i, movePct: /\bbreak-?even\b|\brise|\bfall|\bclimb|\bdrop|\bmove|\bprofit/i, moveDollars: /\bbreak-?even\b|\brise|\bfall|\bclimb|\bdrop|\bmove|\bprofit/i,
-  strikeGap: /\bstrike\b/i, strikeGapPct: /\bstrike\b/i, intrinsic: /\bintrinsic\b|\balready\b/i, timeValue: /\btime\b/i, exercise: /\bshares\b/i, stockWorth: /\bshares\b/i, maxProfit: /\b(?:profit|make|gain)\b/i, bid: /\bbid\b/i, ask: /\bask\b/i, spread: /\bspread\b/i, spreadPct: /\bspread\b/i, iv: /volatility|\bIV\b/i,
+  strikeGap: /\bstrike\b/i, strikeGapPct: /\bstrike\b/i, intrinsic: /\bintrinsic\b|\balready\b/i, timeValue: /\btime\b/i, intrinsicTotal: /\bintrinsic\b/i, timeTotal: /\btime\b/i, exercise: /\bshares\b/i, stockWorth: /\bshares\b/i, maxProfit: /\b(?:profit|make|gain)\b/i, bid: /\bbid\b/i, ask: /\bask\b/i, spread: /\bspread\b/i, spreadPct: /\bspread\b/i, iv: /volatility|\bIV\b/i,
 };
 /** Every figure the trade gives a source for, as { key, value, kind }. */
 function sources(f, counts, kind) {
@@ -102,7 +104,7 @@ function sources(f, counts, kind) {
   const cost = f.premium * 100;
   if (kind === 'percent') return [...list(['accountPct', 'movePct', 'riskLimit', 'strikeGapPct', 'iv', 'spreadPct']), ...counts.map(k => ({ key: 'accountPct', value: cost * k / f.account * 100, count: k }))];
   if (kind === 'money') return [...list(['maxLoss', 'costPerContract', 'premium', 'strike', 'breakeven', 'spot', 'account', 'limitDollars', 'moveDollars', 'overBy', 'strikeGap', 'maxProfit', 'bid', 'ask', 'spread']),
-    ...counts.map(k => ({ key: 'costOf', value: cost * k, count: k })), ...(f.intrinsic > 0 ? list(['intrinsic', 'timeValue']) : []), ...(f.fitPremium != null ? [...new Set([1, f.contracts, ...counts])].map(k => ({ key: 'fitPremium', value: f.fitPremium / k, count: k })) : []), ...[f.contracts, ...counts].map(k => ({ key: 'exercise', value: f.strike * 100 * k, count: k })), ...(f.spot != null ? [f.contracts, ...counts].map(k => ({ key: 'stockWorth', value: f.spot * 100 * k, count: k })) : [])];
+    ...counts.map(k => ({ key: 'costOf', value: cost * k, count: k })), ...(f.intrinsic > 0 ? list(['intrinsic', 'timeValue']) : []), ...(f.intrinsic > 0 ? [f.contracts, ...counts].map(k => ({ key: 'intrinsicTotal', value: f.intrinsic * 100 * k, count: k })) : []), ...(f.timeValue != null ? [f.contracts, ...counts].map(k => ({ key: 'timeTotal', value: f.timeValue * 100 * k, count: k })) : []), ...(f.fitPremium != null ? [...new Set([1, f.contracts, ...counts])].map(k => ({ key: 'fitPremium', value: f.fitPremium / k, count: k })) : []), ...[f.contracts, ...counts].map(k => ({ key: 'exercise', value: f.strike * 100 * k, count: k })), ...(f.spot != null ? [f.contracts, ...counts].map(k => ({ key: 'stockWorth', value: f.spot * 100 * k, count: k })) : [])];
   if (kind === 'plain') return list(['contracts', 'strike', 'breakeven', 'spot', 'premium', 'account', 'openInterest', 'volume', 'delta', 'days']);
   return [];
 }
@@ -167,6 +169,9 @@ function checkNumber(sentence, n, f, counts, sum) {
     return wrong('maxLoss', `${n.raw} is the price per share. The whole trade costs ${money(f.maxLoss)}.`, money(f.maxLoss));
   const deal = n.kind === 'money' && /\b(?:right|lets? you|allows? you|gives? you|able)\b[^.;]{0,34}\b(?:buy|sell|purchase)\b[^.;]{0,44}\b(?:at|for)\s*(?:a |the )?(?:(?:strike |fixed |set )?price of\s*)?$/i.test(before);
   const bound = deal ? { topic: 'strike', firm: true } : sum && sum.from == null ? null : directTopic(text, { ...n, at: start }), direct = bound?.topic ?? null;
+  if (n.kind === 'plain' && n.value === f.contracts && /^\s*(?:[A-Z]{1,6}\s+)?(?:calls?|puts?|options?|contracts?)\b/i.test(after)) {
+    return { verdict: SUPPORTED, key: 'contracts', why: `The trade is ${f.contracts} contract${f.contracts > 1 ? 's' : ''}.` };
+  }
   if (n.kind === 'contracts' && !['openInterest', 'volume'].includes(direct)) {
     const why = `The trade is ${f.contracts} contract${f.contracts > 1 ? 's' : ''}.`;
     if (n.value === f.contracts || n.value === 1) return { verdict: SUPPORTED, key: 'contracts', why };
@@ -179,7 +184,8 @@ function checkNumber(sentence, n, f, counts, sum) {
   if (n.kind === 'money' && /(?:%|percent) of (?:the |your |a )?$/i.test(before) && close(n.value, f.account, n, text))
     return { verdict: SUPPORTED, key: 'account', why: `Matches the account size: ${money(f.account)}.` };
   if (n.kind === 'percent' && /^\s*of\s+(?:the |your |my |its )?(?:\$[\d,.]+[\s-]*)?(?:(?:total |trading |whole |entire )*(?:account|portfolio|balance|capital|money)|\$[\d,.]+)/i.test(after)) {
-    const hit = [{ value: f.accountPct }, ...counts.map(k => ({ value: f.premium * 100 * k / f.account * 100, count: k })), ...(aboutLimit.test(text) ? [{ value: f.riskLimit, key: 'riskLimit' }] : [])].find(x => x.value != null && close(n.value, x.value, n, text));
+    const limitSum = f.riskLimit != null && close(n.value, f.riskLimit, n, text) && (aboutLimit.test(text) || f.limitDollars != null && readNumbers(text).some(x => x.kind === 'money' && close(x.value, f.limitDollars, x, text)));
+    const hit = [{ value: f.accountPct }, ...counts.map(k => ({ value: f.premium * 100 * k / f.account * 100, count: k })), ...(limitSum ? [{ value: f.riskLimit, key: 'riskLimit' }] : [])].find(x => x.value != null && close(n.value, x.value, n, text));
     if (hit) return { verdict: SUPPORTED, key: hit.key ?? 'accountPct', count: hit.count, why: hit.key ? `Matches your risk limit: ${f.riskLimit}%.` : `Matches the share of the account${hit.count && hit.count !== f.contracts ? ` for ${hit.count} contract${hit.count > 1 ? 's' : ''}` : ''}: ${Math.abs(hit.value).toFixed(1).replace(/\.0$/, '')}%.` };
     if (/\b(?:advis\w+|experts?|rule of thumb|many|most(?! you)|traders|generally|usually|never|limit|rule|cap|at most|no more than)\b/i.test(before)) return { verdict: UNSUPPORTED, why: `Your trade gives no source for ${n.raw}.` };
     return wrong('accountPct', `The share of the account is ${showFact('accountPct', f)}, not ${n.raw}.`, showFact('accountPct', f));
@@ -209,7 +215,7 @@ function checkNumber(sentence, n, f, counts, sum) {
     return wrong('maxLoss', `${n.raw} is the price per share. The whole trade costs ${money(f.maxLoss)}.`, money(f.maxLoss));
   const gap = checkGap(n, before, after, all, f);
   if (gap?.result) return gap.result;
-  const matches = x => ({ verdict: SUPPORTED, key: x.key, count: x.count, why: x.key === 'exercise' ? `${f.side === 'call' ? 'Buying' : 'Selling'} ${x.count * 100} shares at the strike comes to ${money(x.value)}.` : x.key === 'stockWorth' ? `${x.count * 100} shares at today's price are worth ${money(x.value)}.` : x.key === 'costOf' ? `${x.count} contract${x.count > 1 ? 's' : ''} cost${x.count > 1 ? '' : 's'} ${money(x.value)}.` : x.key === 'fitPremium' ? `At ${money(x.value)} a share, ${x.count === 1 ? 'one contract costs' : `${x.count} contracts cost`} ${money(f.limitDollars)}, which is your limit.` : x.count && x.count !== f.contracts ? `${x.count} contract${x.count > 1 ? 's' : ''} would be ${x.value.toFixed(1).replace(/\.0$/, '')}% of your account.` : `Matches the ${names[x.key]}: ${showFact(x.key, f)}.` });
+  const matches = x => ({ verdict: SUPPORTED, key: x.key, count: x.count, why: x.key === 'exercise' ? `${f.side === 'call' ? 'Buying' : 'Selling'} ${x.count * 100} shares at the strike comes to ${money(x.value)}.` : x.key === 'stockWorth' ? `${x.count * 100} shares at today's price are worth ${money(x.value)}.` : x.key === 'costOf' ? `${x.count} contract${x.count > 1 ? 's' : ''} cost${x.count > 1 ? '' : 's'} ${money(x.value)}.` : x.key === 'intrinsicTotal' ? `${x.count * 100} shares have ${money(x.value)} of intrinsic value today.` : x.key === 'timeTotal' ? `${x.count * 100} shares hold ${money(x.value)} of time value.` : x.key === 'fitPremium' ? `At ${money(x.value)} a share, ${x.count === 1 ? 'one contract costs' : `${x.count} contracts cost`} ${money(f.limitDollars)}, which is your limit.` : x.count && x.count !== f.contracts ? `${x.count} contract${x.count > 1 ? 's' : ''} would be ${x.value.toFixed(1).replace(/\.0$/, '')}% of your account.` : `Matches the ${names[x.key]}: ${showFact(x.key, f)}.` });
   if (gap) return matches(gap.hit);
   if (n.kind === 'percent' && f.movePct != null && /^\s*(?:rise|climb|gain|jump|increase|move|fall|drop|decline|dip|slide|rally)\b/i.test(after) && GOAL.test(text) && !/\bstrike\b/i.test(after)) {
     const hit = all.find(x => x.key === 'movePct');
@@ -220,7 +226,9 @@ function checkNumber(sentence, n, f, counts, sum) {
     let wanted = topics[direct].keys[n.kind];
     if (direct === 'move') wanted = goal ? wanted.slice(0, 1) : reach ? wanted.slice(1) : wanted;
     const clause = before.split(/[.;,]/).pop() + after.slice(0, 14), whole = /\b(?:trade|position|total|all|altogether|whole|entire)\b/i;
-    if (n.kind === 'money' && ['cost', 'maxLoss'].includes(direct) && all.some(x => x.key === 'premium') && (!/per share|a share|each share|\/share|per-share|apiece|premium/i.test(text) && whole.test(text) || /\b(?:trade|position|deal|whole thing)\b[^.;,]{0,20}\b(?:costs?|sets?)\b/i.test(clause) && !/share/i.test(clause))) return wrong('maxLoss', `${n.raw} is the price per share. The whole trade costs ${money(f.maxLoss)}.`, money(f.maxLoss));
+    const hasMaxLoss = readNumbers(text).some(x => x !== n && x.kind === 'money' && close(x.value, f.maxLoss, x, text));
+    if (n.kind === 'money' && ['cost', 'maxLoss'].includes(direct) && all.some(x => x.key === 'premium') && !hasMaxLoss && (!/per share|a share|each share|\/share|per-share|apiece|premium/i.test(text) && whole.test(text) || /\b(?:trade|position|deal|whole thing)\b[^.;,]{0,20}\b(?:costs?|sets?)\b/i.test(clause) && !/share/i.test(clause))) return wrong('maxLoss', `${n.raw} is the price per share. The whole trade costs ${money(f.maxLoss)}.`, money(f.maxLoss));
+    if (direct === 'cost' && all.some(x => x.key === 'limitDollars') && (aboutLimit.test(text) || /\b(?:or less|or lower|at most|would need|needs? to)\b/i.test(text))) return matches(all.find(x => x.key === 'limitDollars'));
     if (['premium', 'cost'].includes(direct) && all.some(x => x.key === 'fitPremium') && /\b(?:fit|stay|within|under|need|or less|or lower|at most)\b/i.test(text)) return matches(all.find(x => x.key === 'fitPremium'));
     const hit = wanted.map(k => all.find(x => x.key === k)).find(Boolean) ?? (['maxLoss', 'cost', 'premium'].includes(direct) ? all.find(x => x.key === 'costOf' || x.count) : null);
     if (hit) return matches(hit);
@@ -314,7 +322,7 @@ const fieldWords = [
 const hype = /\b(?:guarantee[ds]?|risk[- ]free|can(?:no|')t lose(?! more)|no (?:way|chance) (?:to|of) los|sure thing|easy money|free money|act (?:now|fast)|don['’]t miss|last chance|to the moon|100% (?:safe|certain|win))/i;
 
 const overWords = /\b(?:exceed|over|above|beyond|break|violat|too (?:big|large|much)|larger than|bigger than|more than|well past|double|twice|more\b[^.;]{0,40}\bthan)\w*/i;
-const fitWords = /\b(?:fits?|within|under|below|meets?|compl(?:y|ies)|inside|respects?|stays?|(?:not|n['’]t) exceed)\b/i;
+const fitWords = /\b(?:fits?|within|under|below|meets?|compl(?:y|ies)|inside|respects?|stays?|clears?|passes?|(?:not|n['’]t) exceed)\b/i;
 const rule = (verdict, why, extra = {}) => ({ verdict, by: 'rule', why, ...extra });
 
 // Facts about this trade that wording can get wrong without using a number.
@@ -322,7 +330,7 @@ function tradeRules(sentence, f, counts) {
   const text = plain(sentence), other = f.side === 'call' ? 'put' : 'call';
   if (!/\b(?:trade|position|deal|purchase|order|this|that|it|which) puts\b/i.test(text) && new RegExp(`\\b(?:the|this|your|(?:is|be|as) an?|\\d) (?:\\w+ ){0,2}${other}s?\\b(?! (?:about|around|roughly|nearly|almost|only|just|over|under|more|less|too|you|your|a|an|at|money|that|this|[$\\d]))`, 'i').test(text) && !new RegExp(`\\b${f.side}s?\\b`, 'i').test(text))
     return rule(CONTRADICTED, `This trade buys a ${f.side}, not a ${other}.`);
-  if (new RegExp(`\\b(?:right|option) to ${f.side === 'call' ? 'sell' : 'buy'}\\b`, 'i').test(text) && !/\bnot\b/i.test(text)) return rule(CONTRADICTED, `A ${f.side} is the right to ${f.side === 'call' ? 'buy' : 'sell'} shares at the strike price, not to ${f.side === 'call' ? 'sell' : 'buy'} them.`);
+  if (new RegExp(`\\b(?:right|option)(?:,?\\s*but\\s+not\\s+(?:the\\s+|an?\\s+)?obligation,?)?\\s+to ${f.side === 'call' ? 'sell' : 'buy'}\\b`, 'i').test(text) && !/\b(?:not|no) (?:the )?(?:right|option|to (?:buy|sell))\b/i.test(text)) return rule(CONTRADICTED, `A ${f.side} is the right to ${f.side === 'call' ? 'buy' : 'sell'} shares at the strike price, not to ${f.side === 'call' ? 'sell' : 'buy'} them.`);
   if (new RegExp(`\\ba ${other} option`, 'i').test(text)) return rule(UNSUPPORTED, `This describes a ${other}. Your trade is a ${f.side}.`);
   const said = text.match(/\b(?:(?:this|the|your|whole) (?:trade|position|order|purchase)|you(?:'re| are) buying)\b[^.;,]{0,10}\b(?:is|are|of|buys?|covers?|for|uses?|involves|buying)\s+(?:just |only |exactly )*(a single|one|two|three|four|five|six)\s+(?:[A-Z]{1,6}\s+)?(?:call |put |option )*contracts?\b/i);
   const saidCount = said && COUNT[said[1].toLowerCase().replace('a ', '')];
@@ -332,8 +340,9 @@ function tradeRules(sentence, f, counts) {
   if (none && !/room for/i.test(none[0])) return rule(f.costPerContract > f.limitDollars + 1e-9 ? SUPPORTED : CONTRADICTED, `One contract would risk ${money(f.costPerContract)} and the limit is ${money(f.limitDollars)}.`);
   if (f.overLimit != null && !/\b(?:or less|or lower|at most|must cost|would need|needs? a|would have to|you'd need)\b/i.test(text) && /\b(?:risk )?(?:limit|tolerance|budget|cap)\b|(?:risk|\d%|own|your) rule/i.test(text) && !/\btime limit|limit order|no (?:upper )?limit|(?:not|un)\s?limited/i.test(text)) {
     const bare = text.replace(/\b(?:no|not) more than\b|\bat most\b|\bnever (?:risk|risking) more than\b/gi, ' ');
-    const fits = fitWords.test(text) && !/\b(?:not|n't) (?:\w+ )?(?:fit|within|meet|comply|stay)/i.test(text);
-    const over = !/(?:not|n't) exceed/i.test(text) && overWords.test(bare) || /\b(?:not|n't) (?:\w+ )?(?:fit|within|meet|comply|stay)/i.test(text);
+    const negFit = /(?:\bnot|\w+n't) (?:\w+ )?(?:fit|within|meet|comply|stay|clear|pass)/i.test(text);
+    const fits = fitWords.test(text) && !negFit;
+    const over = !/(?:\bnot|\w+n't) exceed/i.test(text) && overWords.test(bare) || negFit;
     const some = counts.filter(k => k !== f.contracts), k = some.length === 1 ? some[0] : null;
     const what = /\b(?:instead|if you|only if|to (?:stay|fit|keep|get)|cut|reduce|reducing|drop(?:ping)? to|smaller|fewer|consider|just (?:one|1|two|2))\b|\b(?:could|would) (?:\w+ )?(?:fit|stay|be|put|risk|exceed|break|need)\b/i.test(text);
     if (fits !== over && !(what && k == null) && counts.length < 2) {
@@ -355,11 +364,11 @@ function tradeRules(sentence, f, counts) {
 function optionRules(sentence, f) {
   const text = plain(sentence), call = f.side === 'call', paid = `The most you can lose is the ${money(f.maxLoss)} you paid.`;
   const no = /\b(?:not|never|no longer|(?:is|are|do|does|ca|wo)n't|can't|won't|cannot)\b/i.test(text);
-  if (/\bunlimited\b|\bno (?:upper |real |fixed |set )?(?:limit|cap|ceiling|maximum)\b|\buncapped\b|\blimitless\b/i.test(text)) {
+  if (/\bunlimited\b|\b(?:no|without(?: any)?) (?:upper |real |fixed |set )?(?:limit|cap|ceiling|maximum)\b|\buncapped\b|\blimitless\b/i.test(text)) {
     const gain = /\b(?:profits?|gains?|upside|rewards?|make|earn|returns?|worth)\b/i.test(text), lose = /\b(?:loss(?:es)?|los[es]|downside|risk)\b/i.test(text);
-    if (gain && !lose) return call ? rule(no && !/\bno\b/i.test(text) ? CONTRADICTED : SUPPORTED, 'A bought call has no fixed limit on its gain, because the stock can keep rising.', { topic: 'gain' })
+    if (gain && !lose) return call ? rule(no && !/\bno\b|\bwithout\b/i.test(text) ? CONTRADICTED : SUPPORTED, 'A bought call has no fixed limit on its gain, because the stock can keep rising.', { topic: 'gain' })
       : rule(CONTRADICTED, `A put stops gaining when the stock reaches $0. The most this one can make is ${money(f.maxProfit)}.`, { topic: 'gain' });
-    if (lose && !gain && !no) return rule(CONTRADICTED, paid, { topic: 'loss' });
+    if (lose && !gain && (!no || /\bwithout\b/i.test(text))) return rule(CONTRADICTED, paid, { topic: 'loss' });
   }
   const most = /\bmost (?:that )?you (?:can|could|stand to|may|might|will|would) (?:make|gain|earn|profit)\b|\bmax(?:imum)? (?:possible )?(?:profit|gain)\b/i;
   if (most.test(text) && /\b(?:premium|what you paid|amount you paid)\b/i.test(text.slice(text.search(most))) && !/\bminus\b|\bless\b|-/.test(text)) return rule(CONTRADICTED, call ? 'A bought call has no fixed limit on its gain, because the stock can keep rising.' : `The most this put can make is ${money(f.maxProfit)}, if the stock falls to $0.`, { topic: 'gain' });
@@ -375,15 +384,16 @@ function optionRules(sentence, f) {
   if (/\b(?:end up|left|walk away|finish) with nothing\b|\blose (?:everything|it all|all of it|all your money|every (?:dollar|cent|penny)|your (?:entire|whole|full) (?:investment|premium|stake))\b/i.test(text) && !no) return rule(SUPPORTED, `You can lose the whole ${money(f.maxLoss)}.`, { topic: 'loss' });
   if (/\balways (?:gets?|have|has|keeps?|recovers?|retains?|holds?)\b[^.;]{0,24}\b(?:back|something|value)\b|\b(?:guaranteed|sure) to get\b[^.;]{0,20}\bback\b/i.test(text)) return rule(CONTRADICTED, `You can lose the whole ${money(f.maxLoss)}.`, { topic: 'loss' });
   const decay = /\btime (?:decay|value)\b|\btheta\b|\btime (?:is|works|will work|keeps working|isn't|is not) (?:working )?(?:against|on your side|your (?:friend|enemy)|running)\b|\bclock (?:is |keeps |works )*(?:tick|against|runs?)|\b(?:eats?|eating|wears?|wearing|chips?|chipping) (?:away|into)\b|\bpassing (?:days?|weeks?)\b|\blos(?:e|es|ing) (?:some )?value (?:as|every|each|with|over)\b|\b(?:value|premium) (?:shrinks|drops|falls|erodes|decays|fades) (?:as|every|each|with|over)\b/i;
-  if (/\btime (?:is|works|will work|keeps working)[^.;]{0,16}\b(?:on your side|for you|in your favou?r)\b|\b(?:time decay|theta)\b[^.;]{0,20}\b(?:helps?|benefits?|favou?rs?|works? for)\b|\bworks? in your favou?r\b|\b(?:calls?|puts?|options?|contracts?|it)\b[^.;]{0,20}\bgains? value (?:as (?:expir\w*|time|the (?:clock|days))|(?:each|every|with each|with every|over) (?:day|week|time|month|passing))|\bwaiting (?:longer |a while |around )?(?:helps|is free|pays|costs (?:you )?nothing|works for)\b|\b(?:(?:each|every|passing|extra|more) (?:day|week|month)s?|passage of time|time passing)\b[^.;]{0,70}\b(?:more valuable|worth more|gains? value|adds? value|helps? you)\b|\bwait as long as you (?:like|want|need)\b|\bno (?:rush|hurry)\b|\b(?:keeps?|holds?|retains?|keep) (?:its|their|the|your|all its|all of its) (?:\w+ )?(?:value|premium|worth)\b|\btime (?:is|does|has|will) ?(?:not|n't|no) (?:be )?(?:a |an |any |matter|really )*(?:concern|problem|issue|factor|matter|effect|hurt)/i.test(text) && !/\b(?:not|n't)\b[^.;]{0,14}\b(?:on your side|for you)\b/i.test(text))
+  if (/\btime (?:is|works|will work|keeps working)[^.;]{0,16}\b(?:on your side|for you|in your favou?r)\b|\b(?:time decay|theta)\b[^.;]{0,30}\b(?:helps?|benefits?|favou?rs?|works? for|works? to your advantage|adds? value|gains? value)\b|\bworks? (?:in your favou?r|to your advantage)\b|\b(?:calls?|puts?|options?|contracts?|it)\b[^.;]{0,20}\bgains? value (?:as (?:expir\w*|time|the (?:clock|days))|(?:each|every|with each|with every|over) (?:day|week|time|month|passing))|\bwaiting (?:longer |a while |around )?(?:helps|is free|pays|costs (?:you )?nothing|works for)\b|\b(?:(?:each|every|passing|extra|more) (?:day|week|month)s?|passage of time|time passing)\b[^.;]{0,70}\b(?:more valuable|worth more|gains? value|adds? value|helps? you)\b|\bwait as long as you (?:like|want|need)\b|\bno (?:rush|hurry)\b|\b(?:keeps?|holds?|retains?|keep) (?:its|their|the|your|all its|all of its) (?:\w+ )?(?:value|premium|worth)\b|\btime (?:is|does|has|will) ?(?:not|n't|no) (?:be )?(?:a |an |any |matter|really )*(?:concern|problem|issue|factor|matter|effect|hurt)/i.test(text) && !/\b(?:not|n't)\b[^.;]{0,14}\b(?:on your side|for you)\b/i.test(text)
+    || decay.test(text) && /\b(?:won't|will not|can't|cannot|doesn't|does not|never) (?:\w+ )?(?:take|hurt|affect|harm|erode|reduce|shrink|lose)\b/i.test(text))
     return rule(CONTRADICTED, 'Time works against an option buyer. The option can lose value every day, even if the stock does not move.', { topic: 'time' });
-  if (decay.test(text) && !/\b(?:slows|stops|no time decay|doesn't (?:lose|matter|affect)|does not (?:lose|matter|affect)|only (?:matters|starts|happens|affects|begins)|ignore)\b/i.test(text)) return rule(SUPPORTED, 'An option loses time value as expiration gets closer.', { topic: 'time' });
+  if (decay.test(text) && !/\b(?:slows|stops|no time decay|doesn't (?:lose|matter|affect)|does not (?:lose|matter|affect)|won't|only (?:matters|starts|happens|affects|begins)|ignore)\b/i.test(text)) return rule(SUPPORTED, 'An option loses time value as expiration gets closer.', { topic: 'time' });
   if (/\b(?:can't|cannot|not allowed to|unable to)\b[^.;]{0,16}\b(?:sell|close|exit)\b[^.;]{0,30}\b(?:before|early|until)\b|\b(?:must|have to) (?:hold|wait|keep)\b[^.;]{0,30}\buntil expir/i.test(text)) return rule(CONTRADICTED, 'A bought option can be sold before it expires.', { topic: 'early' });
   if (/\b(?:don't|do not|needn't|never) (?:have to |need to )(?:hold|wait|keep)\b/i.test(text)) return rule(SUPPORTED, 'A bought option can be sold before it expires, at whatever it is worth then.', { topic: 'early' });
   if (/\b(?:sell|close|exit|get out)\b[^.;]{0,40}\b(?:before (?:expir\w*|then|that|the)|early|any ?time|at any point)\b/i.test(text) && /\b(?:can|could|may|allowed|able|option to|most traders|many traders|don't have to|do not have to)\b/i.test(text)) return rule(SUPPORTED, 'A bought option can be sold before it expires, at whatever it is worth then.', { topic: 'early' });
   if (/\bright\b[^.;]{0,90}\b(?:no|not|without|never|n't)\b[^.;]{0,24}\bobligat|\bright\b[^.;]{0,90}\b(?:doesn't|does not|never|don't|do not|nothing|no one)\b[^.;]{0,12}\b(?:force|require|have to|oblige|make you|must)/i.test(text)) return rule(SUPPORTED, `Buying a ${f.side} gives you a right. You never have to use it.`, { topic: 'right' });
   if (f.intrinsic != null && /\b(?:intrinsic|built-in) value\b/i.test(text) && !/\bif\b/i.test(text)) {
-    const none = /\b(?:no|zero|without(?: any)?|not have any|n't have any) (?:\w+ )?(?:intrinsic|built-in) value\b|\b(?:intrinsic|built-in) value\b[^.;]{0,16}\b(?:is|of) (?:zero|\$0)\b/i.test(text), has = /\b(?:has|have|already has|already have|includes?|carry|carries|holds?|some) (?:\w+ )?(?:intrinsic|built-in) value\b/i.test(text);
+    const none = /\b(?:no|zero|without(?: any)?|not have any|n't have any) (?:\w+ )?(?:intrinsic|built-in) value\b|\b(?:intrinsic|built-in) value\b[^.;]{0,16}\b(?:is|of) (?:zero|\$0)\b/i.test(text), has = /\b(?:has|have|already has|already have|already holds?|includes?|carry|carries|holds?|some) (?:\$[\d,.]+ )?(?:per share (?:in|of) )?(?:\w+ )?(?:intrinsic|built-in) value\b/i.test(text);
     if (none || has) return rule(none === (f.intrinsic < 0.005) ? SUPPORTED : CONTRADICTED, `Used today, this ${f.side} would be worth ${money(f.intrinsic)} a share.${f.timeValue == null ? '' : ` The other ${money(f.timeValue)} of the premium pays for time.`}`, { topic: 'intrinsic' });
   }
   if (f.timeValue != null && /\b(?:most|much|majority|all|entire|whole)\b[^.;]{0,16}\b(?:premium|price|cost)\b[^.;]{0,36}\btime\b/i.test(text)) {

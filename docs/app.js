@@ -11,7 +11,7 @@ const numeric = ['strike', 'premium', 'contracts', 'account', 'riskLimit', 'spot
 const labels = { supported: 'Backed', contradicted: 'Wrong', unsupported: 'No source', advice: 'Advice', reading: 'Reading', unchecked: 'Not checked' };
 const phone = matchMedia('(max-width: 699px)');
 const still = matchMedia('(prefers-reduced-motion: reduce)');
-let model, job = 0, selected = 0, chosen = false, edited = false, shown; // shown: { result, state, trade, text }
+let model, job = 0, selected = 0, chosen = false, edited = false, shown, guessMode = false, guesses = new Map(); // shown: { result, state, trade, text }
 
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 const svg = (tag, attrs = {}, ...kids) => {
@@ -50,13 +50,13 @@ function explain(problem) {
 
 // ---------- the answer ----------
 function sentence(c, index, f) {
-  const kind = kindOf(c);
-  const span = el('span', { className: `claim ${kind}${c.row ? ' row' : ''}`, tabIndex: 0 });
+  const kind = kindOf(c), hidden = guessMode && !guesses.has(index);
+  const span = el('span', { className: `claim ${hidden ? 'masked' : kind}${c.row ? ' row' : ''}`, tabIndex: 0 });
   span.setAttribute('role', 'button');
   span.dataset.index = index;
   const body = el('span', { className: 'said' });
   let at = 0;
-  for (const n of [...c.numbers ?? []].sort((a, b) => a.at - b.at)) {
+  if (!hidden) for (const n of [...c.numbers ?? []].sort((a, b) => a.at - b.at)) {
     const fix = correction(n, f);
     if (!fix || n.at < at) continue;
     const text = written(n), start = c.sentence.indexOf(text, n.at);
@@ -69,7 +69,8 @@ function sentence(c, index, f) {
   // The mark stays on the same line as the first word.
   const head = body.firstChild, word = head.nodeType === 3 ? head.data.match(/^\S+/)?.[0] ?? '' : '';
   if (word) head.data = head.data.slice(word.length);
-  span.append(el('span', { className: 'sr', textContent: `${labels[kind]}: ` }), el('span', { className: 'keep' }, mark(kind), el('span', { className: 'said', textContent: word })), body);
+  if (hidden) span.append(el('span', { className: 'said', textContent: word }), body);
+  else span.append(el('span', { className: 'sr', textContent: `${labels[kind]}: ` }), el('span', { className: 'keep' }, mark(kind), el('span', { className: 'said', textContent: word })), body);
   const pick = () => {
     // On phones the receipt moves, so hold the chosen sentence still.
     const top = span.getBoundingClientRect().top;
@@ -105,9 +106,29 @@ function headline({ claims, facts: f, counts }) {
 
 // ---------- the receipt ----------
 function paper(c, f, evidence) {
+  if (guessMode && !guesses.has(selected)) {
+    const node = el('div', { className: 'paper guess' });
+    node.append(el('p', { className: 'quote', textContent: `“${c.sentence}”` }));
+    node.append(el('p', { className: 'guess-note', textContent: 'Before opening the receipt, what do you think of this claim?' }));
+    const actual = kindOf(c) === 'advice' ? 'unsupported' : kindOf(c);
+    const row = el('div', { className: 'guess-choices' }, ...['supported', 'contradicted', 'unsupported'].map(choice => {
+      const b = el('button', { type: 'button', className: 'secondary', textContent: labels[choice] });
+      b.onclick = () => {
+        if (shown.state === 'pending' && c.by === 'none') return;
+        guesses.set(selected, { choice, ok: choice === actual });
+        show(shown.result, shown.state, shown.trade, shown.text);
+      };
+      return b;
+    }));
+    node.append(row);
+    if (shown.state === 'pending' && c.by === 'none') node.append(el('p', { className: 'term', textContent: 'Wait a moment for the language model to finish reading this sentence.' }));
+    return el('div', { className: 'shadow' }, node);
+  }
   const r = buildReceipt(c, f, evidence, shown.state);
   const node = el('div', { className: `paper ${r.verdict}` });
   node.append(el('p', { className: 'quote', textContent: `“${c.sentence}”` }));
+  const g = guessMode && guesses.get(selected);
+  if (g) node.append(el('p', { className: 'guess-hit', textContent: g.ok ? `Your guess (${labels[g.choice]}) matched.` : `You guessed ${labels[g.choice]}.` }));
   if (r.lines.length) node.append(el('dl', {}, ...r.lines.map(l => el('div', { className: `line ${l.kind}` }, el('dt', { textContent: l.label }), el('dd', { textContent: l.value })))));
   for (const t of r.notes) node.append(el('p', { className: 'why', textContent: t }));
   for (const t of r.defs) node.append(el('p', { className: 'term', textContent: t }));
@@ -185,18 +206,26 @@ function show(result, state, trade, text) {
   select(false);
   if (focused != null) $('out').querySelector(`[data-index="${focused}"]`)?.focus({ preventScroll: true });
 
-  const [a, b] = headline(result);
+  const [a, b] = guessMode ? ['Read the AI answer first.', 'Spot any mistake before checking the receipt.'] : headline(result);
   $('headline').replaceChildren(el('span', { textContent: a }), ' ', el('span', { textContent: b }));
-  $('tradeLine').textContent = `The trade: the right to ${f.side === 'call' ? 'buy' : 'sell'} ${f.contracts * 100} ${f.ticker} shares at ${money(f.strike)}, bought for ${money(f.premium)} a share. Choose a sentence to see the working.`;
+  $('tradeLine').textContent = `The trade: the right to ${f.side === 'call' ? 'buy' : 'sell'} ${f.contracts * 100} ${f.ticker} shares at ${money(f.strike)}, bought for ${money(f.premium)} a share. Choose a sentence to ${guessMode ? 'guess and see the working' : 'see the working'}.`;
 
   const left = claims.filter(c => c.by === 'none').length, tips = claims.filter(c => c.topic === 'advice').length;
-  const tally = [['supported', counts.supported, 'backed'], ['contradicted', counts.contradicted, 'wrong'], ['unsupported', counts.unsupported - left - tips, 'with no source'],
-    ['advice', tips, tips === 1 ? 'is advice' : 'are advice'],
-    [state === 'pending' ? 'reading' : 'unchecked', left, state === 'pending' ? 'still reading' : 'not checked']];
-  $('tally').replaceChildren(...tally.filter((t, i) => i < 3 || t[1]).map(([kind, number, word]) => el('span', { className: kind }, mark(kind), `${number} ${word}`)));
+  if (guessMode) {
+    const doneCount = guesses.size, rightCount = [...guesses.values()].filter(g => g.ok).length;
+    $('tally').replaceChildren(el('span', { textContent: `${doneCount} of ${claims.length} sentences checked` + (doneCount ? ` · ${rightCount} guessed right` : '') }));
+  } else {
+    const tally = [['supported', counts.supported, 'backed'], ['contradicted', counts.contradicted, 'wrong'], ['unsupported', counts.unsupported - left - tips, 'with no source'],
+      ['advice', tips, tips === 1 ? 'is advice' : 'are advice'],
+      [state === 'pending' ? 'reading' : 'unchecked', left, state === 'pending' ? 'still reading' : 'not checked']];
+    $('tally').replaceChildren(...tally.filter((t, i) => i < 3 || t[1]).map(([kind, number, word]) => el('span', { className: kind }, mark(kind), `${number} ${word}`)));
+  }
   payoff();
   $('copyCorrected').disabled = false;
   $('shareLink').disabled = false;
+  $('guessToggle').disabled = false;
+  $('guessToggle').setAttribute('aria-pressed', String(guessMode));
+  $('guessToggle').textContent = guessMode ? 'Reveal all marks' : 'Test yourself first';
 }
 
 function corrected(f) {
@@ -263,6 +292,7 @@ async function check() {
     return false;
   }
   chosen = false;
+  guesses.clear();
   $('status').textContent = 'Checking the numbers…';
   const first = await checkText(trade, text, null);
   if (id !== job) return false;
@@ -319,6 +349,12 @@ form.addEventListener('input', () => { edited = true; });
 examples.forEach((e, i) => $('example').append(new Option(e.name, i)));
 $('example').onchange = () => { if (/^\d+$/.test($('example').value)) loadExample(+$('example').value); };
 $('copyCorrected').onclick = () => shown && copy(corrected(shown.result.facts), $('copyCorrected'));
+$('guessToggle').onclick = () => {
+  if (!shown) return;
+  guessMode = !guessMode;
+  if (guessMode) { guesses.clear(); selected = 0; chosen = true; }
+  show(shown.result, shown.state, shown.trade, shown.text);
+};
 $('shareLink').onclick = () => {
   if (!shown) return;
   const fragment = `#r=${encodeShare({ trade: shown.trade, text: shown.text })}`;
