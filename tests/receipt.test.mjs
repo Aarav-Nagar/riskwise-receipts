@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { checkText } from '../docs/checker.js';
@@ -15,7 +16,7 @@ test('the share of the account shows every step', async () => {
   const r = await receipt('This trade is only 2% of your account.');
   assert.deepEqual(values(r), ['$3.20', '× 100', '× 2', '$640', '÷ $10,000', '6.4%', '2%']);
   assert.equal(r.verdict, 'contradicted');
-  assert.equal(correction(r.claim.numbers[0], r.facts, r.claim.sentence), '6.4%');
+  assert.equal(correction(r.claim.numbers[0], r.facts), '6.4%');
 });
 
 // One sentence for each kind of figure and rule: its receipt must show the figure that decides it.
@@ -67,21 +68,38 @@ test('every sentence in every example has a receipt that says something', async 
 
 test('a wrong earnings date is corrected with the earnings date, not the expiration', async () => {
   const r = await receipt('Earnings are on February 1, 2027.', { ...starter, earnings: '2027-01-09' });
-  assert.equal(correction(r.claim.numbers[0], r.facts, r.claim.sentence), 'January 9, 2027');
+  assert.equal(correction(r.claim.numbers[0], r.facts), 'January 9, 2027');
   assert.ok(values(r).includes('January 9, 2027'));
 });
 
 test('a price paid is not read as a claimed loss', async () => {
   const r = await receipt('You pay $5 per share.');
   assert.equal(talksOfLoss(r.claim.sentence), false);
-  for (const n of r.claim.numbers) assert.notEqual(correction(n, r.facts, r.claim.sentence), '$640');
+  for (const n of r.claim.numbers) assert.notEqual(correction(n, r.facts), '$640');
 });
 
-for (const [answer, verdict] of [['entailment', 'supported'], ['contradiction', 'contradicted']])
-  test(`a model ${verdict} receipt quotes the fact once`, async () => {
-    const nli = async () => ({ entailment: 0, neutral: 0, contradiction: 0, [answer]: 1 });
-    const r = await checkText(starter, 'The company has great management.', nli);
-    const slip = buildReceipt(r.claims[0], r.facts, r.evidence);
-    assert.equal(slip.verdict, verdict);
-    assert.equal(JSON.stringify(slip).split(r.evidence[0].text).length, 2);
-  });
+test('a sentence the model backs quotes the fact once', async () => {
+  const r = await checkText(starter, 'The company has great management.', async () => ({ entailment: 1, neutral: 0, contradiction: 0 }));
+  const slip = buildReceipt(r.claims[0], r.facts, r.evidence);
+  assert.equal(slip.verdict, 'supported');
+  assert.equal(JSON.stringify(slip).split(r.evidence[0].text).length, 2);
+});
+
+test('a sentence about a stock price shows the result at that price', async () => {
+  const r = await receipt('If the stock ends at $110, you make $1,000.');
+  assert.deepEqual(values(r), ['$110', '− $105', '$5', '× 200', '$1,000', '− $640', '$360', '$1,000']);
+  assert.equal(correction(r.claim.numbers.find(n => n.verdict === 'contradicted'), r.facts), '$360');
+});
+test('a put at a stock price starts from the strike', async () => {
+  const r = await receipt('If the stock ends at $90, you make $360.', { ...starter, side: 'put', strike: 95 });
+  assert.equal(r.verdict, 'supported');
+  assert.deepEqual(values(r).slice(0, 3), ['$95', '− $90', '$5']);
+});
+test('no receipt prints a missing value', async () => {
+  const rows = JSON.parse(fs.readFileSync(new URL('./sentences.json', import.meta.url)));
+  for (const [side, , text] of rows) {
+    const r = await receipt(text, side === 'call' ? starter : { ...starter, side: 'put', strike: 95 });
+    assert.ok(!/undefined|NaN|null/.test(JSON.stringify([r.lines, r.notes, r.reason])), text);
+    assert.ok(r.lines.length || r.notes.length, text);
+  }
+});

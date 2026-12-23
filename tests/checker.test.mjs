@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buildFacts, evidenceSentences, validateTrade } from '../docs/facts.js';
@@ -83,3 +84,29 @@ test('no backing means unsupported, never a silent pass', async () => {
   assert.equal((await one(call, 'The company has strong leadership.', neutral)).verdict, 'unsupported');
   assert.equal((await one(call, 'The company has strong leadership.', null)).verdict, 'unsupported');
 });
+test('the model can back a sentence but never marks one wrong', async () => {
+  assert.equal((await one(call, 'The company has strong leadership.', async () => ({ entailment: 0, neutral: 0, contradiction: 1 }))).verdict, 'unsupported');
+  assert.equal((await one(call, 'The company has strong leadership.', async () => ({ entailment: 0.9, neutral: 0, contradiction: 0.1 }))).verdict, 'supported');
+});
+
+// True and false sentences about one call (strike $105) and one put (strike $95): [side, 'T' or 'F', sentence].
+const put = { ...call, side: 'put', strike: 95 };
+for (const [side, truth, text] of JSON.parse(fs.readFileSync(new URL('./sentences.json', import.meta.url))))
+  test(`${side}, ${truth === 'T' ? 'true' : 'false'}: ${text}`, async () => assert.equal((await one({ ...(side === 'call' ? call : put), ticker: 'DEMO' }, text, neutral)).verdict, truth === 'T' ? 'supported' : 'contradicted'));
+
+test('a price table is checked row by row', async () => {
+  const r = await checkText(call, '| Stock price | Profit or loss |\n|---|---|\n| $100 | -$640 |\n| $110 | +$1,000 |\n| $120 | +$2,360 |', neutral);
+  assert.deepEqual(r.claims.map(c => c.verdict), ['supported', 'contradicted', 'supported']);
+  assert.equal(r.claims[1].numbers.find(n => n.verdict === 'contradicted').fix, '$360');
+});
+test('a wrong sentence about a price names a price that shows it', async () => {
+  const c = await one(call, 'Above $105, you start making a profit.', neutral);
+  assert.equal(c.verdict, 'contradicted'); assert.ok(c.price > 105 && c.price < 108.2); assert.equal(c.numbers[0].fix, '$108.20');
+});
+test('worked sums are recomputed', async () => {
+  assert.equal((await one(call, '2 contracts × 100 shares × $3.20 = $640.', neutral)).verdict, 'supported');
+  const c = await one(call, '2 contracts × 100 shares × $3.20 = $620.', neutral);
+  assert.equal(c.verdict, 'contradicted'); assert.equal(c.numbers.at(-1).fix, '$640');
+  assert.equal((await one(call, '5% of your $10,000 account is $50.', neutral)).verdict, 'contradicted');
+});
+test('advice is not marked right or wrong', async () => assert.equal((await one(call, 'Check the open interest before you buy.', neutral)).topic, 'advice'));

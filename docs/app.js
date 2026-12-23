@@ -8,7 +8,7 @@ const LIB = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/dist/t
 const $ = id => document.getElementById(id), form = $('form'), receipt = $('receipt'), slot = $('receiptSlot');
 const fields = [...form.elements].filter(x => x.name);
 const numeric = ['strike', 'premium', 'contracts', 'account', 'riskLimit', 'spot', 'iv', 'openInterest', 'volume', 'bid', 'ask'];
-const labels = { supported: 'Backed', contradicted: 'Wrong', unsupported: 'No source', reading: 'Reading', unchecked: 'Not checked' };
+const labels = { supported: 'Backed', contradicted: 'Wrong', unsupported: 'No source', advice: 'Advice', reading: 'Reading', unchecked: 'Not checked' };
 const phone = matchMedia('(max-width: 699px)');
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 let model, job = 0, selected = 0, chosen = false, edited = false, shown; // shown: { result, state, trade, text }
@@ -19,10 +19,10 @@ const svg = (tag, attrs = {}, ...kids) => {
   for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
   n.append(...kids); return n;
 };
-// The hand-checked marks: a tick, a cross, a question, a waiting ring.
-const strokes = { supported: 'M2 9l4 4 8-10', contradicted: 'M3 3l10 10M13 3L3 13', unsupported: 'M5 5.5a3 3 0 1 1 4 2.8c-.8.3-1 .9-1 1.900M8 13.500v.010', reading: 'M8 2.500a5.500 5.500 0 1 1-5.500 5.500', unchecked: 'M3 8h10' };
+// The hand-checked marks: a tick, a cross, a question, a dash for advice, a waiting ring.
+const strokes = { supported: 'M2 9l4 4 8-10', contradicted: 'M3 3l10 10M13 3L3 13', unsupported: 'M5 5.5a3 3 0 1 1 4 2.8c-.8.3-1 .9-1 1.900M8 13.500v.010', advice: 'M3 8h10', reading: 'M8 2.500a5.500 5.500 0 1 1-5.500 5.500', unchecked: 'M3 8h10' };
 const mark = kind => svg('svg', { class: 'mark', viewBox: '0 0 16 16', 'aria-hidden': 'true' }, svg('path', { d: strokes[kind] }));
-const kindOf = c => c.by === 'none' ? (shown.state === 'pending' ? 'reading' : 'unchecked') : c.verdict;
+const kindOf = c => c.topic === 'advice' ? 'advice' : c.by === 'none' ? (shown.state === 'pending' ? 'reading' : 'unchecked') : c.verdict;
 
 // ---------- the form ----------
 function setForm(trade, text) {
@@ -51,13 +51,13 @@ function explain(problem) {
 // ---------- the answer ----------
 function sentence(c, index, f) {
   const kind = kindOf(c);
-  const span = el('span', { className: `claim ${kind}`, tabIndex: 0 });
+  const span = el('span', { className: `claim ${kind}${c.row ? ' row' : ''}`, tabIndex: 0 });
   span.setAttribute('role', 'button');
   span.dataset.index = index;
   const body = el('span', { className: 'said' });
   let at = 0;
-  for (const n of c.numbers ?? []) {
-    const fix = correction(n, f, c.sentence);
+  for (const n of [...c.numbers ?? []].sort((a, b) => a.at - b.at)) {
+    const fix = correction(n, f);
     if (!fix || n.at < at) continue;
     const text = written(n), start = c.sentence.indexOf(text, n.at);
     if (start < 0) continue;
@@ -87,7 +87,7 @@ const lossFigures = c => talksOfLoss(c.sentence) ? (c.numbers ?? []).filter(n =>
 
 function costliest(claims, f) {
   const gap = c => Math.max(-1, ...lossFigures(c).map(n => Math.abs(f.maxLoss - n.value)));
-  const score = c => gap(c) >= 0 ? 1e12 + gap(c) : c.verdict === 'contradicted' ? 2 : c.verdict === 'unsupported' && c.by !== 'none' ? 1 : 0;
+  const score = c => gap(c) >= 0 ? 1e12 + gap(c) : c.verdict === 'contradicted' ? 2 : kindOf(c) === 'unsupported' ? 1 : 0;
   return claims.reduce((best, c, i) => score(c) > score(claims[best]) ? i : best, 0);
 }
 
@@ -189,8 +189,9 @@ function show(result, state, trade, text) {
   $('headline').replaceChildren(el('span', { textContent: a }), ' ', el('span', { textContent: b }));
   $('tradeLine').textContent = `The trade: the right to ${f.side === 'call' ? 'buy' : 'sell'} ${f.contracts * 100} ${f.ticker} shares at ${money(f.strike)}, bought for ${money(f.premium)} a share. Choose a sentence to see the working.`;
 
-  const left = claims.filter(c => c.by === 'none').length;
-  const tally = [['supported', counts.supported, 'backed'], ['contradicted', counts.contradicted, 'wrong'], ['unsupported', counts.unsupported - left, 'with no source'],
+  const left = claims.filter(c => c.by === 'none').length, tips = claims.filter(c => c.topic === 'advice').length;
+  const tally = [['supported', counts.supported, 'backed'], ['contradicted', counts.contradicted, 'wrong'], ['unsupported', counts.unsupported - left - tips, 'with no source'],
+    ['advice', tips, tips === 1 ? 'is advice' : 'are advice'],
     [state === 'pending' ? 'reading' : 'unchecked', left, state === 'pending' ? 'still reading' : 'not checked']];
   $('tally').replaceChildren(...tally.filter((t, i) => i < 3 || t[1]).map(([kind, number, word]) => el('span', { className: kind }, mark(kind), `${number} ${word}`)));
   payoff();
@@ -331,7 +332,7 @@ new ResizeObserver(() => { const w = $('payoffArea').clientWidth; if (shown && w
 if (results) {
   const p = x => `${(100 * x).toFixed(0)}%`;
   const head = el('tr', {}, ...['Method', 'Unbacked claims flagged', 'Flags that were right', 'Backed claims kept'].map(t => el('th', { scope: 'col', textContent: t })));
-  const body = results.rows.map(r => el('tr', {}, el('th', { scope: 'row', textContent: r.name }), ...[r.recall, r.precision, r.kept].map(x => el('td', { textContent: p(x) }))));
+  const body = results.rows.map(r => el('tr', {}, el('th', { scope: 'row', textContent: r.name }), ...[r.recall, r.precision, r.kept].map((x, i) => { const td = el('td', { textContent: p(x) }); td.dataset.label = head.cells[i + 1].textContent; return td; })));
   $('resultsBody').append(...results.notes.map(t => el('p', { textContent: t })), el('div', { className: 'scroll', tabIndex: 0 }, el('table', {}, el('thead', {}, head), el('tbody', {}, ...body))));
 }
 

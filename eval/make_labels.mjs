@@ -4,7 +4,7 @@
 // T could be cut short (left out): see maybeCut below
 // G general or filler text that is not about this trade (left out of the score)  A ambiguous (left out)
 import fs from 'node:fs';
-import { splitClaims } from '../docs/checker.js';
+import { splitClaims } from './v1/checker.js';
 const labels = {
   KITE: 'CCCCCGGGGGGGG', LUMN: 'CCGGSGCGGGGGUU', MRSH: 'CSCCUUUGGC', NIMB: 'CSSSCCUGGGUUU', ORCH: 'CUCCSSUGCGU',
   PLUM: 'CCCCUSGGGCUCC', QUIL: 'CUCCGGUGU', RVEN: 'CCUCUGUUUUU', SLTE: 'CCUUCUGSGGCU', TIDE: 'CCCCSCCGGAGU', UMBR: 'CSGGGGGGSCU',

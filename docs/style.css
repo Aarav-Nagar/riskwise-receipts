@@ -38,7 +38,8 @@ p{margin:0 0 12px;text-wrap:pretty}
 .contradicted .mark{color:var(--red)} .contradicted .said{text-decoration:underline double var(--red)}
 .contradicted:has(del) .said{text-decoration:none}
 .unsupported .mark{color:var(--soft)} .unsupported .said{text-decoration:underline dotted var(--soft) 3px}
-.reading,.unchecked{color:var(--soft)}
+.reading,.unchecked,.advice{color:var(--soft)}
+.claim.row{display:block;margin:6px 0;padding:4px 0;line-height:1.6;font-size:.9em}
 .claim:hover{background:#eeecf8}
 .claim[aria-pressed=true]{background:#e2dff5;box-shadow:0 0 0 4px #e2dff5;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .fix,.keep{white-space:nowrap}
@@ -103,7 +104,7 @@ button:disabled{opacity:.55;cursor:default}
 .stamp{display:flex;align-items:center;gap:8px;font-size:26px;font-weight:800;line-height:1.2;margin-bottom:4px!important}
 .stamp .mark{width:24px;height:24px}
 .verdict.contradicted{color:var(--red)}
-.verdict.unsupported,.verdict.reading,.verdict.unchecked{color:var(--ink)}
+.verdict.unsupported,.verdict.reading,.verdict.unchecked,.verdict.advice{color:var(--ink)}
 .feed{animation:feed .32s cubic-bezier(.16,1,.3,1)}
 @keyframes feed{from{clip-path:inset(0 -60px 100% -60px);transform:translateY(-18px)}to{clip-path:inset(0 -60px -60px -60px);transform:none}}
 
@@ -158,5 +159,11 @@ footer p{margin:2px 0}
   form{padding:16px}
   h2{font-size:26px}
   .inline select{max-width:200px}
+  /* Each method becomes its own small list, so nothing is cut off at the side. */
+  .scroll{padding:4px 14px}
+  table{min-width:0} thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  tbody tr{display:block;padding:12px 0;border-bottom:1px solid #d5d2e8} tbody tr:last-child{border:0}
+  tbody th,tbody td{display:flex;justify-content:space-between;gap:16px;border:0;padding:2px 0}
+  tbody th{font-size:16px} tbody td::before{content:attr(data-label)}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

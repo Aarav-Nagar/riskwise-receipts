@@ -73,9 +73,20 @@ export function buildFacts(t) {
   }
   if (f.earnings != null)
     f.earningsBefore = parseDay(f.earnings) >= parseDay(t.asOf) && parseDay(f.earnings) <= parseDay(t.expiration);
+  // Figures a good explanation often adds. Each comes from the inputs above.
+  f.maxProfit = call ? null : breakeven * 100 * t.contracts;
+  f.overBy = limit == null ? null : Math.abs(maxLoss - f.limitDollars);
+  f.fitPremium = limit == null ? null : f.limitDollars / 100;
+  f.strikeGap = f.spot == null ? null : Math.abs(t.strike - f.spot);
+  f.strikeGapPct = f.spot == null ? null : f.strikeGap / f.spot * 100;
+  f.intrinsic = f.spot == null ? null : Math.max(0, call ? f.spot - t.strike : t.strike - f.spot);
+  f.timeValue = f.spot == null || f.intrinsic > t.premium ? null : t.premium - f.intrinsic;
   f.missing = Object.keys(optionalFields).filter(k => t[k] == null);
   return f;
 }
+
+/** "both contracts", "all 3 contracts" */
+export const everyOne = n => n === 2 ? 'both contracts' : `all ${n} contracts`;
 
 export const money = x => {
   const digits = Math.abs(x - Math.round(x)) < 0.005 ? 0 : 2;
