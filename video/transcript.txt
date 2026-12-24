@@ -20,7 +20,7 @@ You can also test yourself. Hide the marks, read the answer, and make your own g
 
 This is a real answer from a small A.I. model, about another made-up trade. It said you could lose five thousand dollars. The real figure is one thousand, three hundred and seventy seven.
 
-That was not rare. This small model made sixty four claims we could score. The trade details backed only nine.
+That was not rare. Of sixty four claims we could score from this small model, twenty eight contradicted the trade. Twenty seven had no source, and only nine were backed.
 
 Enter your own call or put, paste what your chatbot told you, and check every sentence.
 
