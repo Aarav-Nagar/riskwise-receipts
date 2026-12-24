@@ -54,6 +54,6 @@ npm test
 
 ## Credits
 
-Made by Aarav Nagar for ForgeHacks, December 2026, building on the idea behind [RiskWise](https://github.com/Aarav-Nagar/RiskWise). Uses Transformers.js, nli-deberta-v3-xsmall and Qwen2.5-1.5B-Instruct (all Apache 2.0), with Schibsted Grotesk and Sometype Mono (SIL OFL).
+Made by Aarav Nagar for ForgeHacks, December 2026, and everything here was made during the event. The idea builds on [RiskWise](https://github.com/Aarav-Nagar/RiskWise), an earlier app, but no RiskWise code was copied. The app runs nli-deberta-v3-xsmall through Transformers.js. Qwen2.5-1.5B-Instruct wrote the chatbot answers for the first test. All three are Apache 2.0. Fonts: Schibsted Grotesk and Sometype Mono, SIL OFL.
 
 **AI help:** Claude Code wrote the code, tests, labels and text at Aarav's request. OpenAI Codex helped with the redesign, and Google Gemini helped fix the checker, add guess mode and write part of the second test. Code: [MIT](LICENSE).
