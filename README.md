@@ -67,9 +67,8 @@ How the first test was run:
 
 - Single-leg long calls and puts only.
 - The first test has only 9 backed claims, so its "kept" rate is rough.
-- It wrongly rejects "You could end up with nothing", which is true. This accounts for most of the 16 false alarms.
-- It can pass a sentence whose number matches the wrong fact. One test answer gave the premium as the strike price, and the checker missed it.
-- It can misread odd wording. "You pay $5" is treated as a maximum-loss claim, "1000 shares" of open interest is read as shares in the trade, and one false "unlimited gain" sentence was marked backed. We found these after the test and left the checker frozen.
+- It can misread odd wording. "You pay $5" is treated as a maximum-loss claim, so the verdict is right but the reason it gives is not.
+- The mistakes we found in the first test (rejecting "You could end up with nothing", accepting the premium as the strike price, and backing a false "unlimited gain") are fixed. We fixed them after seeing them, so the first test no longer counts as unseen, and neither does the second.
 - "No source" means your inputs don't back the claim. The claim may still be true.
 - The test answers came from a small model. Stronger chatbots make fewer and subtler mistakes.
 - This is an educational tool. It does not recommend trades.
