@@ -1,0 +1,47 @@
+1
+00:00:00,000 --> 00:00:06,880
+The AI said you could lose $3.20. The real answer is $640.
+
+2
+00:00:06,920 --> 00:00:16,080
+$3.20 is the price per share. This trade covers 200 shares.
+
+3
+00:00:16,120 --> 00:00:21,200
+The real loss is 200 times the loss the AI described.
+
+4
+00:00:21,240 --> 00:00:26,480
+It said 2% of the account. It is 6.4%.
+
+5
+00:00:26,520 --> 00:00:35,000
+A small language model reads the wording, inside your browser.
+
+6
+00:00:35,040 --> 00:00:43,120
+“No source” means your trade details don’t back it. Look it up.
+
+7
+00:00:43,160 --> 00:00:50,120
+Test yourself first: guess before you see the marks.
+
+8
+00:00:50,160 --> 00:01:01,680
+A real AI answer: it said $5,000. The real maximum loss is $1,377.
+
+9
+00:01:01,720 --> 00:01:07,400
+Check your own trade and your own chatbot’s answer.
+
+10
+00:01:07,440 --> 00:01:16,120
+New trades, frozen checker: 113 of 125 false statements caught.
+
+11
+00:01:16,160 --> 00:01:27,560
+211 of 246 true statements backed. 18 wrongly crossed out. Labels were written by AI.
+
+12
+00:01:27,600 --> 00:01:33,320
+RiskWise Receipts   •   Aarav Nagar   •   Built with Claude Code, Codex and Gemini, synthetic voice

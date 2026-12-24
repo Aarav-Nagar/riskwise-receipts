@@ -51,7 +51,7 @@ try:
             assert page.evaluate("!!document.querySelector('.passage #receipt')") == (w < 700)
             if w < 700: assert page.evaluate("document.querySelector('.claim[aria-pressed=true]').nextElementSibling.id") == 'receipt'
         # chart labels stay inside the picture and clear of each other, for calls and puts
-        for w in (1440, 390, 320):
+        for w in (1440, 820, 390, 320):
             page.set_viewport_size({'width': w, 'height': 844})
             for i in ('1', '2', '3', '0'):
                 page.select_option('#example', i); page.wait_for_function(done, timeout=60000); time.sleep(0.3)
@@ -59,6 +59,8 @@ try:
                   const out = t.filter(([, r]) => r.left < s.left - 1 || r.right > s.right + 1).map(([n]) => 'outside: ' + n);
                   t.forEach(([a, p], i) => t.slice(i + 1).forEach(([b, q]) => { if (p.left < q.right - 1 && q.left < p.right - 1 && p.top < q.bottom - 4 && q.top < p.bottom - 4) out.push(a + ' / ' + b) })); return out }""")
                 assert not bad, (w, i, bad)
+                # the receipt stays on screen while scrolling, so the chart must never run under it
+                if w >= 700: assert page.evaluate("document.querySelector('.payoff svg').getBoundingClientRect().right <= document.getElementById('receiptSlot').getBoundingClientRect().left"), (w, i)
                 if w < 1440: page.locator('.payoff').screenshot(path=str(shots / f'chart-{w}-{i}.png'))
         page.select_option('#example', '0'); page.wait_for_function(done, timeout=60000)
         page.fill('[name=ticker]', 'KITE'); assert 'made up' in page.inner_text('#answerSource'); page.click('#run')

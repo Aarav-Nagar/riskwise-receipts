@@ -68,6 +68,7 @@ button:disabled{opacity:.55;cursor:default}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 8px}
 .note{font-size:14px;max-width:70ch}
 .payoff{margin:26px 0 0}
+#payoffArea{margin-right:64px} /* the receipt overlaps this column and stays on screen while scrolling */
 .payoff figcaption{font-weight:800;font-size:20px;margin-bottom:4px}
 .payoff svg{display:block;max-width:100%;overflow:visible;font-size:15px}
 .payoff text{fill:var(--ink);font-weight:500;paint-order:stroke;stroke:var(--paper);stroke-width:5px;stroke-linejoin:round}
@@ -140,6 +141,7 @@ footer p{margin:2px 0}
   header,main,footer{padding-inline:22px}
   .stage{grid-template-columns:minmax(0,1fr) 360px}
   #receiptSlot{margin-left:-28px}
+  #payoffArea{margin-right:44px}
   .reply{padding:22px 46px 16px 20px}
   .passage{font-size:18px}
   .paper{padding-inline:20px}
@@ -154,6 +156,7 @@ footer p{margin:2px 0}
   .intro p{margin-top:8px}
   .stage{display:block}
   #receiptSlot{display:none}
+  #payoffArea{margin-right:0}
   .reply{padding:18px 16px 14px}
   .passage{font-size:18px}
   #receipt{margin:8px 0 14px;line-height:1.5}

@@ -1,59 +1,220 @@
-"""Record the narrated demo from the local app. Usage: python video/make_demo.py <output.mp4>"""
-import os, pathlib, re, subprocess, sys, tempfile, time, wave
+"""Make a narrated 1080p walkthrough from the real app.
+Requires Python with Playwright, Chromium, imageio-ffmpeg, and Piper TTS.
+Set PIPER_PYTHON and PIPER_VOICE to a Piper interpreter and en_US-ljspeech-high.onnx.
+The output is a video, timed captions and a plain text transcript.
+"""
+import functools, http.server, json, math, os, pathlib, socketserver, subprocess, sys
+import tempfile, threading, wave
 import imageio_ffmpeg
 from playwright.sync_api import sync_playwright
-root = pathlib.Path(__file__).resolve().parents[1]; out = pathlib.Path(sys.argv[1]).resolve(); tmp = pathlib.Path(tempfile.mkdtemp()); ff = imageio_ffmpeg.get_ffmpeg_exe()
-LINES = [
- "New options traders often ask a chatbot to explain a trade. The answer sounds confident, even when the numbers are made up. RiskWise Receipts checks each sentence before you believe it.",
- "You enter the trade, then paste what the AI said. This starter example buys two call contracts from a ten thousand dollar account. Press check.",
- "The AI said the most you can lose is three dollars and twenty cents. That is the price per share. The real maximum loss is six hundred and forty dollars. It also said this is two percent of the account. It is six point four percent.",
- "Some sentences have no number, so a language model reads them. It runs in the browser, and nothing you typed is uploaded. It backs the claim that the stock must rise, and rejects the claim that time is on your side. Volatility was never entered, so that claim is marked no source.",
- "Choose any sentence and its receipt shows the working. The picture underneath shows the real loss next to the loss the AI claimed.",
- "Here is a real answer from a small AI model about another made-up trade. It said the most you could lose is five thousand dollars. The real figure is one thousand, three hundred and seventy seven. It also got the strike price wrong.",
- "We tested sixty four claims that the checker had not been tuned on. Fifty five had no backing in the trade details, and it flagged fifty three of them. It kept eight of the nine backed ones. Matching numbers alone flagged only twenty nine. The language model alone kept only four backed ones.",
- "It still makes mistakes. In a second test, it wrongly flagged sixteen of one hundred and fifty true sentences. The AI assistant that wrote the checker also wrote the labels, and they still need a human check. It covers single calls and puts, and it does not give trading advice.",
- "Claude Code wrote the software at Aarav Nagar's request, OpenAI Codex models helped with the redesign, and this narration is computer generated. RiskWise Receipts. Check the claim before you take the trade.",
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+DOCS = ROOT / 'docs'
+HERE = ROOT / 'video'
+PIPER_PY = pathlib.Path(os.environ.get('PIPER_PYTHON', sys.executable))
+PIPER_VOICE = pathlib.Path(os.environ.get('PIPER_VOICE', HERE / 'voices/en_US-ljspeech-high.onnx')).resolve()
+FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
+FPS = 25
+
+
+class QuietHandler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+def serve():
+    handler = functools.partial(QuietHandler, directory=str(DOCS))
+    httpd = socketserver.ThreadingTCPServer(('127.0.0.1', 0), handler)
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    return httpd, f'http://127.0.0.1:{httpd.server_address[1]}/'
+
+
+# Narration, short on-screen caption and app action.
+SCENES = [
+    ("The A.I. said you could lose three dollars and twenty cents. The real answer is six hundred and forty dollars.",
+     "The AI said you could lose $3.20. The real answer is $640.", "start"),
+    ("Three twenty is a real number from this trade. But it is the price of one share, and the trade covers two hundred. The receipt shows the working.",
+     "$3.20 is the price per share. This trade covers 200 shares.", "receipt"),
+    ("Here is the gap between the loss it described and the loss you could really take.",
+     "The real loss is 200 times the loss the AI described.", "payoff"),
+    ("It also called this two percent of the account. It is six point four percent.",
+     "It said 2% of the account. It is 6.4%.", "share"),
+    ("Some sentences have no number. A small language model reads those inside your browser, so nothing you paste is uploaded.",
+     "A small language model reads the wording, inside your browser.", "words"),
+    ("Nobody entered the volatility, so this one says no source. That does not mean it is false. It means you should look it up.",
+     "“No source” means your trade details don’t back it. Look it up.", "source"),
+    ("You can also test yourself. Hide the marks, read the answer, and make your own guess before you open the receipt.",
+     "Test yourself first: guess before you see the marks.", "guess"),
+    ("This is a real answer from a small A.I. model, about another made-up trade. It said you could lose five thousand dollars. The real figure is one thousand, three hundred and seventy seven.",
+     "A real AI answer: it said $5,000. The real maximum loss is $1,377.", "real"),
+    ("Enter your own call or put, paste what your chatbot told you, and check every sentence.",
+     "Check your own trade and your own chatbot’s answer.", "own"),
+    ("We froze the checker, then tested it on twelve new trades. It caught one hundred and thirteen of one hundred and twenty five false statements.",
+     "New trades, frozen checker: 113 of 125 false statements caught.", "results"),
+    ("It backed two hundred and eleven of two hundred and forty six true ones, but wrongly crossed out eighteen. An A.I. assistant wrote the labels, and no person has checked them yet.",
+     "211 of 246 true statements backed. 18 wrongly crossed out. Labels were written by AI.", "limits"),
+    ("RiskWise Receipts. Before you trust the answer, ask for the receipt.",
+     "RiskWise Receipts   •   Aarav Nagar   •   Built with Claude Code, Codex and Gemini, synthetic voice", "finish"),
 ]
-ps = ['Add-Type -AssemblyName System.Speech', '$s = New-Object System.Speech.Synthesis.SpeechSynthesizer']
-for i, t in enumerate(LINES): ps += [f"$s.SetOutputToWaveFile('{tmp / f'{i}.wav'}')", "$s.Speak('%s')" % t.replace("'", "''")]
-(tmp / 'say.ps1').write_text('\n'.join(ps + ['$s.Dispose()']), encoding='utf-8-sig')
-subprocess.run(['powershell', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', str(tmp / 'say.ps1')], check=True)
-def length(p):
-    with wave.open(str(p)) as w: return w.getnframes() / w.getframerate()
-dur = [length(tmp / f'{i}.wav') + 0.6 for i in range(len(LINES))]; print('narration', round(sum(dur), 1), 's'); assert sum(dur) < 175
-port = '4188'; server = subprocess.Popen(['node', 'serve.mjs'], cwd=root, env={**os.environ, 'PORT': port}, stdout=subprocess.DEVNULL); time.sleep(1)
-def see(page, what):
-    claim = what not in ('#form', '#payoffArea', '#results')
-    e = page.locator('.claim', has_text=what).first if claim else page.locator(what)
-    if claim: e.evaluate("e => e.click()")  # choose it first, so the click does not interrupt the scroll
-    e.evaluate("e => scrollTo({ top: scrollY + e.getBoundingClientRect().top - 110, behavior: 'smooth' })")
-try:
-    with sync_playwright() as p:
-        exe = pathlib.Path(os.environ['LOCALAPPDATA']) / 'ms-playwright/chromium-1255/chrome-win64/chrome.exe'
-        ctx = p.chromium.launch_persistent_context(str(tmp / 'profile'), executable_path=str(exe) if exe.exists() else None, viewport={'width': 1280, 'height': 720}, record_video_dir=str(tmp / 'v'), record_video_size={'width': 1280, 'height': 720})
-        done = "document.getElementById('status').textContent === 'Check finished.'"
-        warm = ctx.new_page(); warm.goto(f'http://127.0.0.1:{port}/'); warm.click('#run'); warm.wait_for_function(done, timeout=180000); warm.close()  # cache the model download
-        page = ctx.new_page(); page.goto(f'http://127.0.0.1:{port}/'); start = time.monotonic(); at = 0.0
-        def end(i):
-            global at
-            at += dur[i]; late = time.monotonic() - start - at
-            if late > 0.3: print('late in', i, round(late, 1))
-            time.sleep(max(0, -late))
-        page.mouse.move(640, 400); end(0)
-        see(page, '#form'); time.sleep(dur[1] - 2.2); page.click('#run'); end(1)
-        page.wait_for_function(done, timeout=60000); see(page, 'which is $3.20'); end(2)
-        see(page, 'has to go up'); end(3)
-        see(page, 'Your breakeven'); time.sleep(dur[4] / 2); see(page, '#payoffArea'); end(4)
-        page.select_option('#example', '1'); page.wait_for_function(done, timeout=60000); see(page, 'can lose in dollars'); time.sleep(8); see(page, '$20.50'); end(5)
-        see(page, '#results'); end(6); end(7)
-        page.evaluate("scrollTo({top:0,behavior:'smooth'})"); end(8); time.sleep(0.5)
-        raw = page.video.path(); total = time.monotonic() - start; ctx.close()
-finally: server.terminate()
-args = []
-for i in range(len(LINES)): args += ['-i', str(tmp / f'{i}.wav')]
-mix = ''.join(f'[{i}]apad=pad_dur=0.6[a{i}];' for i in range(len(LINES))) + ''.join(f'[a{i}]' for i in range(len(LINES))) + f'concat=n={len(LINES)}:v=0:a=1[a]'
-subprocess.run([ff, '-y', '-loglevel', 'error', *args, '-filter_complex', mix, '-map', '[a]', '-ar', '44100', str(tmp / 'all.wav')], check=True)
-info = subprocess.run([ff, '-i', raw], capture_output=True, text=True).stderr; h, m, s = re.search(r'Duration: (\d+):(\d+):([\d.]+)', info).groups()
-skip = max(0, int(h) * 3600 + int(m) * 60 + float(s) - total)  # recording starts before the page is ready
-subprocess.run([ff, '-y', '-loglevel', 'error', '-ss', f'{skip:.2f}', '-i', raw, '-i', str(tmp / 'all.wav'), '-c:v', 'libx264', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-shortest', '-movflags', '+faststart', str(out)], check=True)
-print('saved', out, out.stat().st_size)
+DONE = "document.getElementById('status').textContent === 'Check finished.'"
+
+
+def glide(p, selector, margin=40, steps=14):
+    start, end = p.evaluate("""([s,m]) => [scrollY, Math.max(0, Math.min(document.body.scrollHeight - innerHeight,
+        scrollY + document.querySelector(s).getBoundingClientRect().top - m))]""", [selector, margin])
+    for i in range(1, steps + 1):
+        p.evaluate("y => scrollTo({top: y, behavior: 'instant'})", start + (end - start) * (1 - math.cos(math.pi * i / steps)) / 2)
+        yield 1
+
+
+def choose(p, words):
+    p.locator('.claim', has_text=words).first.evaluate('e => e.click()')
+    p.wait_for_timeout(400)
+
+
+def scene(p, key):
+    if key == 'start':
+        p.wait_for_function(DONE, timeout=180000)
+        p.evaluate("scrollTo({top: 0, behavior: 'instant'})")
+    elif key == 'receipt':
+        choose(p, 'which is $3.20')
+    elif key == 'payoff':
+        yield from glide(p, '#payoffArea')
+    elif key == 'share':
+        yield from glide(p, 'body', 0)
+        choose(p, 'This trade is only')
+    elif key == 'words':
+        choose(p, 'Time is on')
+    elif key == 'source':
+        choose(p, 'Implied volatility')
+    elif key == 'guess':
+        p.locator('#guessToggle').evaluate('e => e.click()')
+        p.wait_for_timeout(400)
+        yield 105
+        p.locator('.guess-choices button', has_text='Wrong').click()
+        p.wait_for_timeout(400)
+    elif key == 'real':
+        p.locator('#guessToggle').evaluate('e => e.click()')
+        p.select_option('#example', '1')
+        p.wait_for_function(DONE, timeout=60000)
+        choose(p, 'can lose in dollars')
+        p.evaluate("scrollTo({top: 0, behavior: 'instant'})")
+    elif key == 'own':
+        yield from glide(p, '#editor', 20)
+    elif key == 'results':
+        yield from glide(p, '#results', 20)
+    elif key == 'limits':
+        yield from glide(p, '#results .limits', 300)
+    elif key == 'finish':
+        p.select_option('#example', '0')
+        p.wait_for_function(DONE, timeout=60000)
+        p.evaluate("scrollTo({top: 0, behavior: 'instant'})")
+    yield 1
+
+
+def synth_audio(tmp: pathlib.Path):
+    script = tmp / 'run_piper.py'
+    lines_json = tmp / 'lines.json'
+    dur_json = tmp / 'durations.json'
+    lines_json.write_text(json.dumps([c for c, _, _ in SCENES]), encoding='utf-8')
+    script.write_text(
+        "import json, pathlib, wave\n"
+        "from piper import PiperVoice\n"
+        f"voice = PiperVoice.load(r'{PIPER_VOICE}')\n"
+        f"lines = json.loads(pathlib.Path(r'{lines_json}').read_text(encoding='utf-8'))\n"
+        "out = []\n"
+        "for i, text in enumerate(lines):\n"
+        f"    p = pathlib.Path(r'{tmp}') / f'line_{{i}}.wav'\n"
+        "    with wave.open(str(p), 'wb') as f:\n"
+        "        voice.synthesize_wav(text, f)\n"
+        "    with wave.open(str(p), 'rb') as f:\n"
+        "        out.append({'file': str(p), 'seconds': f.getnframes() / f.getframerate()})\n"
+        f"pathlib.Path(r'{dur_json}').write_text(json.dumps(out), encoding='utf-8')\n",
+        encoding='utf-8',
+    )
+    subprocess.run([str(PIPER_PY), str(script)], check=True, env={**os.environ, "PYTHONUTF8": "1"})
+    return json.loads(dur_json.read_text(encoding='utf-8'))
+
+
+def stamp(sec: float) -> str:
+    ms = max(0, round(sec * 1000))
+    return f'{ms // 3600000:02}:{(ms // 60000) % 60:02}:{(ms // 1000) % 60:02},{ms % 1000:03}'
+
+
+def prepare_sound(tmp):
+    spoken = synth_audio(tmp)
+    lengths, captions, t = [], [], 0
+    with wave.open(str(tmp / 'track.wav'), 'wb') as out:
+        for i, (_, label, _) in enumerate(SCENES):
+            with wave.open(spoken[i]['file'], 'rb') as line:
+                sr = line.getframerate()
+                assert line.getsampwidth() == 2 and line.getnchannels() == 1
+                if i == 0:
+                    out.setparams(line.getparams())
+                n = math.ceil((spoken[i]['seconds'] + (1.35 if i == len(SCENES)-1 else 0.6)) * FPS)
+                before = int(sr * 0.16)
+                after = int(sr * n / FPS) - line.getnframes() - before
+                out.writeframes(b'\0\0' * before + line.readframes(line.getnframes()) + b'\0\0' * after)
+                lengths.append(n)
+                captions.append(f'{i+1}\n{stamp(t)} --> {stamp(t+n/FPS-.04)}\n{label}\n')
+                t += n / FPS
+    (tmp / 'labels.srt').write_text('\n'.join(captions), encoding='utf-8')
+    return lengths
+
+
+def capture(tmp, lengths):
+    httpd, url = serve()
+    frames = []
+    try:
+        with sync_playwright() as p:
+            exe = pathlib.Path(os.environ.get('LOCALAPPDATA', '')) / 'ms-playwright/chromium-1255/chrome-win64/chrome.exe'
+            browser = p.chromium.launch(executable_path=str(exe) if exe.exists() else None, args=[])
+            page = browser.new_page(viewport={'width': 1440, 'height': 720}, device_scale_factor=4/3)
+            errors = []
+            page.on('pageerror', lambda e: errors.append(str(e)))
+            page.goto(url, timeout=90000)
+            page.evaluate('document.fonts.ready')
+            for i, ((_, _, key), n) in enumerate(zip(SCENES, lengths)):
+                print(f'[{i+1}/{len(SCENES)}] {key} {n/FPS:.2f}s', flush=True)
+                remaining = n
+                for hold in scene(page, key):
+                    name = f'view-{len(frames):04}.png'
+                    page.screenshot(path=str(tmp / name), animations='disabled', timeout=60000)
+                    frames.append([name, hold])
+                    remaining -= hold
+                assert remaining >= 0, f'{key} exceeds narration by {-remaining/FPS:.2f}s'
+                frames[-1][1] += remaining
+            assert not errors, errors
+            browser.close()
+    finally:
+        httpd.shutdown()
+        httpd.server_close()
+    lines = ['ffconcat version 1.0']
+    for name, ticks in frames:
+        lines += [f"file '{name}'", f'duration {ticks/FPS:.3f}']
+    lines.append(f"file '{frames[-1][0]}'")
+    (tmp / 'shots.ffconcat').write_text('\n'.join(lines)+'\n', encoding='ascii')
+
+
+def main():
+    assert PIPER_VOICE.is_file(), 'Set PIPER_VOICE to a Piper model'
+    with tempfile.TemporaryDirectory(prefix='walkthrough_') as directory:
+        tmp = pathlib.Path(directory)
+        lengths = prepare_sound(tmp)
+        capture(tmp, lengths)
+        style = ('FontName=Segoe UI,Fontsize=11.4,PrimaryColour=&H00FFFFFF,Bold=1,'
+                 'Outline=0,Shadow=0,Alignment=2,MarginV=10,MarginL=8,MarginR=8')
+        vf = (f"fps={FPS},scale=1920:960:flags=lanczos,pad=1920:1080:0:0:color=0x1c1b4b,"
+              f"subtitles=labels.srt:force_style='{style}',format=yuv420p")
+        subprocess.run([FFMPEG, '-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', 'shots.ffconcat',
+                        '-i', 'track.wav', '-vf', vf, '-af', 'loudnorm=I=-16:TP=-1.8:LRA=9', '-ar', '48000',
+                        '-c:v', 'libx264', '-crf', '16', '-preset', 'veryfast', '-threads', '5', '-c:a', 'aac',
+                        '-b:a', '160k', '-movflags', '+faststart', '-t', f'{sum(lengths)/FPS:.3f}',
+                        str(HERE / 'receipts-demo.mp4')], cwd=tmp, check=True)
+        (HERE / 'captions.srt').write_bytes((tmp / 'labels.srt').read_bytes())
+        (HERE / 'transcript.txt').write_text('\n\n'.join(s[0] for s in SCENES)+'\n', encoding='utf-8')
+        print(f'Created {HERE / "receipts-demo.mp4"} ({sum(lengths)/FPS:.2f} seconds).')
+
+
+if __name__ == '__main__':
+    main()
