@@ -2,11 +2,17 @@ The A.I. said you could lose three dollars and twenty cents. The real answer is 
 
 Three twenty is a real number from this trade. But it is the price of one share, and the trade covers two hundred. The receipt shows the working.
 
+Beginners ask chatbots about trades like this one. The answer sounds sure, so there is no obvious reason to doubt it. RiskWise Receipts checks it, one sentence at a time.
+
 Here is the gap between the loss it described and the loss you could really take.
 
 It also called this two percent of the account. It is six point four percent.
 
+How does it know? You type in the trade. A plain calculator, not an A.I., works out the loss, the breakeven and the days left. Then it compares every number in the answer.
+
 Some sentences have no number. A small language model reads those inside your browser, so nothing you paste is uploaded.
+
+That model can never overrule the calculator, and it never writes advice. Asking a second chatbot would only give you one more answer to trust.
 
 Nobody entered the volatility, so this one says no source. That does not mean it is false. It means you should look it up.
 
@@ -14,10 +20,14 @@ You can also test yourself. Hide the marks, read the answer, and make your own g
 
 This is a real answer from a small A.I. model, about another made-up trade. It said you could lose five thousand dollars. The real figure is one thousand, three hundred and seventy seven.
 
+That was not rare. This small model made sixty four claims we could score. The trade details backed only nine.
+
 Enter your own call or put, paste what your chatbot told you, and check every sentence.
 
 We froze the checker, then tested it on twelve new trades. It caught one hundred and thirteen of one hundred and twenty five false statements.
 
 It backed two hundred and eleven of two hundred and forty six true ones, but wrongly crossed out eighteen. An A.I. assistant wrote the labels, and no person has checked them yet.
+
+One wrong number can cost a beginner hundreds of dollars. This check is free, needs no account, and shows its working, so you learn to catch the next mistake yourself.
 
 RiskWise Receipts. Before you trust the answer, ask for the receipt.

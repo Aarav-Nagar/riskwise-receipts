@@ -1,47 +1,147 @@
 1
-00:00:00,000 --> 00:00:06,880
-The AI said you could lose $3.20. The real answer is $640.
+00:00:00,160 --> 00:00:03,681
+The A.I. said you could lose three dollars and twenty cents.
 
 2
-00:00:06,920 --> 00:00:16,080
-$3.20 is the price per share. This trade covers 200 shares.
+00:00:03,681 --> 00:00:06,615
+The real answer is six hundred and forty dollars.
 
 3
-00:00:16,120 --> 00:00:21,200
-The real loss is 200 times the loss the AI described.
+00:00:07,240 --> 00:00:10,076
+Three twenty is a real number from this trade.
 
 4
-00:00:21,240 --> 00:00:26,480
-It said 2% of the account. It is 6.4%.
+00:00:10,076 --> 00:00:14,268
+But it is the price of one share, and the trade covers two hundred.
 
 5
-00:00:26,520 --> 00:00:35,000
-A small language model reads the wording, inside your browser.
+00:00:14,268 --> 00:00:16,180
+The receipt shows the working.
 
 6
-00:00:35,040 --> 00:00:43,120
-“No source” means your trade details don’t back it. Look it up.
+00:00:16,800 --> 00:00:20,044
+Beginners ask chatbots about trades like this one.
 
 7
-00:00:43,160 --> 00:00:50,120
-Test yourself first: guess before you see the marks.
+00:00:20,044 --> 00:00:24,391
+The answer sounds sure, so there is no obvious reason to doubt it.
 
 8
-00:00:50,160 --> 00:01:01,680
-A real AI answer: it said $5,000. The real maximum loss is $1,377.
+00:00:24,391 --> 00:00:27,829
+RiskWise Receipts checks it, one sentence at a time.
 
 9
-00:01:01,720 --> 00:01:07,400
-Check your own trade and your own chatbot’s answer.
+00:00:28,440 --> 00:00:32,921
+Here is the gap between the loss it described and the loss you could really take.
 
 10
-00:01:07,440 --> 00:01:16,120
-New trades, frozen checker: 113 of 125 false statements caught.
+00:00:33,560 --> 00:00:36,458
+It also called this two percent of the account.
 
 11
-00:01:16,160 --> 00:01:27,560
-211 of 246 true statements backed. 18 wrongly crossed out. Labels were written by AI.
+00:00:36,458 --> 00:00:38,308
+It is six point four percent.
 
 12
-00:01:27,600 --> 00:01:33,320
-RiskWise Receipts   •   Aarav Nagar   •   Built with Claude Code, Codex and Gemini, synthetic voice
+00:00:38,920 --> 00:00:39,996
+How does it know?
+
+13
+00:00:39,996 --> 00:00:46,893
+You type in the trade. A plain calculator, not an A.I., works out the loss, the breakeven and the days left.
+
+14
+00:00:46,893 --> 00:00:49,740
+Then it compares every number in the answer.
+
+15
+00:00:50,360 --> 00:00:58,162
+Some sentences have no number. A small language model reads those inside your browser, so nothing you paste is uploaded.
+
+16
+00:00:58,800 --> 00:01:03,026
+That model can never overrule the calculator, and it never writes advice.
+
+17
+00:01:03,026 --> 00:01:07,078
+Asking a second chatbot would only give you one more answer to trust.
+
+18
+00:01:07,680 --> 00:01:11,317
+Nobody entered the volatility, so this one says no source.
+
+19
+00:01:11,317 --> 00:01:13,324
+That does not mean it is false.
+
+20
+00:01:13,324 --> 00:01:15,331
+It means you should look it up.
+
+21
+00:01:15,960 --> 00:01:17,530
+You can also test yourself.
+
+22
+00:01:17,530 --> 00:01:22,531
+Hide the marks, read the answer, and make your own guess before you open the receipt.
+
+23
+00:01:23,160 --> 00:01:27,560
+This is a real answer from a small A.I. model, about another made-up trade.
+
+24
+00:01:27,560 --> 00:01:30,259
+It said you could lose five thousand dollars.
+
+25
+00:01:30,259 --> 00:01:34,131
+The real figure is one thousand, three hundred and seventy seven.
+
+26
+00:01:34,760 --> 00:01:35,902
+That was not rare.
+
+27
+00:01:35,902 --> 00:01:39,454
+This small model made sixty four claims we could score.
+
+28
+00:01:39,454 --> 00:01:41,738
+The trade details backed only nine.
+
+29
+00:01:42,360 --> 00:01:47,480
+Enter your own call or put, paste what your chatbot told you, and check every sentence.
+
+30
+00:01:48,080 --> 00:01:51,490
+We froze the checker, then tested it on twelve new trades.
+
+31
+00:01:51,490 --> 00:01:56,428
+It caught one hundred and thirteen of one hundred and twenty five false statements.
+
+32
+00:01:57,040 --> 00:02:03,491
+It backed two hundred and eleven of two hundred and forty six true ones, but wrongly crossed out eighteen.
+
+33
+00:02:03,491 --> 00:02:07,872
+An A.I. assistant wrote the labels, and no person has checked them yet.
+
+34
+00:02:08,480 --> 00:02:11,745
+One wrong number can cost a beginner hundreds of dollars.
+
+35
+00:02:11,745 --> 00:02:18,047
+This check is free, needs no account, and shows its working, so you learn to catch the next mistake yourself.
+
+36
+00:02:18,680 --> 00:02:19,817
+RiskWise Receipts.
+
+37
+00:02:19,817 --> 00:02:22,976
+Before you trust the answer, ask for the receipt.
