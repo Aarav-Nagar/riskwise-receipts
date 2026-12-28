@@ -12,23 +12,31 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, dir
     browser = pw.chromium.launch()
     page = browser.new_page(viewport={"width": 320, "height": 850})
     page.goto(f"http://127.0.0.1:{server.server_port}/practice.html")
+    def mark(slip):
+        for i, value in enumerate(slip):
+            page.check(f"input[name=claim{i}][value={value}]", force=True)
+        page.click("#review")
     page.click("#review")
     expect(page.locator("#diagnosis")).to_contain_text("each claim")
-    for field,value in zip(page.locator("#claims select").all(),"BWB"):
-        field.select_option(value)
-    page.click("#review")
-    page.locator("#claims select").last.select_option("M")
-    page.click("#review")
-    expect(page.locator("#diagnosis")).to_contain_text("All three correct")
+    mark("BWB")
+    expect(page.locator(".miss")).to_have_count(1)
+    mark("BWM")
+    expect(page.locator("#diagnosis")).to_contain_text("All three marks correct")
     expect(page.locator("#diagnosis")).to_contain_text("BWB")
-    page.click("#desk summary")
-    for i, choice in enumerate(["ask","ok","fix"]):
-        if i:
-            page.click("#another")
-        page.select_option("#call", choice)
-        expect(page.locator("#call")).to_be_disabled()
+    # Arrowing through the options must not submit a decision.
+    page.click("#call button:not(#another)")
+    expect(page.locator("#outcome")).to_contain_text("Pick a decision")
+    page.keyboard.press("ArrowRight")
+    page.keyboard.press("ArrowRight")
+    expect(page.locator("input[value=ask]")).to_be_checked()
+    expect(page.locator("#another")).to_be_hidden()
+    page.keyboard.press("Enter")
+    expect(page.locator("#outcome")).to_contain_text("1 of 1")
+    for choice in ["ok", "fix"]:
+        page.click("#another")
+        page.check(f"input[name=call][value={choice}]", force=True)
+        page.click("#call button:not(#another)")
     expect(page.locator("#outcome")).to_contain_text("3 of 3")
-    page.click("#teacher summary")
     page.click("#sample")
     expect(page.locator("#lesson")).to_contain_text("Missing evidence: 3")
     page.fill("#slips", "BWM XX")
@@ -36,7 +44,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, dir
     def answer(loss, evidence):
         page.fill("#loss", str(loss))
         page.select_option("#evidence", index=evidence)
-        page.click("form button")
+        page.click("#answer button")
 
     answer(3.20, 1)
     answer(640, 2)  # A correction cannot rewrite the first answer.

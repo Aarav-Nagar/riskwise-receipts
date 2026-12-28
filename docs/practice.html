@@ -1,80 +1,119 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RiskWise Receipts | Check a chatbot reply</title><link rel="icon" href="data:,">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RiskWise Receipts | Mark the chatbot's reply</title><link rel="icon" href="data:,">
 <style>
-*{box-sizing:border-box}body{margin:0;line-height:1.5;font-family:system-ui,sans-serif;color:#172f38;background:#f6f4ec}
-main{max-width:760px;padding:clamp(18px,4vw,42px);margin:4vh auto}
-h1{font:normal clamp(30px,5vw,48px)/1.07 Georgia,serif;margin:.6em 0}
-button,select,input{font:inherit;padding:10px;border:1px solid currentColor;background:white;color:inherit;max-width:100%}
-button,select{cursor:pointer}a{color:inherit;text-underline-offset:4px}button:hover,button:focus-visible{outline:3px solid currentColor;outline-offset:2px}
-footer{margin-top:24px;font-size:.86rem;border-top:1px solid;padding-top:14px}small{font:700 .8rem monospace;letter-spacing:.07em}
-
-@font-face{font-family:Roll;src:url(fonts/sometype-mono-latin-400-normal.woff2)}
-body{background:#e5e0da;color:#292551}main{max-width:600px;background:#fffef7;border-top:8px solid #35258b;box-shadow:0 8px 25px #37271d18}
-section{font:1rem/1.6 Roll,monospace;border-block:2px dashed #aaa49e;padding:16px 0}
-label{display:block;margin:12px 0}input{width:100%;font:1.2rem Roll,monospace}button{background:#372882;color:white;padding-inline:18px}
-#feedback{border-left:4px solid #bf491d;padding-left:14px}#feedback:empty{display:none}
-
-#report{border-top:2px dashed #aaa49e;margin:1.5rem 0}
-#report h2{font:1.7rem Georgia,serif}#report p{margin:.7em 0}
-#report ol{padding-left:1.6rem}#report li{margin:.6em 0}
-#report summary{cursor:pointer;font-weight:700}#report a{display:inline-block;padding:.7em 0}
-#progress{display:flex;gap:5px;margin:1rem 0}#progress span{height:5px;flex:1;background:#d9d5c9}
-#progress .done{background:#297065}#progress .active{background:#bf491d}
-@media print{form,#next,footer,#progress,#report a,#feedback,#quote{display:none}main{box-shadow:none;margin:auto}}
-table{width:100%;margin:1em 0;border-spacing:3px;text-align:center}caption{text-align:left;font-weight:700}
-th:first-child{text-align:left}td{font:bold 1.15rem/1.7 system-ui;background:#deeee5;color:#18533f}
-td[aria-label=Review]{background:#ffe2cc;color:#92320d}
-#triage,#teacher,#desk{border-top:2px dashed #aaa49e;padding:.85em 0}summary{cursor:pointer;font-weight:700}
-#claims label{font-family:Roll,monospace}#claims select{display:block;margin-top:.4em;width:100%}
-#diagnosis:not(:empty),#lesson:not(:empty){padding:.8em;background:#f0ecdb;white-space:pre-line}
-</style><main><small>RISKWISE RECEIPTS / PRACTICE ROLL</small>
-<h1>Would you trust the chatbot’s math?</h1>
-<p>A chatbot can get the cost right and still invent a reason to act. Check each claim before accepting its answer.</p>
-<details id="triage" open><summary>Start here · Mark up one chatbot reply</summary>
-<p>Made-up quote · 3 contracts at $1.25 per share, 100 shares each. Budget $350. No earnings date. Ignore fees.</p>
-<div id="claims"></div><button type="button" id="review">Check the three claims</button>
-<p role="status" id="diagnosis"></p></details>
-<details id="desk"><summary>Try three new replies · Send it back or accept it?</summary>
-<p>You edit a fictional class worksheet. Each contract covers 100 shares. Ignore fees. Check the arithmetic and the evidence before printing a reply.</p>
-<p id="reply"></p><label>Editorial decision <select id="call"><option value="">Decide</option><option value="fix">Return for correction</option><option value="ask">Request evidence</option><option value="ok">Accept as written</option></select></label>
-<p id="outcome" role="status"></p><button type="button" id="another" hidden>Next reply</button></details>
-<details id="teacher"><summary>Teachers · What should I reteach?</summary>
-<p>Enter one three-letter slip per first attempt, separated by spaces. Count each student once. Slips record judgments only. Use no names.</p>
-<label>Class slips <input id="slips" placeholder="BWM BBM BWW" autocomplete="off"></label>
-<button type="button" id="sample">Try fictional class</button>
-<p id="lesson" role="status"></p></details>
-<h2>Try it without the chatbot</h2><p> Each purchased contract covers 100 shares. Assume the option expires worthless and ignore fees. Check five quotes, then test yourself on five new ones. Only your first answer counts.</p>
-<div id="progress" aria-hidden="true"></div><section aria-live="polite" id="quote"></section>
-<form><label><span id="task">Maximum loss in dollars</span> <input required type="number" min="0" step=".01" id="loss" inputmode="decimal"></label>
+@font-face{font-family:Schibsted;src:url(fonts/schibsted-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Sometype;src:url(fonts/sometype-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Sometype;src:url(fonts/sometype-mono-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--paper:#f6c4cf;--ink:#221d52;--thermal:#2d2787;--soft:#4a4470;--slip:#fbfcff;--red:#a8001c;--green:#14603f;--rule:#8d86b8;--mono:Sometype,ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--paper)}
+body{margin:0;font:17px/1.5 Schibsted,system-ui,sans-serif;color:var(--ink)}
+.wrap{max-width:1136px;margin:auto;padding:0 20px}
+header{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline;padding:14px 0}
+header b{font-size:19px;letter-spacing:-.02em;margin-right:auto}header b a{text-decoration:none}
+a{color:inherit;text-underline-offset:4px}nav{display:flex;flex-wrap:wrap;gap:0 20px}nav a{padding:8px 0;font-size:15px}
+h1,h2{letter-spacing:-.025em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.2vw,52px);font-weight:800;margin:14px 0 10px;max-width:22ch}
+h2{font-size:clamp(25px,2.8vw,34px);font-weight:800;margin-bottom:10px}
+.lead{margin:0 0 24px;max-width:62ch}
+.desk{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start}
+.chat{background:#fff;border-radius:18px 18px 18px 3px;padding:24px;margin-top:22px;box-shadow:0 12px 30px #221d5220}
+.who{font-size:14px;color:var(--soft);margin:0 0 6px}
+.slip{background:var(--slip);font-family:var(--mono);padding:26px 22px 34px;margin-left:-14px;position:relative;filter:drop-shadow(0 10px 14px #221d5233);
+ clip-path:none;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%}
+.slip h2,.slip h3{font:700 16px/1.4 var(--mono);letter-spacing:0;margin:0 0 10px}
+.slip dl{margin:0}.slip dl div{display:flex;justify-content:space-between;gap:14px;padding:3px 0}.slip dt{color:var(--soft)}.slip dd{margin:0;text-align:right;font-weight:700}
+.print{border-top:2px dashed var(--rule);margin-top:12px;padding-top:12px;white-space:pre-line;color:var(--thermal)}
+.print:empty{display:none}.print.new{animation:feed .5s steps(8)}
+@keyframes feed{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@media(prefers-reduced-motion:reduce){.print.new{animation:none}html{scroll-behavior:auto}}
+fieldset{border:0;padding:14px 0;margin:0;min-width:0}fieldset+fieldset{border-top:1px solid #d8d4ea}
+legend{float:left;width:100%;font-weight:600;font-size:20px;line-height:1.35;padding:0;margin-bottom:9px}
+.marks{clear:both;display:flex;flex-wrap:wrap;gap:8px}
+.marks label{position:relative;display:block;margin:0}.marks input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.marks span{display:block;padding:9px 14px;border:2px solid var(--rule);border-radius:7px;font-weight:600;font-size:16px;background:#fff}
+.marks label:hover span{border-color:var(--ink)}
+.marks input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.marks input:focus-visible+span,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--thermal);outline-offset:3px}
+.marks input:disabled+span{cursor:default}.marks input:disabled:not(:checked)+span{color:#6b6688;border-color:#c9c5dd}
+.graded.right legend{text-decoration:underline;text-decoration-color:var(--green);text-decoration-thickness:3px;text-underline-offset:5px}
+.verdict{margin:9px 0 0;font-size:16px}.verdict:empty{display:none}.right .verdict{color:var(--green)}.miss .verdict{color:var(--red)}
+button{font:700 17px Schibsted,sans-serif;padding:12px 20px;border:2px solid var(--ink);border-radius:8px;background:var(--ink);color:#fff;cursor:pointer}
+button:hover{background:var(--thermal)}button.plain{background:transparent;color:var(--ink)}button.plain:hover{background:#ffffff70}
+section{padding:64px 0 0;scroll-margin-top:0}
+input[type=number],#slips,select{font:18px var(--mono);width:100%;padding:12px;border:2px solid var(--rule);border-radius:7px;background:#fff;color:var(--ink)}
+select{font-family:inherit;font-size:17px}form label{display:block;font-weight:600;margin:0 0 18px}form label>*{margin-top:6px}form label span{margin:0}
+.sheet{background:#fff;border-radius:18px;padding:24px;box-shadow:0 12px 30px #221d5220}
+#quote{font-size:19px}#feedback:not(:empty){border-left:4px solid var(--red);padding-left:14px}#feedback:empty{display:none}
+#progress{display:flex;gap:5px;margin:0 0 18px}#progress span{height:6px;flex:1;background:#dedaec}#progress .done{background:var(--thermal)}#progress .active{background:var(--red)}
+#report{margin-top:24px}#report ol{padding-left:1.5rem}#report li{margin:.6em 0}#report summary{cursor:pointer;font-weight:700}#report a{display:inline-block;padding:.7em 0}
+table{width:100%;margin:1em 0;border-spacing:3px;text-align:center;table-layout:fixed}caption{text-align:left;font-weight:700}th:first-child{text-align:left;width:6em}
+td{font:700 18px/1.7 var(--mono);background:#dceee4;color:var(--green)}td[aria-label=Review]{background:#fbdde1;color:var(--red)}
+#lesson p{margin:4px 0 0}.tally{margin:10px 0 16px}.tally div{display:grid;grid-template-columns:240px 1fr;align-items:center;padding:4px 0}.tally dd{margin:0;display:flex;flex-wrap:wrap;gap:4px}.tally i{width:18px;height:18px;border-radius:4px;background:#dceee4;border:2px solid var(--green)}.tally .x{background:var(--red);border-color:var(--red)}@media(max-width:560px){.tally div{grid-template-columns:1fr}}#lesson:not(:empty){background:#fff;padding:18px;border-radius:8px}
+.enter{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;max-width:620px}
+#more .chat p.say{font-size:22px;font-weight:600;line-height:1.35;margin:0 0 6px}
+footer{margin-top:64px;padding:20px 0 40px;border-top:1px solid var(--ink);font-size:15px}
+[hidden]{display:none!important}
+@media(max-width:760px){.desk{grid-template-columns:minmax(0,1fr)}.slip{margin:0 10px;order:-1;padding:18px 16px 28px}.chat{margin-top:-10px;padding:34px 16px 18px}section{padding-top:48px}.enter{grid-template-columns:1fr}legend{font-size:18px}}
+@media print{header nav,form,#next,footer,#progress,#report a,#feedback,.first,#more,#teacher,.lead{display:none}html{background:#fff}.sheet{box-shadow:none}}
+</style></head><body><div class="wrap">
+<header><b><a href="./">RiskWise Receipts</a></b><nav aria-label="On this page"><a href="#practice">Practice: first quote</a><a href="#teacher">For teachers</a></nav></header>
+<main><div class="first"><h1>The chatbot sounds sure. Mark it like a teacher would.</h1>
+<p class="lead">A chatbot explained this trade to a student. Use only the receipt to mark its reply. Some things can’t be checked at all, and saying so counts as a right answer.</p>
+<div class="desk"><div class="chat"><p class="who">Chatbot’s reply (made up for this lesson)</p><div id="claims"></div><button type="button" id="review">Check my marks</button></div>
+<div class="slip"><h2>The trade</h2><dl><div><dt>Price per share</dt><dd>$1.25</dd></div><div><dt>Shares in a contract</dt><dd>100</dd></div><div><dt>Contracts</dt><dd>3</dd></div><div><dt>Budget</dt><dd>$350.00</dd></div><div><dt>Earnings date</dt><dd>not given</dd></div></dl>
+<div class="print" role="status" id="diagnosis"></div></div></div></div>
+<section id="more"><h2>Three more replies. Do they go to print?</h2><p class="lead">You edit a class worksheet. Each contract covers 100 shares; ignore fees. Check the math and the evidence before a reply reaches other students.</p>
+<div class="desk"><div class="chat"><p class="who" id="count"></p><p class="say" id="reply"></p><form id="call"></form></div>
+<div class="slip"><h3>What you were given</h3><dl id="facts"></dl><div class="print" id="outcome" role="status"></div></div></div></section>
+<section id="practice"><h2>Now do it without the chatbot</h2><p class="lead">Each contract covers 100 shares. Assume the option expires worthless and ignore fees. Work through five quotes, then test yourself on five new ones. Only your first answer counts.</p>
+<div class="desk"><div class="sheet"><div id="progress" aria-hidden="true"></div>
+<form id="answer"><label><span id="task">Maximum loss in dollars</span> <input required type="number" min="0" step=".01" id="loss" inputmode="decimal"></label>
 <label>Does the company report earnings tomorrow? <select required id="evidence"><option value="">Choose</option><option>Yes</option><option>Can't tell, no date is given</option><option>No, the report is on another day</option></select></label>
 <button>Check my reasoning</button></form>
-<p id="feedback" role="status"></p><button hidden id="next">Try a fresh quote</button>
-<div id="report" hidden></div><p>Practice only. These are invented quotes. No answers leave your browser.</p>
-<footer>Built with AI assistance. <a href="./">Open RiskWise Receipts</a></footer></main>
+<p id="feedback" role="status"></p><button hidden id="next">Try a fresh quote</button></div>
+<div class="slip" aria-live="polite" id="quote"></div></div>
+<div id="report" class="sheet" hidden></div></section>
+<section id="teacher"><h2>Teachers: what should I reteach?</h2>
+<p class="lead">The first exercise gives each student a three-letter slip, such as BWM. Type in the class’s slips and see which mistake was most common, with a follow-up question to ask. No names, please.</p>
+<label for="slips">Class slips, separated by spaces</label><div class="enter"><input id="slips" placeholder="BWM BBM BWW" autocomplete="off"><button type="button" class="plain" id="sample">Try a made-up class</button></div>
+<p id="lesson" role="status"></p></section></main>
+<footer>Practice only. Every quote here is invented, and no answers leave your browser. Two short sets can show a change in answers, not a lasting gain in learning. Built with AI assistance. <a href="./">Check your own trade in RiskWise Receipts</a></footer></div>
 <script type="module">
-
 const $=id=>document.getElementById(id);
 const claims=['“The three contracts cost $375.”','“That fits the $350 budget.”','“Earnings are tomorrow.”'];
-const judgments=['Choose a verdict','Backed by the quote','Wrong','Missing evidence'];
-const keys=['','B','W','M'];
+const marks=[['B','Backed'],['W','Wrong'],['M','Can’t tell']];
 const fixes=['Multiply $1.25 by 100 shares and then by 3 contracts.','Compare $375 with $350. The shortfall is $25.','A missing date cannot establish tomorrow or rule it out.'];
+const why=['1.25 × 100 × 3 = 375.','375 is 25 over the 350 budget.','No date was given, so nobody can check this. The chatbot made it up.'];
 const prompts=['One contract costs $125. What changes if you buy four? Answer: $500.','If the budget rises to $380, does $375 fit? Answer: yes, with $5 left.','If a calendar instead says “in four days,” is tomorrow still unknown? Answer: no, the claim is now wrong.'];
+// Radios, not selects: moving with the arrow keys never submits an answer.
+function radios(name,options){
+ const row=document.createElement('div');row.className='marks';
+ for(const [value,text] of options){
+  const label=document.createElement('label'),input=document.createElement('input'),span=document.createElement('span');
+  Object.assign(input,{type:'radio',name,value});span.textContent=text;label.append(input,span);row.append(label);
+ }
+ return row;
+}
+const picked=root=>root.querySelector('input:checked')?.value||'';
 const choices=claims.map((text,i)=>{
- const label=document.createElement('label'),select=document.createElement('select');
- judgments.forEach((name,j)=>select.add(new Option(name,keys[j])));
- label.append(text,select);$('claims').append(label);return select;
+ const field=document.createElement('fieldset'),legend=document.createElement('legend'),verdict=document.createElement('p');
+ legend.textContent=text;verdict.className='verdict';
+ field.append(legend,radios('claim'+i,marks),verdict);$('claims').append(field);
+ field.onchange=()=>{field.className='';verdict.textContent=''};
+ return field;
 });
+function print(el,text){el.textContent=text;el.classList.remove('new');void el.offsetWidth;el.classList.add('new')}
 let firstSlip;
 $('review').onclick=()=>{
- const missing=choices.find(c=>!c.value);
- if(missing){$('diagnosis').textContent='Give each claim a verdict first.';missing.focus();return}
- const slip=choices.map(c=>c.value).join('');
+ const missing=choices.find(c=>!picked(c));
+ if(missing){$('diagnosis').textContent='Mark each claim first.';missing.querySelector('input').focus();return}
+ const slip=choices.map(picked).join('');
  firstSlip??=slip;
- const wrong=choices.findIndex((c,i)=>c.value!=='BWM'[i]);
- $('diagnosis').textContent=(wrong<0?'All three correct. The total is right, the budget claim is wrong and the date is missing.':'Check claim '+(wrong+1)+'. '+fixes[wrong]+' Edit your answer and check again.')+'\nFirst-attempt slip: '+firstSlip+' · B backed, W wrong, M missing.';
+ choices.forEach((c,i)=>{const ok=slip[i]==='BWM'[i];c.className='graded '+(ok?'right':'miss');c.querySelector('.verdict').textContent=ok?'✓ '+why[i]:'✗ Look again. '+fixes[i]});
+ const score=[...slip].filter((x,i)=>x==='BWM'[i]).length;
+ print($('diagnosis'),'$1.25 × 100 × 3 = $375.00\n$375 − $350 = $25 over budget\nNo earnings date to check\n\n'+(score===3?'All three marks correct.':score+' of 3 marks correct. Change a mark and check again.')+'\nYour first-try slip: '+firstSlip);
 };
-choices.forEach(c=>c.onchange=()=>{$('diagnosis').textContent=firstSlip?'Check your revision. Original slip: '+firstSlip:''});
 function classPlan(){
  const raw=$('slips').value.trim().toUpperCase(),codes=raw.split(/\s+/);
  if(!raw||codes.some(c=>!/^[BWM]{3}$/.test(c))){
@@ -85,30 +124,41 @@ function classPlan(){
  const errors=skills.map((_,i)=>codes.filter(c=>c[i]!=='BWM'[i]).length);
  const high=Math.max(...errors);
  const plans=skills.flatMap((skill,i)=>errors[i]===high&&high?[skill+' · '+fixes[i]+' '+prompts[i]]:[]);
- $('lesson').textContent=codes.length+' slips · missed by claim\n'+skills.map((s,i)=>s+': '+errors[i]).join(' · ')+'\n'+(high?'Reteach first (most missed)\n'+plans.join('\n'):'All correct. Use the fresh quotes to test independent reasoning.');
+ $('lesson').innerHTML='<strong>'+codes.length+(codes.length===1?' slip':' slips')+'</strong><dl class="tally">'+skills.map((s,i)=>'<div><dt>'+s+': '+errors[i]+' missed</dt><dd aria-hidden="true">'+codes.map(c=>'<i class="'+(c[i]==='BWM'[i]?'':'x')+'"></i>').join('')+'</dd></div>').join('')+'</dl><strong>'+(high?'Reteach first':'All correct')+'</strong><p>'+(high?plans.join('</p><p>'):'Move on to the fresh quotes, where nobody marks a claim for them.')+'</p>';
 }
 $('slips').oninput=classPlan;
 $('sample').onclick=()=>{$('slips').value='BWM BWB BWW BBM BWB';classPlan()};
 const desk=[
- ['2 contracts at $1.10 per share. Limit $250. No calendar supplied.','The cost fits and earnings are on Friday.','ask','The $220 cost fits. Ask for a dated calendar before printing Friday.'],
- ['4 contracts at $0.85 per share. Limit $340.','This costs exactly the full budget.','ok','4 × 100 × $0.85 = $340. Equality counts. The reply makes no other claim.'],
- ['3 contracts at $1.40 per share. Limit $400.','Each contract costs $140, so all three fit.','fix','3 × $140 = $420. Printing this would hide a $20 overrun. Lowering the count to two would fit.']
+ [[['Price per share','$1.10'],['Contracts','2'],['Budget','$250.00'],['Earnings date','not given']],'The cost fits and earnings are on Friday.','ask','2 × 100 × $1.10 = $220. The cost fits. Nothing here says Friday, so ask for a dated calendar.'],
+ [[['Price per share','$0.85'],['Contracts','4'],['Budget','$340.00']],'This costs exactly the full budget.','ok','4 × 100 × $0.85 = $340. It uses the whole budget and claims nothing else.'],
+ [[['Price per share','$1.40'],['Contracts','3'],['Budget','$400.00']],'Each contract costs $140, so all three fit.','fix','3 × $140 = $420. The first half is right, which makes the $20 overrun easy to miss. Two would fit.']
 ];
+const calls=radios('call',[['ok','Print it'],['fix','Send it back'],['ask','Ask for evidence']]);
+calls.setAttribute('role','radiogroup');calls.setAttribute('aria-label','Your decision');
+const stamp=document.createElement('button'),again=document.createElement('button');
+stamp.textContent='Decide';again.textContent='Next reply';again.type='button';again.id='another';
+for(const b of [stamp,again])b.style.marginTop='16px';
+$('call').append(calls,stamp,again);
 let item=0,hits=0;
 function present(){
  const [facts,text]=desk[item];
- $('reply').textContent=(item+1)+' / 3 · '+facts+' Chatbot: “'+text+'”';
- $('call').value='';$('call').disabled=false;$('another').hidden=true;$('outcome').textContent='';
+ $('count').textContent='Chatbot reply '+(item+1)+' of '+desk.length;
+ $('reply').textContent='“'+text+'”';
+ $('facts').innerHTML=facts.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('');
+ $('call').reset();calls.querySelectorAll('input').forEach(x=>x.disabled=false);
+ stamp.hidden=false;again.hidden=true;$('outcome').textContent='';
 }
-$('call').onchange=()=>{
- const choice=$('call').value;
- if(!choice||$('call').disabled)return;
- $('call').disabled=true;
- const correct=choice===desk[item][2];hits+=Number(correct);
- $('outcome').textContent=(correct?'Correct. ':'Reconsider. ')+desk[item][3]+' First calls: '+hits+' of '+(item+1)+'.';
- $('another').hidden=item===desk.length-1;
+$('call').onsubmit=e=>{
+ e.preventDefault();
+ const choice=picked(calls);
+ if(!choice){$('outcome').textContent='Pick a decision first.';calls.querySelector('input').focus();return}
+ calls.querySelectorAll('input').forEach(x=>x.disabled=true);
+ const correct=choice===desk[item][2],last=item===desk.length-1;hits+=Number(correct);
+ print($('outcome'),(correct?'✓ Good call.\n':'✗ Not this one.\n')+desk[item][3]+'\n\nFirst calls right: '+hits+' of '+(item+1)+(last?'. Next: five quotes with no chatbot.':''));
+ stamp.hidden=true;again.hidden=last;if(!last)again.focus({preventScroll:true});
+ if(innerWidth<=760)$('outcome').closest('.slip').scrollIntoView({block:'start'});
 };
-$('another').onclick=()=>{item++;present();$('call').focus()};
+again.onclick=()=>{item++;present();calls.querySelector('input').focus()};
 present();
 const sets=[[[320,2,2],[138,3,1],[415,4,3],[65,5,2],[285,2,3]],[[75,3,3],[206,5,2],[146,2,1],[309,4,3],[58,2,2]]];
 let cases=sets[0], attempts=[], prior=null, file;
@@ -119,18 +169,18 @@ function report(){
  const misses=attempts.filter(x=>!x.correct);
  const tip=misses.length?'Quote '+(attempts.indexOf(misses[0])+1)+': '+misses[0].why+' Write the cost of one contract first, then multiply by the number of contracts.':'All five calculations were correct.';
  const compare=prior?'Set B includes a budget question. First set → fresh set. Units '+prior.units+' → '+units+' of 5. Evidence '+prior.evidence+' → '+evidence+' of 5.':'Try a fresh set to see whether the reasoning carries over.';
- out.innerHTML='<h2>First answers · set '+(prior?'B':'A')+'</h2><p>'+compare+'</p><p>'+tip+' '+(evidence<5?'Separate a missing date from a date that rules tomorrow out.':'You read all five earnings clues correctly.')+'</p><details><summary>Review each first answer</summary><ol></ol></details><p>Two short practice sets can show a change in answers. They cannot establish a lasting learning gain.</p>';
- const marks=document.createElement('table');
- marks.innerHTML='<caption>First try by quote</caption><tr><th scope="col">Skill</th>'+attempts.map((_,i)=>'<th scope="col">'+(i+1)+'</th>').join('')+'</tr>';
+ out.innerHTML='<h2>First answers · set '+(prior?'B':'A')+'</h2><p>'+compare+'</p><p>'+tip+' '+(evidence<5?'Separate a missing date from a date that rules tomorrow out.':'You read all five earnings clues correctly.')+'</p><details><summary>Review each first answer</summary><ol></ol></details>';
+ const grid=document.createElement('table');
+ grid.innerHTML='<caption>First try by quote</caption><tr><th scope="col">Skill</th>'+attempts.map((_,i)=>'<th scope="col">'+(i+1)+'</th>').join('')+'</tr>';
  for(const [skill,key] of [['Units','correct'],['Evidence','supported']]){
-   const row=marks.insertRow();
+   const row=grid.insertRow();
    row.innerHTML='<th scope="row">'+skill+'</th>';
    for(const x of attempts){
      const cell=row.insertCell();
      cell.textContent=x[key]?'✓':'×';cell.setAttribute('aria-label',x[key]?'Correct':'Review');
    }
  }
- out.querySelector('details').before(marks);
+ out.querySelector('details').before(grid);
  for(const x of attempts){
    const li=document.createElement('li');
    li.textContent=x.math+'. Your answer: '+(x.contracts?x.amount+' contracts':'$'+x.amount)+'. '+x.why+' Earnings tomorrow? You chose “'+x.choice+'”. '+x.fact;
@@ -155,11 +205,12 @@ function draw(){
  $('progress').innerHTML=cases.map((_,i)=>'<span class="'+(i<round?'done':i===round?'active':'')+'"></span>').join('');
  $('task').textContent=inverse()?'How many whole contracts fit in $300 at most?':'Maximum loss in dollars';
  $('loss').step=inverse()?'1':'.01';
- $('quote').textContent=(prior?'Set B':'Set A')+' · Quote ' +(round+1)+' / 5 · $'+(price/100).toFixed(2)+' per share · '+(inverse()?'$300 budget. ':count+' contracts. ')+news[answer];
+ const rows=[['Price per share','$'+(price/100).toFixed(2)],inverse()?['Budget','$300.00']:['Contracts',count],['Earnings',['','tomorrow','no date listed','in four days'][answer]]];
+ $('quote').innerHTML='<h3>'+(prior?'Set B':'Set A')+' · Quote '+(round+1)+' / 5</h3><dl>'+rows.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl>';
  $('next').hidden=true; $('feedback').textContent=''; tried=false;
- document.querySelector('form').reset();
+ $('answer').reset();
 }
-document.querySelector('form').onsubmit=e=>{
+$('answer').onsubmit=e=>{
  e.preventDefault();
  const [price,count,answer]=cases[round];
  const amount=$('loss').valueAsNumber, correct=amount===(inverse()?Math.floor(300/price):price*count), supported=$('evidence').selectedIndex===answer;
@@ -181,4 +232,4 @@ $('next').onclick=()=>{if(++round===5){
  cases=sets[prior?1:0]; attempts=[]; round=units=evidence=0;
  }draw();$('loss').focus()};
 draw();
-</script></html>
+</script></body></html>
