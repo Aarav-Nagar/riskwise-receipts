@@ -15,39 +15,98 @@ section{font:1rem/1.6 Roll,monospace;border-block:2px dashed #aaa49e;padding:16p
 label{display:block;margin:12px 0}input{width:100%;font:1.2rem Roll,monospace}button{background:#372882;color:white;padding-inline:18px}
 #feedback{border-left:4px solid #bf491d;padding-left:14px}#feedback:empty{display:none}
 
+#report{border-top:2px dashed #aaa49e;margin:1.5rem 0}
+#report h2{font:1.7rem Georgia,serif}#report p{margin:.7em 0}
+#report ol{padding-left:1.6rem}#report li{margin:.6em 0}
+#report summary{cursor:pointer;font-weight:700}#report a{display:inline-block;padding:.7em 0}
+#progress{display:flex;gap:5px;margin:1rem 0}#progress span{height:5px;flex:1;background:#d9d5c9}
+#progress .done{background:#297065}#progress .active{background:#bf491d}
+@media print{form,#next,footer,#progress,#report a,#feedback,#quote{display:none}main{box-shadow:none;margin:auto}}
+table{width:100%;margin:1em 0;border-spacing:3px;text-align:center}caption{text-align:left;font-weight:700}
+th:first-child{text-align:left}td{font:bold 1.15rem/1.7 system-ui;background:#deeee5;color:#18533f}
+td[aria-label=Review]{background:#ffe2cc;color:#92320d}
 </style><main><small>RISKWISE RECEIPTS / PRACTICE ROLL</small>
 <h1>What does the price tag leave out?</h1>
-<p>Five practice quotes. Each purchased contract covers 100 shares. Assume the option expires worthless and ignore fees. Can you catch the unit error, then handle a new quote?</p>
-<section id="quote"></section>
-<form><label>Maximum loss in dollars <input required type="number" min="0" step=".01" id="loss" inputmode="decimal"></label>
+<p>A student budgets the price on the screen. How much could they actually lose? Each purchased contract covers 100 shares. Assume the option expires worthless and ignore fees. Check five quotes, then test yourself on five new ones. Only your first answer counts.</p>
+<div id="progress" aria-hidden="true"></div><section aria-live="polite" id="quote"></section>
+<form><label><span id="task">Maximum loss in dollars</span> <input required type="number" min="0" step=".01" id="loss" inputmode="decimal"></label>
 <label>Does the company report earnings tomorrow? <select required id="evidence"><option value="">Choose</option><option>Yes</option><option>Can't tell, no date is given</option><option>No, the report is on another day</option></select></label>
 <button>Check my reasoning</button></form>
 <p id="feedback" role="status"></p><button hidden id="next">Try a fresh quote</button>
-<p>Practice only. These are invented quotes. No answers leave your browser.</p>
+<div id="report" hidden></div><p>Practice only. These are invented quotes. No answers leave your browser.</p>
 <footer>Built with AI assistance. <a href="./">Open RiskWise Receipts</a></footer></main>
 <script type="module">
 
 const $=id=>document.getElementById(id);
-const cases=[[320,2,2],[138,3,1],[415,4,3],[65,5,2],[285,2,3]];
+const sets=[[[320,2,2],[138,3,1],[415,4,3],[65,5,2],[285,2,3]],[[75,3,3],[206,5,2],[146,2,1],[309,4,3],[58,2,2]]];
+let cases=sets[0], attempts=[], prior=null, file;
+const inverse=()=>Boolean(prior)&&round===2;
+function report(){
+ const out=$('report');
+ out.hidden=false;
+ const misses=attempts.filter(x=>!x.correct);
+ const tip=misses.length?'Quote '+(attempts.indexOf(misses[0])+1)+': '+misses[0].why+' Write the cost of one contract first, then multiply by the number of contracts.':'All five calculations were correct.';
+ const compare=prior?'Set B includes a budget question. First set → fresh set. Units '+prior.units+' → '+units+' of 5. Evidence '+prior.evidence+' → '+evidence+' of 5.':'Try a fresh set to see whether the reasoning carries over.';
+ out.innerHTML='<h2>First answers · set '+(prior?'B':'A')+'</h2><p>'+compare+'</p><p>'+tip+' '+(evidence<5?'Separate a missing date from a date that rules tomorrow out.':'You read all five earnings clues correctly.')+'</p><details><summary>Review each first answer</summary><ol></ol></details><p>Two short practice sets can show a change in answers. They cannot establish a lasting learning gain.</p>';
+ const marks=document.createElement('table');
+ marks.innerHTML='<caption>First try by quote</caption><tr><th scope="col">Skill</th>'+attempts.map((_,i)=>'<th scope="col">'+(i+1)+'</th>').join('')+'</tr>';
+ for(const [skill,key] of [['Units','correct'],['Evidence','supported']]){
+   const row=marks.insertRow();
+   row.innerHTML='<th scope="row">'+skill+'</th>';
+   for(const x of attempts){
+     const cell=row.insertCell();
+     cell.textContent=x[key]?'✓':'×';cell.setAttribute('aria-label',x[key]?'Correct':'Review');
+   }
+ }
+ out.querySelector('details').before(marks);
+ for(const x of attempts){
+   const li=document.createElement('li');
+   li.textContent=x.math+'. Your answer: '+(x.contracts?x.amount+' contracts':'$'+x.amount)+'. '+x.why+' Earnings tomorrow? You chose “'+x.choice+'”. '+x.fact;
+   out.querySelector('ol').append(li);
+ }
+ const save=document.createElement('a');
+ const rows=[['Set','Quote','Calculation','Answer','Answer unit','Calculation correct','Earnings answer','Evidence','Evidence correct']];
+ for(const [index,group] of (prior?[prior.attempts,attempts]:[attempts]).entries()){
+   group.forEach((x,i)=>rows.push([index?'B':'A',i+1,x.math,x.amount,x.contracts?'contracts':'dollars',x.correct,x.choice,x.fact,x.supported]));
+ }
+ const csv=rows.map(row=>row.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n');
+ if(file)URL.revokeObjectURL(file);
+ file=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));
+ save.href=file;save.download='riskwise-first-answers.csv';save.textContent='Download first answers for class (CSV)';
+ out.append(save);
+}
 const news=['','Earnings tomorrow.','No earnings date listed.','Earnings in four days.'];
 let round=0,units=0,evidence=0,tried=false;
 function draw(){
  const [price,count,answer]=cases[round];
- $('quote').textContent='Quote '+(round+1)+' / 5 · $'+(price/100).toFixed(2)+' per share · '+count+' contracts. '+news[answer];
+ $('report').hidden=true; $('report').replaceChildren();
+ $('progress').innerHTML=cases.map((_,i)=>'<span class="'+(i<round?'done':i===round?'active':'')+'"></span>').join('');
+ $('task').textContent=inverse()?'How many whole contracts fit in $300 at most?':'Maximum loss in dollars';
+ $('loss').step=inverse()?'1':'.01';
+ $('quote').textContent=(prior?'Set B':'Set A')+' · Quote ' +(round+1)+' / 5 · $'+(price/100).toFixed(2)+' per share · '+(inverse()?'$300 budget. ':count+' contracts. ')+news[answer];
  $('next').hidden=true; $('feedback').textContent=''; tried=false;
  document.querySelector('form').reset();
 }
 document.querySelector('form').onsubmit=e=>{
  e.preventDefault();
  const [price,count,answer]=cases[round];
- const amount=$('loss').valueAsNumber, correct=amount===price*count, supported=$('evidence').selectedIndex===answer;
+ const amount=$('loss').valueAsNumber, correct=amount===(inverse()?Math.floor(300/price):price*count), supported=$('evidence').selectedIndex===answer;
  if(!tried){units+=Number(correct);evidence+=Number(supported)}
+
+ const math=inverse()?'$1.46 × 100 = $146 per contract. Two cost $292 and leave $8. Three cost $438':'$'+(price/100).toFixed(2)+' × 100 × '+count+' = $'+price*count;
+ const why=inverse()?(correct?'Two whole contracts fit.':'Divide $300 by the cost of one contract and round down.'):correct?'You counted the whole position.':amount===price/100?'You used the price of one share.':amount===price*count/100?'Each contract covers 100 shares.':amount===price?'You counted just one contract.':'Check both multipliers.';
+ if(!tried){
+   attempts.push({math,contracts:inverse(),amount,correct,why,choice:$('evidence').selectedOptions[0].textContent,fact:news[answer],supported});
+   if(round===4)report();
+ }
  tried=true;
- const why=correct?'You counted the whole position.':amount===price/100?'You used the price of one share.':amount===price*count/100?'Each contract covers 100 shares.':amount===price?'You counted just one contract.':'Check both multipliers.';
- $('feedback').textContent=why+' $'+(price/100).toFixed(2)+' × 100 × '+count+' = $'+price*count+'. '+(supported?'Right. ':'Check the date. ')+(answer===2?'Without a date you cannot confirm or rule out tomorrow.':news[answer])+' First tries out of '+(round+1)+' — units '+units+', evidence '+evidence+'.';
- $('next').textContent=round===4?'Restart five quotes':'Try a fresh quote';
+ $('feedback').textContent=why+' '+math+'. '+(supported?'Right. ':'Check the date. ')+(answer===2?'Without a date you cannot confirm or rule out tomorrow.':news[answer])+' First tries out of '+(round+1)+' — units '+units+', evidence '+evidence+'.';
+ $('next').textContent=round===4?(prior?'Start over with set A':'Try set B · five new quotes'):'Try a fresh quote';
  $('next').hidden=false;
 };
-$('next').onclick=()=>{if(++round===5)round=units=evidence=0;draw();$('loss').focus()};
+$('next').onclick=()=>{if(++round===5){
+ prior=prior?null:{units,evidence,attempts};
+ cases=sets[prior?1:0]; attempts=[]; round=units=evidence=0;
+ }draw();$('loss').focus()};
 draw();
 </script></html>
