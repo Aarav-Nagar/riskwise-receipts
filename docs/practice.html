@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RiskWise Receipts | Unit check</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;line-height:1.5;font-family:system-ui,sans-serif;color:#172f38;background:#f6f4ec}
+main{max-width:760px;padding:clamp(18px,4vw,42px);margin:4vh auto}
+h1{font:normal clamp(30px,5vw,48px)/1.07 Georgia,serif;margin:.6em 0}
+button,select,input{font:inherit;padding:10px;border:1px solid currentColor;background:white;color:inherit;max-width:100%}
+button,select{cursor:pointer}a{color:inherit;text-underline-offset:4px}button:hover,button:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+footer{margin-top:24px;font-size:.86rem;border-top:1px solid;padding-top:14px}small{font:700 .8rem monospace;letter-spacing:.07em}
+
+@font-face{font-family:Roll;src:url(fonts/sometype-mono-latin-400-normal.woff2)}
+body{background:#e5e0da;color:#292551}main{max-width:600px;background:#fffef7;border-top:8px solid #35258b;box-shadow:0 8px 25px #37271d18}
+section{font:1rem/1.6 Roll,monospace;border-block:2px dashed #aaa49e;padding:16px 0}
+label{display:block;margin:12px 0}input{width:100%;font:1.2rem Roll,monospace}button{background:#372882;color:white;padding-inline:18px}
+#feedback{border-left:4px solid #bf491d;padding-left:14px}#feedback:empty{display:none}
+
+</style><main><small>RISKWISE RECEIPTS / PRACTICE ROLL</small>
+<h1>What does the price tag leave out?</h1>
+<p>Five practice quotes. Each purchased contract covers 100 shares. Assume the option expires worthless and ignore fees. Can you catch the unit error, then handle a new quote?</p>
+<section id="quote"></section>
+<form><label>Maximum loss in dollars <input required type="number" min="0" step=".01" id="loss" inputmode="decimal"></label>
+<label>Does the company report earnings tomorrow? <select required id="evidence"><option value="">Choose</option><option>Yes</option><option>Can't tell, no date is given</option><option>No, the report is on another day</option></select></label>
+<button>Check my reasoning</button></form>
+<p id="feedback" role="status"></p><button hidden id="next">Try a fresh quote</button>
+<p>Practice only. These are invented quotes. No answers leave your browser.</p>
+<footer>Built with AI assistance. <a href="./">Open RiskWise Receipts</a></footer></main>
+<script type="module">
+
+const $=id=>document.getElementById(id);
+const cases=[[320,2,2],[138,3,1],[415,4,3],[65,5,2],[285,2,3]];
+const news=['','Earnings tomorrow.','No earnings date listed.','Earnings in four days.'];
+let round=0,units=0,evidence=0,tried=false;
+function draw(){
+ const [price,count,answer]=cases[round];
+ $('quote').textContent='Quote '+(round+1)+' / 5 · $'+(price/100).toFixed(2)+' per share · '+count+' contracts. '+news[answer];
+ $('next').hidden=true; $('feedback').textContent=''; tried=false;
+ document.querySelector('form').reset();
+}
+document.querySelector('form').onsubmit=e=>{
+ e.preventDefault();
+ const [price,count,answer]=cases[round];
+ const amount=$('loss').valueAsNumber, correct=amount===price*count, supported=$('evidence').selectedIndex===answer;
+ if(!tried){units+=Number(correct);evidence+=Number(supported)}
+ tried=true;
+ const why=correct?'You counted the whole position.':amount===price/100?'You used the price of one share.':amount===price*count/100?'Each contract covers 100 shares.':amount===price?'You counted just one contract.':'Check both multipliers.';
+ $('feedback').textContent=why+' $'+(price/100).toFixed(2)+' × 100 × '+count+' = $'+price*count+'. '+(supported?'Right. ':'Check the date. ')+(answer===2?'Without a date you cannot confirm or rule out tomorrow.':news[answer])+' First tries out of '+(round+1)+' — units '+units+', evidence '+evidence+'.';
+ $('next').textContent=round===4?'Restart five quotes':'Try a fresh quote';
+ $('next').hidden=false;
+};
+$('next').onclick=()=>{if(++round===5)round=units=evidence=0;draw();$('loss').focus()};
+draw();
+</script></html>

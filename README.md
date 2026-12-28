@@ -1,5 +1,7 @@
 # RiskWise Receipts
 
+**[Interactive test](https://aarav-nagar.github.io/riskwise-receipts/practice.html)** · Can you catch a unit error twice? Score five quotes separately on arithmetic and evidence. Added December 28 with OpenAI Codex.
+
 **Chatbots explain options trades with great confidence, even when the numbers are made up. This checks them.**
 
 [**Open the site**](https://aarav-nagar.github.io/riskwise-receipts/) · [Full details and test results](DETAILS.md)
