@@ -62,7 +62,7 @@ footer{margin-top:64px;padding:20px 0 40px;border-top:1px solid var(--ink);font-
 <main><div class="first"><h1>The chatbot sounds sure. Mark it like a teacher would.</h1>
 <p class="lead">A student wants to buy three options contracts and asked a chatbot about the cost. Use only the receipt to mark its reply. Some things can’t be checked at all, and saying so counts as a right answer.</p>
 <div class="desk"><div class="chat"><p class="who">Chatbot’s reply (made up for this lesson)</p><div id="claims"></div><button type="button" id="review">Check my marks</button></div>
-<div class="slip"><h2>The trade</h2><dl><div><dt>Price per share</dt><dd>$1.25</dd></div><div><dt>Shares in a contract</dt><dd>100</dd></div><div><dt>Contracts</dt><dd>3</dd></div><div><dt>Budget</dt><dd>$350.00</dd></div><div><dt>Earnings date</dt><dd>not given</dd></div></dl><p class="gloss">An option contract is the right to buy or sell 100 shares at a set price. The earnings date is when the company reports its results.</p>
+<div class="slip"><h2>The trade</h2><dl><div><dt>Price per share</dt><dd>$1.25</dd></div><div><dt>Shares in a contract</dt><dd>100</dd></div><div><dt>Contracts</dt><dd>3</dd></div><div><dt>Budget</dt><dd>$350.00</dd></div><div><dt>Earnings date</dt><dd>not given</dd></div></dl><p class="gloss">In these examples, each option contract gives its buyer the right to buy or sell 100 shares at a set price. The earnings date is when the company reports its results.</p>
 <div class="print" role="status" id="diagnosis"></div></div></div></div>
 <section id="more"><h2>Three more replies. Do they go to print?</h2><p class="lead">You edit a class worksheet. Each contract covers 100 shares; ignore fees. Check the math and the evidence before a reply reaches other students.</p>
 <div class="desk"><div class="chat"><p class="who" id="count"></p><p class="say" id="reply"></p><form id="call"></form></div>
@@ -78,7 +78,7 @@ footer{margin-top:64px;padding:20px 0 40px;border-top:1px solid var(--ink);font-
 <section id="teacher"><h2>Teachers: what should I reteach?</h2>
 <p class="lead">The first exercise gives each student a three-letter slip, such as BWM: B for Backed, W for Wrong, M for Can’t tell (missing evidence). Type in the class’s slips and see which mistake was most common, with a follow-up question to ask. No names, please.</p>
 <label for="slips">Class slips, separated by spaces</label><div class="enter"><input id="slips" placeholder="BWM BBM BWW" autocomplete="off"><button type="button" class="plain" id="sample">Try a made-up class</button></div>
-<p id="lesson" role="status"></p></section></main>
+<p id="lesson" role="status"></p><h3>What has been tested</h3><p>The receipt checker flagged 113 of 125 wrong or unsupported statements across 12 invented trades. It also wrongly flagged 18 of 246 true statements. An AI assistant labeled the statements. The test did not measure learning. <a href="https://github.com/Aarav-Nagar/riskwise-receipts#how-good-is-it">See the evaluation</a>.</p><details><summary>Try a short classroom pilot</summary><p>Start with 10 volunteers. Use the same fresh check for everyone. An initial target is 8 of 10 learners getting both the calculation and the evidence right on their first try a week later.</p><ol><li>Collect the anonymous first-try slips and use the tally to pick one mini-lesson.</li><li>After the lesson, give students a new trade and an earnings clue they have never seen. Ask for the total cost and what evidence would settle the claim.</li><li>Record how many first attempts got each skill right. A follow-up a week later can check retention. To isolate the effect of receipts, compare against the same exercise with a standard worked example.</li></ol></details></section></main>
 <footer>Practice only. Every quote here is invented, and no answers leave your browser. Two short sets can show a change in answers, not a lasting gain in learning. Built with AI assistance. <a href="./">Check your own trade in RiskWise Receipts</a></footer></div>
 <script type="module">
 const $=id=>document.getElementById(id);
@@ -163,14 +163,17 @@ again.onclick=()=>{item++;present();calls.querySelector('input').focus()};
 present();
 const sets=[[[320,2,2],[138,3,1],[415,4,3],[65,5,2],[285,2,3]],[[75,3,3],[206,5,2],[146,2,1],[309,4,3],[58,2,2]]];
 let cases=sets[0], attempts=[], prior=null, file;
-const inverse=()=>Boolean(prior)&&round===2;
+const transferQuote=2;
+const inverse=()=>Boolean(prior)&&round===transferQuote;
 function report(){
  const out=$('report');
  out.hidden=false;
  const misses=attempts.filter(x=>!x.correct);
- const tip=misses.length?'Quote '+(attempts.indexOf(misses[0])+1)+': '+misses[0].why+' Write the cost of one contract first, then multiply by the number of contracts.':'All five calculations were correct.';
+ const tip=misses.length?'Review quote '+(attempts.indexOf(misses[0])+1)+'. '+misses[0].why:'All five calculations were correct.';
+ const matchedCorrect=group=>group.filter((answer,index)=>index!==transferQuote&&answer.correct).length;
+ const matched=prior?matchedCorrect(prior.attempts)+' → '+matchedCorrect(attempts)+' of 4 on matched maximum-loss questions. Budget transfer: '+(attempts[transferQuote].correct?'correct on the first try.':'review quote '+(transferQuote+1)+'.'):'';
  const compare=prior?'Set B includes a budget question. First set → fresh set. Units '+prior.units+' → '+units+' of 5. Evidence '+prior.evidence+' → '+evidence+' of 5.':'Try a fresh set to see whether the reasoning carries over.';
- out.innerHTML='<h2>First answers · set '+(prior?'B':'A')+'</h2><p>'+compare+'</p><p>'+tip+' '+(evidence<5?'Separate a missing date from a date that rules tomorrow out.':'You read all five earnings clues correctly.')+'</p><details><summary>Review each first answer</summary><ol></ol></details>';
+ out.innerHTML='<h2>First answers · set '+(prior?'B':'A')+'</h2><p>'+compare+'</p>'+(matched?'<p>'+matched+'</p>':'')+'<p>'+tip+' '+(evidence<5?'Separate a missing date from a date that rules tomorrow out.':'You read all five earnings clues correctly.')+'</p><details><summary>Review each first answer</summary><ol></ol></details>';
  const grid=document.createElement('table');
  grid.innerHTML='<caption>First try by quote</caption><tr><th scope="col">Skill</th>'+attempts.map((_,i)=>'<th scope="col">'+(i+1)+'</th>').join('')+'</tr>';
  for(const [skill,key] of [['Units','correct'],['Evidence','supported']]){

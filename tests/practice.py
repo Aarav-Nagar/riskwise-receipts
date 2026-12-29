@@ -53,6 +53,8 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, dir
         page.click("#next")
         answer(loss, evidence)
     expect(page.locator("#report")).to_contain_text("Units 4 → 5 of 5. Evidence 4 → 5")
+    expect(page.locator("#report")).to_contain_text("3 \u2192 4 of 4 on matched maximum-loss questions.")
+    expect(page.locator("#report")).to_contain_text("Budget transfer: correct on the first try.")
     with page.expect_download() as download:
         page.click("#report a")
     with download.value.path().open(encoding="utf-8-sig", newline="") as stream:
