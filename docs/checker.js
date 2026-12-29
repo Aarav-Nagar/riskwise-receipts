@@ -7,14 +7,14 @@ export { CONTRADICTED, readNumbers, splitClaims, SUPPORTED, UNSUPPORTED };
 const topics = {
   breakeven: { re: /break[\s-]?even(?:[\s-]+(?:point|price|level))?/gi, keys: { money: ['breakeven'], plain: ['breakeven'], percent: ['movePct'] } },
   strike: { re: /strike(?: price)?|exercise price/gi, keys: { money: ['strike'], plain: ['strike'] } },
-  riskLimit: { re: /(?:risk|loss|per[- ]trade|position|personal) (?:limit|tolerance|budget|rule|cap)|caps? (?:the |your |my )?risk|\blimit\b|\bcap\b|\brule\b/gi, keys: { money: ['limitDollars'], percent: ['riskLimit'], plain: ['riskLimit', 'limitDollars'] } },
+  riskLimit: { re: /(?:risk|loss|per[- ]trade|position|personal) (?:limit|tolerance|budget|rule|cap|ceiling)|caps? (?:the |your |my )?risk|\blimit\b|\bcap\b|\bceiling\b|\brule\b/gi, keys: { money: ['limitDollars'], percent: ['riskLimit'], plain: ['riskLimit', 'limitDollars'] } },
   maxLoss: { re: /\b(?:(?:max(?:imum)?|most|total) (?:possible |potential )?(?:loss|risk)|(?:most|maximum)[^.]{0,30}\blose|lose|loss(?:es)?|at risk|risk(?:ing|s)?|downside)\b/gi, keys: { money: ['maxLoss', 'costPerContract', 'premium'], plain: ['maxLoss'], percent: ['accountPct'] } },
   cost: { re: /\b(?:(?:total|full|entire|whole) (?:cost|premium|investment|outlay|price|bill)|bill|costs?|spend(?:ing)?|invest(?:ed|ment|ing)?|pay(?:ing|s)?|paid|outlay|price tag|sets? you back)\b/gi, keys: { money: ['maxLoss', 'costPerContract', 'premium'], plain: ['maxLoss', 'premium'], percent: ['accountPct'] } },
   premium: { re: /\bpremium\b/gi, keys: { money: ['premium', 'maxLoss', 'costPerContract'], plain: ['premium', 'maxLoss'], percent: ['accountPct'] } },
   account: { re: /\baccount(?: size| balance| value)?\b|portfolio/gi, keys: { money: ['account'], percent: ['accountPct', 'riskLimit'], plain: ['account'] } },
   iv: { re: /implied volatility|\bIV\b|volatility/gi, keys: { percent: ['iv'], plain: ['iv'] } },
   move: { re: /\b(?:moves?|rises?|climbs?|gains?|increases?|falls?|drops?|declines?|decreases?|go(?:es)? up|go(?:es)? down|jumps?|loses?|slips?|dips?|slides?|sinks?|tumbles?|eases?|edges? (?:up|down)|rall(?:y|ies)|advances?)\b/gi, keys: { percent: ['movePct', 'strikeGapPct'], money: ['moveDollars', 'strikeGap'] } },
-  spot: { re: /\b(?:current (?:stock |share |market )?price|currently(?: trading)?(?: at)?|spot(?: price)?|trading at|stock price|stock is(?: currently| now)?(?: at)?|share price|today's (?:stock |share )?price)\b/gi, keys: { money: ['spot'], plain: ['spot'] } },
+  spot: { re: /\b(?:current (?:stock |share |market )?price|currently(?: trading)?(?: at)?|spot(?: price)?|trades at|trading at|stock price|stock is(?: currently| now)?(?: at)?|share price|today's (?:stock |share )?price)\b/gi, keys: { money: ['spot'], plain: ['spot'] } },
   bid: { re: /\bbid\b/gi, keys: { money: ['bid'], plain: ['bid'] } },
   ask: { re: /\bask\b/gi, keys: { money: ['ask'], plain: ['ask'] } },
   spread: { re: /\bspread\b/gi, keys: { money: ['spread'], percent: ['spreadPct'], plain: ['spread'] } },
@@ -65,6 +65,7 @@ function directTopic(text, n) {
       const end = m.index + m[0].length;
       const gap = end <= n.at ? (GLUE.test(cleanGap(text.slice(end, n.at))) ? n.at - end : null)
         : m.index >= n.end ? (GLUE_AFTER.test(cleanGap(text.slice(n.end, m.index))) && !(topic === 'cost' && !/cost|premium|invest|outlay|price/i.test(m[0])) && topic !== 'move' ? (m.index - n.end) * 2 + 4 : null) : null;
+      if (topic === 'riskLimit' && n.kind === 'money' && /\bby\s*$/i.test(text.slice(end, n.at))) continue;
       if (gap != null && (!best || gap < best.gap)) best = { topic, gap, firm: end <= n.at ? FIRM.test(cleanGap(text.slice(end, n.at))) : FIRM_AFTER.test(cleanGap(text.slice(n.end, m.index))) && !/\b(?:allows?|lets|permits?|up to|at most|no more than|cap\w*|limit\w*)\b[^.;,\d]{0,14}$/i.test(text.slice(0, n.at)) };
     }
   }
@@ -114,6 +115,7 @@ const wrong = (key, why, fix = '') => ({ verdict: CONTRADICTED, key, why, fix })
 const GOAL = /break[\s-]?even|money back|before you make|start (?:making|to make)|to (?:profit|make money)|come out ahead|to be profitable/i;
 /** "$5 below the strike", "$140 more than your rule allows", "6% above $100": a gap between two figures. */
 function checkGap(n, before, after, all, f) {
+  if (/\b(?:trades?|trading|sits?|is)\s+at\s*$/i.test(before)) return null;
   const m = after.match(/^\s*(?:higher |lower )?(above|below|over|under|away from|from|short of|more than|less than|higher than|lower than|past)\s+(?:the |your |its |today's |current |where |[A-Z]{1,6}(?:'s)? (?:is |trades |now |currently )*)*(strike|break-?even|stock|share|price|spot|limit|rule|cap|budget|\$\s?[\d,.]+)/i);
   if (!m) return null;
   const goal = GOAL.test(before + after);
@@ -165,7 +167,7 @@ function checkNumber(sentence, n, f, counts, sum) {
   if (n.kind === 'money' && !(sum && sum.from == null) && f.maxLoss - Math.abs(n.value) > 0.01 && [f.premium, f.costPerContract].some(x => close(n.value, x, n, text)) && /^[^$\d]{0,30}?,?\s*(?:so|and|which means|meaning)\s+(?:that|this|it)(?:'s| is| would be)\s+(?:the |your |all )*(?:total|whole|entire|most|max(?:imum)?|full|all|only)\b[^.;]{0,40}\b(?:risk|los\w+|pay|cost|trade|spend|amount|put)\b/i.test(after))
     return wrong('maxLoss', `${n.raw} is the price of one ${close(n.value, f.premium, n, text) ? 'share' : 'contract'}. The whole trade costs ${money(f.maxLoss)}.`, money(f.maxLoss));
   // "The $0.97 premium is the total you pay"
-  if (n.kind === 'money' && !(sum && sum.from == null) && close(n.value, f.premium, n, text) && /^\s*(?:premium |price |cost )?is (?:the |your |all )?(?:total|whole|entire|full|only (?:cost|thing|amount|money)|all)\b(?![^.;,]{0,40}\bper share\b)/i.test(after))
+  if (n.kind === 'money' && !(sum && sum.from == null) && close(n.value, f.premium, n, text) && /^\s*(?:premium |price |cost )?is (?:the |your |all )?(?:total|whole|entire|full|only (?:cost|thing|amount|money)|all(?!\s+(?:time|extrinsic|intrinsic)\b))\b(?![^.;,]{0,40}\bper share\b)/i.test(after))
     return wrong('maxLoss', `${n.raw} is the price per share. The whole trade costs ${money(f.maxLoss)}.`, money(f.maxLoss));
   const deal = n.kind === 'money' && /\b(?:right|lets? you|allows? you|gives? you|able)\b[^.;]{0,34}\b(?:buy|sell|purchase)\b[^.;]{0,44}\b(?:at|for)\s*(?:a |the )?(?:(?:strike |fixed |set )?price of\s*)?$/i.test(before);
   const bound = deal ? { topic: 'strike', firm: true } : sum && sum.from == null ? null : directTopic(text, { ...n, at: start }), direct = bound?.topic ?? null;
@@ -213,6 +215,11 @@ function checkNumber(sentence, n, f, counts, sum) {
     return wrong('maxLoss', `${n.raw} covers one contract. ${everyOne(f.contracts).replace(/^./, c => c.toUpperCase())} cost ${money(f.maxLoss)}.`, money(f.maxLoss));
   if (n.kind === 'money' && !sum && all[0]?.key === 'premium' && /\b(?:in total|total|altogether|all in|together|(?:whole|entire) (?:trade|position|thing|cost|deal|bill)|for (?:the|this) (?:position|trade|deal))\b/i.test(near) && !/\b(?:shares?|each|apiece|per)\b|[×x*]/i.test(near) && !readNumbers(near).some(x => x.kind === 'money' && close(x.value, f.maxLoss, x, near)))
     return wrong('maxLoss', `${n.raw} is the price per share. The whole trade costs ${money(f.maxLoss)}.`, money(f.maxLoss));
+    const cleanAfter = plain(text).slice(n.end);
+    if (n.kind === 'money' && f.limitDollars != null && /^\s*(?:\)\s*)?(?:risk |loss )?(?:limit|ceiling|cap|budget|rule)\b/i.test(cleanAfter) && close(n.value, f.limitDollars, n, text))
+      return { verdict: SUPPORTED, key: 'limitDollars', why: `Matches your risk limit in dollars: ${money(f.limitDollars)}.` };
+    if (n.kind === 'plain' && f.limitDollars != null && /^\s*(?:×|x|times)\s+(?:the |your )?(?:\$[\d,.]+\s+)?(?:max(?:imum)?\s+)?(?:risk\s+)?(?:limit|ceiling|cap|budget|rule)\b/i.test(cleanAfter) && close(n.value, f.maxLoss / f.limitDollars, { ...n, decimals: 0 }, text))
+      return { verdict: SUPPORTED, key: 'overBy', why: `${money(f.maxLoss)} is ${(f.maxLoss / f.limitDollars).toFixed(1).replace(/\.0$/, '')}× your ${money(f.limitDollars)} risk limit.` };
   const gap = checkGap(n, before, after, all, f);
   if (gap?.result) return gap.result;
   const matches = x => ({ verdict: SUPPORTED, key: x.key, count: x.count, why: x.key === 'exercise' ? `${f.side === 'call' ? 'Buying' : 'Selling'} ${x.count * 100} shares at the strike comes to ${money(x.value)}.` : x.key === 'stockWorth' ? `${x.count * 100} shares at today's price are worth ${money(x.value)}.` : x.key === 'costOf' ? `${x.count} contract${x.count > 1 ? 's' : ''} cost${x.count > 1 ? '' : 's'} ${money(x.value)}.` : x.key === 'intrinsicTotal' ? `${x.count * 100} shares have ${money(x.value)} of intrinsic value today.` : x.key === 'timeTotal' ? `${x.count * 100} shares hold ${money(x.value)} of time value.` : x.key === 'fitPremium' ? `At ${money(x.value)} a share, ${x.count === 1 ? 'one contract costs' : `${x.count} contracts cost`} ${money(f.limitDollars)}, which is your limit.` : x.count && x.count !== f.contracts ? `${x.count} contract${x.count > 1 ? 's' : ''} would be ${x.value.toFixed(1).replace(/\.0$/, '')}% of your account.` : `Matches the ${names[x.key]}: ${showFact(x.key, f)}.` });
@@ -227,7 +234,7 @@ function checkNumber(sentence, n, f, counts, sum) {
     if (direct === 'move') wanted = goal ? wanted.slice(0, 1) : reach ? wanted.slice(1) : wanted;
     const clause = before.split(/[.;,]/).pop() + after.slice(0, 14), whole = /\b(?:trade|position|total|all|altogether|whole|entire)\b/i;
     const hasMaxLoss = readNumbers(text).some(x => x !== n && x.kind === 'money' && close(x.value, f.maxLoss, x, text));
-    if (n.kind === 'money' && ['cost', 'maxLoss'].includes(direct) && all.some(x => x.key === 'premium') && !hasMaxLoss && (!/per share|a share|each share|\/share|per-share|apiece|premium/i.test(text) && whole.test(text) || /\b(?:trade|position|deal|whole thing)\b[^.;,]{0,20}\b(?:costs?|sets?)\b/i.test(clause) && !/share/i.test(clause))) return wrong('maxLoss', `${n.raw} is the price per share. The whole trade costs ${money(f.maxLoss)}.`, money(f.maxLoss));
+    if (n.kind === 'money' && ['cost', 'maxLoss'].includes(direct) && all.some(x => x.key === 'premium') && !hasMaxLoss && !/\b(?:all|entire|whole)\s+(?:time|extrinsic|intrinsic)\b/i.test(text) && (!/per share|a share|each share|\/share|per-share|apiece|premium/i.test(text) && whole.test(text) || /\b(?:trade|position|deal|whole thing)\b[^.;,]{0,20}\b(?:costs?|sets?)\b/i.test(clause) && !/share/i.test(clause))) return wrong('maxLoss', `${n.raw} is the price per share. The whole trade costs ${money(f.maxLoss)}.`, money(f.maxLoss));
     if (direct === 'cost' && all.some(x => x.key === 'limitDollars') && (aboutLimit.test(text) || /\b(?:or less|or lower|at most|would need|needs? to)\b/i.test(text))) return matches(all.find(x => x.key === 'limitDollars'));
     if (['premium', 'cost'].includes(direct) && all.some(x => x.key === 'fitPremium') && /\b(?:fit|stay|within|under|need|or less|or lower|at most)\b/i.test(text)) return matches(all.find(x => x.key === 'fitPremium'));
     const hit = wanted.map(k => all.find(x => x.key === k)).find(Boolean) ?? (['maxLoss', 'cost', 'premium'].includes(direct) ? all.find(x => x.key === 'costOf' || x.count) : null);
@@ -364,7 +371,7 @@ function tradeRules(sentence, f, counts) {
 function optionRules(sentence, f) {
   const text = plain(sentence), call = f.side === 'call', paid = `The most you can lose is the ${money(f.maxLoss)} you paid.`;
   const no = /\b(?:not|never|no longer|(?:is|are|do|does|ca|wo)n't|can't|won't|cannot)\b/i.test(text);
-  if (/\bunlimited\b|\b(?:no|without(?: any)?) (?:upper |real |fixed |set )?(?:limit|cap|ceiling|maximum)\b|\buncapped\b|\blimitless\b/i.test(text)) {
+  if (/\bunlimited\b|\b(?:no|without(?: any)?) (?:upper |real |fixed |set |theoretical )?(?:limit|cap|ceiling|maximum)\b|\buncapped\b|\blimitless\b/i.test(text)) {
     const gain = /\b(?:profits?|gains?|upside|rewards?|make|earn|returns?|worth)\b/i.test(text), lose = /\b(?:loss(?:es)?|los[es]|downside|risk)\b/i.test(text);
     if (gain && !lose) return call ? rule(no && !/\bno\b|\bwithout\b/i.test(text) ? CONTRADICTED : SUPPORTED, 'A bought call has no fixed limit on its gain, because the stock can keep rising.', { topic: 'gain' })
       : rule(CONTRADICTED, `A put stops gaining when the stock reaches $0. The most this one can make is ${money(f.maxProfit)}.`, { topic: 'gain' });
@@ -409,6 +416,9 @@ function optionRules(sentence, f) {
   const small = /\b(?:small|little|slight|modest|tiny|minor)\b[^.;]{0,20}\b(?:rise|gain|move|dip|drop|fall|climb|increase|decline|bump)\b/i;
   const price = text.match(/\b(rising|climbing|higher|falling|dropping|lower|declining) (?:stock |share )?price\b[^.;]{0,24}\b(?:is what|helps|is good|benefits|works for|makes)\b/i);
   if (price && !no) return rule(/ris|climb|high/i.test(price[1]) === call ? SUPPORTED : CONTRADICTED, `A bought ${f.side} gains when the stock ${call ? 'rises' : 'falls'}.`, { topic: 'direction' });
+  if (/\bprofit\s+only\s+if\b.{0,90}\bbefore\s+expir\w*/i.test(text) && readNumbers(sentence).some(n => n.kind === 'percent' || n.kind === 'money')) {
+    return rule(CONTRADICTED, `The breakeven move applies if you hold to expiration (${f.expiration}). Before expiration, a smaller move or higher volatility can still let you sell the ${f.side} for a profit.`, { topic: 'early' });
+  }
   const hope = text.match(/\b(?:bet(?:ting)?|hop(?:e|es|ing)|want(?:s|ing)?|root(?:ing)?|profit(?:s|ing)?|benefit(?:s|ing)?|make money|makes money|gains? value|win|pays? off|do(?:es)? well)\b[^.;,]{0,64}?\b(rise|rises|rising|climb|climbs|climbing|goes up|go up|going up|higher|increases?|rall(?:y|ies)|gains|moves? up|heads? up|fall|falls|falling|drop|drops|dropping|declines?|goes down|go down|going down|moves? down|heads? down|lower|slips?|sinks?|slides?|dips?)\b/i);
   if (hope && !/\b(?:even if|even when|unless|not|n't|never|no matter)\b/i.test(hope[0])) {
     const up = /ris|climb|up|higher|increas|rall|gains/i.test(hope[1]);

@@ -56,9 +56,16 @@ footer{margin-top:64px;padding:20px 0 40px;border-top:1px solid var(--ink);font-
 .slip .gloss{font-size:.95rem;line-height:1.45;margin:14px 0 0;color:var(--soft)}
 [hidden]{display:none!important}
 @media(max-width:760px){.desk{grid-template-columns:minmax(0,1fr)}.slip{margin:0 10px;order:-1;padding:18px 16px 28px}.chat{margin-top:-10px;padding:34px 16px 18px}section{padding-top:48px}.enter{grid-template-columns:1fr}legend{font-size:18px}}
-@media print{header nav,form,#next,footer,#progress,#report a,#feedback,.first,#more,#teacher,.lead{display:none}html{background:#fff}.sheet{box-shadow:none}}
+.row-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.drill{margin-top:14px;background:#fff;border-radius:12px;padding:16px;border:2px solid var(--rule)}
+.drill h4{margin:0 0 8px}
+.drill .opts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.print-sheet{display:none;background:#fff;padding:20px;margin-top:20px}
+.print-sheet ol{padding-left:1.4rem}.print-sheet li{margin:10px 0}
+body.key-mode .ans-key{display:block!important}
+@media print{header nav,form,#next,#freshQuiz,.row-actions,footer,#progress,#report a,#feedback,.first,#more,#teacher,.lead{display:none!important}html{background:#fff}.sheet{box-shadow:none}.print-sheet.ready{display:block!important}}
 </style></head><body><div class="wrap">
-<header><b><a href="./">RiskWise Receipts</a></b><nav aria-label="On this page"><a href="#practice">Practice: first quote</a><a href="#teacher">For teachers</a></nav></header>
+<header><b><a href="./">RiskWise Receipts</a></b><nav aria-label="On this page"><a href="./">Full checker</a><a href="#practice">Practice: first quote</a><a href="#teacher">For teachers</a></nav></header>
 <main><div class="first"><h1>The chatbot sounds sure. Mark it like a teacher would.</h1>
 <p class="lead">A student wants to buy three options contracts and asked a chatbot about the cost. Use only the receipt to mark its reply. Some things can’t be checked at all, and saying so counts as a right answer.</p>
 <div class="desk"><div class="chat"><p class="who">Chatbot’s reply (made up for this lesson)</p><div id="claims"></div><button type="button" id="review">Check my marks</button></div>
@@ -72,13 +79,15 @@ footer{margin-top:64px;padding:20px 0 40px;border-top:1px solid var(--ink);font-
 <form id="answer"><label><span id="task">Maximum loss in dollars</span> <input required type="number" min="0" step=".01" id="loss" inputmode="decimal"></label>
 <label>Does the company report earnings tomorrow? <select required id="evidence"><option value="">Choose</option><option>Yes</option><option>Can't tell, no date is given</option><option>No, the report is on another day</option></select></label>
 <button>Check my reasoning</button></form>
-<p id="feedback" role="status"></p><button hidden id="next">Try a fresh quote</button></div>
+<p id="feedback" role="status"></p><button hidden id="next">Try a fresh quote</button>
+<div class="row-actions"><button type="button" class="plain" id="freshQuiz">Generate fresh numbers</button><button type="button" class="plain" id="printQuiz">Print student quiz</button><button type="button" class="plain" id="printKey">Print answer key</button></div></div>
 <div class="slip" aria-live="polite" id="quote"></div></div>
+<div id="printSheet" class="print-sheet"></div>
 <div id="report" class="sheet" hidden></div></section>
 <section id="teacher"><h2>Teachers: what should I reteach?</h2>
 <p class="lead">The first exercise gives each student a three-letter slip, such as BWM: B for Backed, W for Wrong, M for Can’t tell (missing evidence). Type in the class’s slips and see which mistake was most common, with a follow-up question to ask. No names, please.</p>
 <label for="slips">Class slips, separated by spaces</label><div class="enter"><input id="slips" placeholder="BWM BBM BWW" autocomplete="off"><button type="button" class="plain" id="sample">Try a made-up class</button></div>
-<p id="lesson" role="status"></p><h3>What has been tested</h3><p>On 12 invented trades with AI-assisted labels, the original checker flagged 113 of 125 false claims and wrongly flagged 18 of 246 true claims. After fixes informed by those cases, a rerun of the same set caught 124 false claims and marked no true claims wrong. A fresh set would test whether those fixes generalize. <a href="https://github.com/Aarav-Nagar/riskwise-receipts#how-good-is-it">See the evaluation</a>.</p>
+<p id="lesson" role="status"></p><div id="drill" class="drill" hidden></div><h3>What has been tested</h3><p>On 12 invented trades with AI-assisted labels, the original checker flagged 113 of 125 false claims and wrongly flagged 18 of 246 true claims. After fixes informed by those cases, a rerun of the same set caught 124 false claims and marked no true claims wrong. A fresh set would test whether those fixes generalize. <a href="https://github.com/Aarav-Nagar/riskwise-receipts#how-good-is-it">See the evaluation</a>.</p>
 <details><summary>Run a short classroom pilot</summary><p>Start with 10 volunteers. An initial target for the group using receipts is 80% getting both skills right on their first try a week later. This lesson has yet to be tested with learners.</p>
 <ol><li>Give everyone the same warm-up and collect the anonymous first-try slips above. Use the tally to pick one skill to reteach.</li><li>Randomly split the class. Give one group a marked-up reply and the other a standard worked example. Use matching numbers and explanations and give both groups the same time.</li><li>One week later, read the follow-up below to both groups. Record first answers. For each group, count how many got the calculation right, the evidence right, and both right, out of everyone who answered. Record how many of the assigned learners completed the follow-up.</li></ol>
 <p><strong>Read aloud one week later.</strong> A worksheet shows a price of $1.47 per share, 100 shares per contract and a $450 budget. It says all three contracts fit and that earnings are tomorrow. No earnings date appears in the worksheet. How much is left in the budget? What would you need to check before repeating the earnings claim?</p>
@@ -129,7 +138,43 @@ function classPlan(){
  const errors=skills.map((_,i)=>codes.filter(c=>c[i]!=='BWM'[i]).length);
  const high=Math.max(...errors);
  const plans=skills.flatMap((skill,i)=>errors[i]===high&&high?[skill+' · '+fixes[i]+' '+prompts[i]]:[]);
- $('lesson').innerHTML='<strong>'+codes.length+(codes.length===1?' slip':' slips')+'</strong><dl class="tally">'+skills.map((s,i)=>'<div><dt>'+s+': '+errors[i]+' missed</dt><dd aria-hidden="true">'+codes.map(c=>'<i class="'+(c[i]==='BWM'[i]?'':'x')+'"></i>').join('')+'</dd></div>').join('')+'</dl><strong>'+(high?'Reteach first':'All correct')+'</strong><p>'+(high?plans.join('</p><p>'):'Move on to the fresh quotes, where nobody marks a claim for them.')+'</p>';
+ const topIdx=high?errors.indexOf(high):-1;
+ $('lesson').innerHTML='<strong>'+codes.length+(codes.length===1?' slip':' slips')+'</strong><dl class="tally">'+skills.map((s,i)=>'<div><dt>'+s+': '+errors[i]+' missed</dt><dd aria-hidden="true">'+codes.map(c=>'<i class="'+(c[i]==='BWM'[i]?'':'x')+'"></i>').join('')+'</dd></div>').join('')+'</dl><strong>'+(high?'Reteach first':'All correct')+'</strong><p>'+(high?plans.join('</p><p>'):'Move on to the fresh quotes, where nobody marks a claim for them.')+'</p>'+(topIdx>=0?'<p style="margin-top:10px"><button type="button" class="plain" id="openDrill">Practice '+skills[topIdx].toLowerCase()+' (3 quick checks)</button></p>':'');
+ if(topIdx>=0)$('openDrill').onclick=()=>runDrill(topIdx);else $('drill').hidden=true;
+}
+const drillBank=[
+ [
+  {q:'A contract price is $1.65 per share (100 shares each) for 2 contracts. What is the total cost?',opts:['$165','$330','$3.30'],ok:1,why:'$1.65 × 100 × 2 = $330.'},
+  {q:'You buy 4 contracts at $0.75 per share. One contract costs $75. What is the maximum loss?',opts:['$75','$300','$3.00'],ok:1,why:'4 contracts × $75 per contract = $300.'},
+  {q:'A chatbot says max loss is $2.40 on 3 contracts. What did it leave out?',opts:['Multipliers: 100 shares × 3 contracts ($720)','Brokerage fees','Strike price'],ok:0,why:'$2.40 is per share; 300 shares cost $720.'},
+ ],
+ [
+  {q:'One contract costs $145 and your budget is $400. How many whole contracts fit?',opts:['2 contracts ($290)','3 contracts ($435)','4 contracts ($580)'],ok:0,why:'3 cost $435 which exceeds $400; 2 cost $290 and leave $110.'},
+  {q:'Three contracts cost $480 and the budget is $450. Does the trade fit?',opts:['Yes, $30 left','No, $30 over budget','Can’t tell'],ok:1,why:'$480 exceeds $450 by $30.'},
+  {q:'Budget is $500 and price per share is $1.60. Can you buy 3 contracts?',opts:['Yes ($480, $20 left)','No ($520)','Only 1 fits'],ok:0,why:'$1.60 × 100 × 3 = $480, which leaves $20.'},
+ ],
+ [
+  {q:'The trade sheet has no earnings date. The chatbot says "Earnings are tomorrow." Mark it:',opts:['Backed','Wrong','Can’t tell (missing evidence)'],ok:2,why:'Without a dated source, tomorrow can neither be confirmed nor ruled out.'},
+  {q:'The worksheet says "Earnings in five days." The chatbot says "Earnings are tomorrow." Mark it:',opts:['Wrong','Can’t tell','Backed'],ok:0,why:'Five days directly contradicts tomorrow.'},
+  {q:'Which source settles whether earnings are tomorrow?',opts:['A higher option price','A dated company release or earnings calendar','The strike price'],ok:1,why:'Only a dated company announcement or earnings calendar settles the date.'},
+ ],
+];
+function runDrill(skillIdx){
+ const box=$('drill'), qs=drillBank[skillIdx];
+ let step=0, right=0;
+ function showQ(){
+  const item=qs[step];
+  box.hidden=false;
+  box.innerHTML='<h4>Targeted drill ('+(step+1)+' / '+qs.length+')</h4><p>'+item.q+'</p><div class="opts">'+item.opts.map((o,i)=>'<button type="button" class="plain" data-i="'+i+'">'+o+'</button>').join('')+'</div><p id="drillMsg"></p>';
+  box.querySelectorAll('button[data-i]').forEach(btn=>btn.onclick=()=>{
+   const pickedIdx=Number(btn.dataset.i), hit=pickedIdx===item.ok;
+   if(hit)right++;
+   box.querySelectorAll('button[data-i]').forEach(x=>x.disabled=true);
+   $('drillMsg').innerHTML=(hit?'<strong>✓ Right.</strong> ':'<strong>✗ Look closer.</strong> ')+item.why+(step+1<qs.length?' <button type="button" class="plain" id="drillNext">Next</button>':' <strong>Score: '+right+' / '+qs.length+'.</strong>');
+   if($('drillNext'))$('drillNext').onclick=()=>{step++;showQ()};
+  });
+ }
+ showQ();
 }
 $('slips').oninput=classPlan;
 $('sample').onclick=()=>{$('slips').value='BWM BWB BWW BBM BWB';classPlan()};
@@ -166,9 +211,41 @@ $('call').onsubmit=e=>{
 again.onclick=()=>{item++;present();calls.querySelector('input').focus()};
 present();
 const sets=[[[320,2,2],[138,3,1],[415,4,3],[65,5,2],[285,2,3]],[[75,3,3],[206,5,2],[146,2,1],[309,4,3],[58,2,2]]];
-let cases=sets[0], attempts=[], prior=null, file;
+let cases=sets[0], attempts=[], prior=null, file, customMode=false, setLabel='A';
 const transferQuote=2;
-const inverse=()=>Boolean(prior)&&round===transferQuote;
+const inverse=()=>Boolean(prior||customMode)&&round===transferQuote;
+const setBudget=()=>cases[round][3]??300;
+function makeFreshSet(){
+ const budgets=[300,400,500], b=budgets[Math.floor(Math.random()*budgets.length)];
+ const answers=[1,2,3,1,2].sort(()=>Math.random()-.5);
+ return answers.map((ans,i)=>{
+  if(i===transferQuote){
+   const fit=2+Math.floor(Math.random()*2);
+   const p=Math.floor(b/fit)-Math.floor(Math.random()*12)-4;
+   return [p,fit,ans,b];
+  }
+  const p=45+Math.floor(Math.random()*420), c=2+Math.floor(Math.random()*4);
+  return [p,c,ans];
+ });
+}
+function printWorksheet(withKey){
+ const sheet=$('printSheet');
+ const rows=cases.map(([price,count,ans,b],i)=>{
+  const isInv=(Boolean(prior||customMode)&&i===transferQuote), bud=b??300;
+  const prompt=isInv
+    ?'Price per share $'+(price/100).toFixed(2)+', 100 shares/contract, budget $'+bud+'. How many whole contracts fit?'
+    :'Price per share $'+(price/100).toFixed(2)+', '+count+' contracts (100 shares each). Maximum loss?';
+  const ear='Earnings: '+['','tomorrow','no date listed','in four days'][ans]+'.';
+  const key=isInv
+    ?Math.floor(bud/price)+' contracts ($'+(Math.floor(bud/price)*price)+' spent, $'+(bud%price)+' left); Earnings tomorrow? '+['','Yes','Can\'t tell','No'][ans]+'.'
+    :'$'+price*count+'; Earnings tomorrow? '+['','Yes','Can\'t tell','No'][ans]+'.';
+  return '<li><p>'+prompt+' '+ear+'</p>'+(withKey?'<p class="ans-key"><strong>Key:</strong> '+key+'</p>':'')+'</li>';
+ }).join('');
+ sheet.innerHTML='<h2>RiskWise Receipts · Set '+setLabel+(withKey?' (Teacher Key)':' (Student Quiz)')+'</h2><ol>'+rows+'</ol>';
+ sheet.classList.add('ready');
+ document.body.classList.toggle('key-mode',Boolean(withKey));
+ window.print();
+}
 function report(){
  const out=$('report');
  out.hidden=false;
@@ -176,8 +253,8 @@ function report(){
  const tip=misses.length?'Review quote '+(attempts.indexOf(misses[0])+1)+'. '+misses[0].why:'All five calculations were correct.';
  const matchedCorrect=group=>group.filter((answer,index)=>index!==transferQuote&&answer.correct).length;
  const matched=prior?matchedCorrect(prior.attempts)+' → '+matchedCorrect(attempts)+' of 4 on matched maximum-loss questions. Budget transfer: '+(attempts[transferQuote].correct?'correct on the first try.':'review quote '+(transferQuote+1)+'.'):'';
- const compare=prior?'Set B includes a budget question. First set → fresh set. Units '+prior.units+' → '+units+' of 5. Evidence '+prior.evidence+' → '+evidence+' of 5.':'Try a fresh set to see whether the reasoning carries over.';
- out.innerHTML='<h2>First answers · set '+(prior?'B':'A')+'</h2><p>'+compare+'</p>'+(matched?'<p>'+matched+'</p>':'')+'<p>'+tip+' '+(evidence<5?'Separate a missing date from a date that rules tomorrow out.':'You read all five earnings clues correctly.')+'</p><details><summary>Review each first answer</summary><ol></ol></details>';
+ const compare=prior?'Set '+setLabel+' includes a budget question. First set → fresh set. Units '+prior.units+' → '+units+' of 5. Evidence '+prior.evidence+' → '+evidence+' of 5.':'Try a fresh set to see whether the reasoning carries over.';
+ out.innerHTML='<h2>First answers · set '+setLabel+'</h2><p>'+compare+'</p>'+(matched?'<p>'+matched+'</p>':'')+'<p>'+tip+' '+(evidence<5?'Separate a missing date from a date that rules tomorrow out.':'You read all five earnings clues correctly.')+'</p><details><summary>Review each first answer</summary><ol></ol></details>';
  const grid=document.createElement('table');
  grid.innerHTML='<caption>First try by quote</caption><tr><th scope="col">Skill</th>'+attempts.map((_,i)=>'<th scope="col">'+(i+1)+'</th>').join('')+'</tr>';
  for(const [skill,key] of [['Units','correct'],['Evidence','supported']]){
@@ -197,7 +274,7 @@ function report(){
  const save=document.createElement('a');
  const rows=[['Set','Quote','Calculation','Answer','Answer unit','Calculation correct','Earnings answer','Evidence','Evidence correct']];
  for(const [index,group] of (prior?[prior.attempts,attempts]:[attempts]).entries()){
-   group.forEach((x,i)=>rows.push([index?'B':'A',i+1,x.math,x.amount,x.contracts?'contracts':'dollars',x.correct,x.choice,x.fact,x.supported]));
+   group.forEach((x,i)=>rows.push([index?setLabel:'A',i+1,x.math,x.amount,x.contracts?'contracts':'dollars',x.correct,x.choice,x.fact,x.supported]));
  }
  const csv=rows.map(row=>row.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n');
  if(file)URL.revokeObjectURL(file);
@@ -208,24 +285,25 @@ function report(){
 const news=['','Earnings tomorrow.','No earnings date listed.','Earnings in four days.'];
 let round=0,units=0,evidence=0,tried=false;
 function draw(){
- const [price,count,answer]=cases[round];
+ const [price,count,answer]=cases[round], bud=setBudget();
  $('report').hidden=true; $('report').replaceChildren();
  $('progress').innerHTML=cases.map((_,i)=>'<span class="'+(i<round?'done':i===round?'active':'')+'"></span>').join('');
- $('task').textContent=inverse()?'How many whole contracts fit in $300 at most?':'Maximum loss in dollars';
+ $('task').textContent=inverse()?'How many whole contracts fit in $'+bud+' at most?':'Maximum loss in dollars';
  $('loss').step=inverse()?'1':'.01';
- const rows=[['Price per share','$'+(price/100).toFixed(2)],inverse()?['Budget','$300.00']:['Contracts',count],['Earnings',['','tomorrow','no date listed','in four days'][answer]]];
- $('quote').innerHTML='<h3>'+(prior?'Set B':'Set A')+' · Quote '+(round+1)+' / 5</h3><dl>'+rows.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl>';
+ const rows=[['Price per share','$'+(price/100).toFixed(2)],inverse()?['Budget','$'+bud+'.00']:['Contracts',count],['Earnings',['','tomorrow','no date listed','in four days'][answer]]];
+ $('quote').innerHTML='<h3>Set '+setLabel+' · Quote '+(round+1)+' / 5</h3><dl>'+rows.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl>';
  $('next').hidden=true; $('feedback').textContent=''; tried=false;
  $('answer').reset();
 }
 $('answer').onsubmit=e=>{
  e.preventDefault();
- const [price,count,answer]=cases[round];
- const amount=$('loss').valueAsNumber, correct=amount===(inverse()?Math.floor(300/price):price*count), supported=$('evidence').selectedIndex===answer;
+ const [price,count,answer]=cases[round], bud=setBudget();
+ const fit=Math.floor(bud/price);
+ const amount=$('loss').valueAsNumber, correct=amount===(inverse()?fit:price*count), supported=$('evidence').selectedIndex===answer;
  if(!tried){units+=Number(correct);evidence+=Number(supported)}
 
- const math=inverse()?'$1.46 × 100 = $146 per contract. Two cost $292 and leave $8. Three cost $438':'$'+(price/100).toFixed(2)+' × 100 × '+count+' = $'+price*count;
- const why=inverse()?(correct?'Two whole contracts fit.':'Divide $300 by the cost of one contract and round down.'):correct?'You counted the whole position.':amount===price/100?'You used the price of one share.':amount===price*count/100?'Each contract covers 100 shares.':amount===price?'You counted just one contract.':'Check both multipliers.';
+ const math=inverse()?'$'+(price/100).toFixed(2)+' × 100 = $'+price+' per contract. '+fit+' cost $'+(fit*price)+' and leave $'+(bud-fit*price)+'. '+(fit+1)+' cost $'+((fit+1)*price):'$'+(price/100).toFixed(2)+' × 100 × '+count+' = $'+price*count;
+ const why=inverse()?(correct?fit+' whole contracts fit.':'Divide $'+bud+' by the cost of one contract and round down.'):correct?'You counted the whole position.':amount===price/100?'You used the price of one share.':amount===price*count/100?'Each contract covers 100 shares.':amount===price?'You counted just one contract.':'Check both multipliers.';
  if(!tried){
    attempts.push({math,contracts:inverse(),amount,correct,why,choice:$('evidence').selectedOptions[0].textContent,fact:news[answer],supported});
    if(round===4)report();
@@ -237,7 +315,14 @@ $('answer').onsubmit=e=>{
 };
 $('next').onclick=()=>{if(++round===5){
  prior=prior?null:{units,evidence,attempts};
- cases=sets[prior?1:0]; attempts=[]; round=units=evidence=0;
+ cases=sets[prior?1:0]; customMode=false; setLabel=prior?'B':'A'; attempts=[]; round=units=evidence=0;
  }draw();$('loss').focus()};
+$('freshQuiz').onclick=()=>{
+ if(attempts.length)prior={units,evidence,attempts};
+ cases=makeFreshSet(); customMode=true; setLabel='Fresh'; attempts=[]; round=units=evidence=0;
+ draw(); $('loss').focus();
+};
+$('printQuiz').onclick=()=>printWorksheet(false);
+$('printKey').onclick=()=>printWorksheet(true);
 draw();
 </script></body></html>

@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-28",
+  "contracts": 250,
+  "trueTotal": 1000,
+  "trueBacked": 1000,
+  "trueWrong": 0,
+  "falseTotal": 1000,
+  "falseCaught": 1000,
+  "passedStatements": 2000
+}

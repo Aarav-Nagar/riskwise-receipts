@@ -12,7 +12,7 @@
 </head>
 <body>
 <a class="skip" href="#answer">Skip to the checked answer</a>
-<header><a class="brand" href="./" translate="no">RiskWise Receipts</a><nav><a href="#editor">Check your own trade</a><a href="#results">How well it works</a></nav></header>
+<header><a class="brand" href="./" translate="no">RiskWise Receipts</a><nav><a href="practice.html">Classroom practice</a><a href="#editor">Check your own trade</a><a href="#results">How well it works</a></nav></header>
 <main>
   <section class="intro">
     <h1 id="headline">Check what a chatbot told you about an options trade.</h1>
@@ -26,13 +26,16 @@
         <p id="status" class="status" role="status">Checking the numbers…</p>
         <div class="reply-foot">
           <label class="inline">Example <select id="example"></select></label>
+          <button type="button" class="plain-link" id="skipModel">Math &amp; rules only (skip 90 MB download)</button>
           <span id="answerSource"></span>
         </div>
       </article>
       <div class="actions">
         <button type="button" class="secondary" id="copyCorrected" disabled>Copy corrected explanation</button>
         <button type="button" class="secondary" id="shareLink" disabled>Copy share link</button>
+        <button type="button" class="secondary" id="quizLink" disabled>Copy student quiz link</button>
         <button type="button" class="secondary" id="guessToggle" aria-pressed="false" disabled>Test yourself first</button>
+        <a class="secondary btn-link" id="auditExport" href="#" download="riskwise-teacher-audit.csv" hidden>Download teacher audit (CSV)</a>
       </div>
       <p id="shareNote" class="note">A share link holds your trade and the pasted text after the # sign. Anyone with the link can read them.</p>
       <textarea id="manualCopy" rows="4" readonly hidden aria-label="Text to copy by hand"></textarea>
@@ -44,7 +47,7 @@
     <div class="editor-intro">
       <h2>Check your own trade</h2>
       <p>This works for one bought call or one bought put. A call is the right to buy shares at a set price, the strike price, until a set date. A put is the right to sell them.</p>
-      <p>Nothing you type leaves your browser. A language model of about 90 MB starts downloading when the page opens. Numbers are checked without waiting for it.</p>
+      <p>Nothing you type leaves your browser. Numbers and fixed option rules run immediately in 0 KB. A ~90 MB wording model only downloads when a reply includes wording-only claims and you leave wording checks enabled.</p>
     </div>
     <form id="form" autocomplete="off" novalidate>
       <div class="grid">

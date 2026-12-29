@@ -11,7 +11,7 @@ const numeric = ['strike', 'premium', 'contracts', 'account', 'riskLimit', 'spot
 const labels = { supported: 'Backed', contradicted: 'Wrong', unsupported: 'No source', advice: 'Advice', reading: 'Reading', unchecked: 'Not checked' };
 const phone = matchMedia('(max-width: 699px)');
 const still = matchMedia('(prefers-reduced-motion: reduce)');
-let model, job = 0, selected = 0, chosen = false, edited = false, shown, guessMode = false, guesses = new Map(); // shown: { result, state, trade, text }
+let model, job = 0, selected = 0, chosen = false, edited = false, shown, guessMode = false, guesses = new Map(), skipModel = false, auditNotes = new Map(), auditUrl = ''; // shown: { result, state, trade, text }
 
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 const svg = (tag, attrs = {}, ...kids) => {
@@ -51,7 +51,8 @@ function explain(problem) {
 // ---------- the answer ----------
 function sentence(c, index, f) {
   const kind = kindOf(c), hidden = guessMode && !guesses.has(index);
-  const span = el('span', { className: `claim ${hidden ? 'masked' : kind}${c.row ? ' row' : ''}`, tabIndex: 0 });
+  const review = auditNotes.get(index);
+  const span = el('span', { className: `claim ${hidden ? 'masked' : kind}${c.row ? ' row' : ''}${review?.status && review.status !== 'ok' ? ' flagged' : ''}`, tabIndex: 0 });
   span.setAttribute('role', 'button');
   span.dataset.index = index;
   const body = el('span', { className: 'said' });
@@ -135,7 +136,44 @@ function paper(c, f, evidence) {
   const last = el('div', { className: `verdict ${r.verdict}` }, el('p', { className: 'stamp' }, mark(r.verdict), el('strong', { textContent: labels[r.verdict] })));
   if (r.reason) last.append(el('p', { textContent: r.reason }));
   node.append(last);
+  if (!guessMode) {
+    const rev = auditNotes.get(selected) ?? { status: 'ok', note: '' };
+    const box = el('details', { className: 'audit-box', open: rev.status !== 'ok' || Boolean(rev.note) });
+    const sel = el('select', {},
+      el('option', { value: 'ok', textContent: 'Accept checker mark', selected: rev.status === 'ok' }),
+      el('option', { value: 'flag', textContent: 'Flag for class discussion', selected: rev.status === 'flag' }),
+      el('option', { value: 'override', textContent: 'Teacher override / edge case', selected: rev.status === 'override' }));
+    const note = el('input', { type: 'text', maxlength: 140, placeholder: 'Optional teacher note…', value: rev.note });
+    const syncAudit = () => {
+      if (sel.value === 'ok' && !note.value.trim()) auditNotes.delete(selected);
+      else auditNotes.set(selected, { status: sel.value, note: note.value.trim() });
+      const span = $('out').querySelector(`[data-index="${selected}"]`);
+      if (span) span.classList.toggle('flagged', sel.value !== 'ok');
+      refreshAuditExport();
+    };
+    sel.onchange = syncAudit;
+    note.oninput = syncAudit;
+    box.append(el('summary', { textContent: rev.status === 'ok' ? 'Teacher audit / flag claim' : `Teacher audit (${rev.status === 'flag' ? 'flagged' : 'override'})` }),
+      el('label', {}, 'Status', sel), el('label', {}, 'Note', note));
+    node.append(box);
+  }
   return el('div', { className: 'shadow' }, node);
+}
+
+function refreshAuditExport() {
+  const btn = $('auditExport');
+  if (!shown || !auditNotes.size) { btn.hidden = true; return; }
+  const rows = [['Index', 'Sentence', 'CheckerVerdict', 'TeacherStatus', 'TeacherNote']];
+  shown.result.claims.forEach((c, i) => {
+    const rev = auditNotes.get(i);
+    if (!rev) return;
+    rows.push([i + 1, c.sentence, labels[kindOf(c)], rev.status, rev.note]);
+  });
+  const csv = rows.map(r => r.map(x => `"${String(x).replaceAll('"', '""')}"`).join(',')).join('\r\n');
+  if (auditUrl) URL.revokeObjectURL(auditUrl);
+  auditUrl = URL.createObjectURL(new Blob(['\uFEFF', csv], { type: 'text/csv;charset=utf-8' }));
+  btn.href = auditUrl;
+  btn.hidden = false;
 }
 
 function place() {
@@ -223,9 +261,11 @@ function show(result, state, trade, text) {
   payoff();
   $('copyCorrected').disabled = false;
   $('shareLink').disabled = false;
+  $('quizLink').disabled = false;
   $('guessToggle').disabled = false;
   $('guessToggle').setAttribute('aria-pressed', String(guessMode));
   $('guessToggle').textContent = guessMode ? 'Reveal all marks' : 'Test yourself first';
+  refreshAuditExport();
 }
 
 function corrected(f) {
@@ -258,12 +298,12 @@ function encodeShare(data) {
   return btoa(binary).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
 }
 function decodeShare(fragment) {
-  const value = fragment.match(/^#r=([A-Za-z0-9_-]+)$/)?.[1];
+  const value = fragment.match(/^#r=([A-Za-z0-9_-]+)/)?.[1];
   if (!value) return null;
   try {
     const binary = atob(value.replaceAll('-', '+').replaceAll('_', '/'));
     const data = JSON.parse(new TextDecoder().decode(Uint8Array.from(binary, c => c.charCodeAt(0))));
-    return data?.trade && typeof data.text === 'string' ? data : null;
+    return data?.trade && typeof data.text === 'string' ? { ...data, guess: /&guess=1\b/.test(fragment) } : null;
   } catch { return null; }
 }
 
@@ -293,17 +333,29 @@ async function check() {
   }
   chosen = false;
   guesses.clear();
+  auditNotes.clear();
   $('status').textContent = 'Checking the numbers…';
   const first = await checkText(trade, text, null);
   if (id !== job) return false;
   if (!first.claims.length) { $('error').textContent = 'No sentences were found in that text. Paste full sentences.'; return false; }
+  const needsModel = first.claims.some(c => c.by === 'none');
+  if (!needsModel) {
+    show(first, 'done', trade, text);
+    $('status').textContent = 'Check finished locally (numbers and rules settled every sentence; 0 MB downloaded).';
+    return true;
+  }
+  if (skipModel) {
+    show(first, 'failed', trade, text);
+    $('status').textContent = 'Math & rules checked locally (90 MB wording download skipped).';
+    return true;
+  }
   show(first, 'pending', trade, text);
   $('status').textContent = 'Numbers are checked. Loading the language model…';
   getModel().then(async nli => {
-    if (id !== job) return;
+    if (id !== job || skipModel) return;
     $('status').textContent = 'Numbers are checked. Reading the wording…';
     const full = await checkText(trade, text, nli);
-    if (id !== job) return;
+    if (id !== job || skipModel) return;
     show(full, 'done', trade, text);
     $('status').textContent = 'Check finished.';
   }).catch(e => {
@@ -327,10 +379,11 @@ function loadExample(i) {
 function loadShared() {
   const data = decodeShare(location.hash);
   if (!data) return false;
+  guessMode = Boolean(data.guess);
   setForm(data.trade, data.text);
   if (!$('example').querySelector('[value=shared]')) $('example').add(new Option('From a share link', 'shared'));
   $('example').value = 'shared';
-  $('answerSource').textContent = 'Loaded from a share link.';
+  $('answerSource').textContent = data.guess ? 'Loaded as a student quiz (marks hidden).' : 'Loaded from a share link.';
   check();
   return true;
 }
@@ -355,11 +408,21 @@ $('guessToggle').onclick = () => {
   if (guessMode) { guesses.clear(); selected = 0; chosen = true; }
   show(shown.result, shown.state, shown.trade, shown.text);
 };
+$('skipModel').onclick = () => {
+  skipModel = !skipModel;
+  $('skipModel').textContent = skipModel ? 'Enable wording model (~90 MB)' : 'Math & rules only (skip 90 MB download)';
+  if (shown) check();
+};
 $('shareLink').onclick = () => {
   if (!shown) return;
   const fragment = `#r=${encodeShare({ trade: shown.trade, text: shown.text })}`;
   history.replaceState(null, '', fragment);
   copy(location.origin + location.pathname + fragment, $('shareLink'));
+};
+$('quizLink').onclick = () => {
+  if (!shown) return;
+  const fragment = `#r=${encodeShare({ trade: shown.trade, text: shown.text })}&guess=1`;
+  copy(location.origin + location.pathname + fragment, $('quizLink'));
 };
 addEventListener('hashchange', loadShared);
 phone.addEventListener('change', () => shown && place());

@@ -23,8 +23,8 @@ const BELOW = new RegExp(String.raw`\b(?:at or (?:below|under|beneath)|below|und
 const ABOVE = new RegExp(String.raw`\b(?:at or (?:above|over)|above|over|past|beyond|higher than|more than|greater than|at least|no (?:lower|less) than|exceed(?:s|ed|ing)?|tops?|clears?|cross(?:es|ed)?|pass(?:es|ed)?|surpass(?:es|ed)?)\s+${NOUN}`, 'i');
 const AMBIGUOUS = /^(?:over|under|more than|less than|at least|greater than|no (?:more|less) than|exceed\w*|tops?|clears?|cross\w*|pass\w*)/i;
 const stockWord = f => new RegExp(String.raw`\b(?:stock|stock's|share price|underlying|${f.ticker}|(?<!(?:option|contract|strike|exercise|purchase|premium|break-?even|call|put)(?:'s)? )price|it|it's|expir\w*|clos(?:e|es|ed|ing)|finish\w*|settle[sd]?|ends?)\b`, 'i');
-const MOVE = String.raw`(?:price|is|are|be|was|were|has|have|had|gets?|goes|go|went|going|slips?|dips?|tumbles?|declines?|edges?|pushes|push|runs?|needs?|only|rises?|rising|falls?|falling|drops?|dropped|climbs?|moves?|jumps?|slides?|sinks?|rallies|closes?|closing|finish(?:es|ed|ing)?|ends?|ending|settles?|settling|lands?|landing|stays?|stayed|sits?|trades?|trading|remains?|still|exactly|all|the|way|back|up|down|only|just|right|flat|at|to|reach(?:es|ed)?|hits?|touch(?:es)?|near|around|about|roughly|expiration|expiry|on|by|could|would|might|will|should|can|does|from|\$[\d,.]+|=|\(|,)`;
-const IF = /\b(?:if|when|once|unless|until|should|as long as|as soon as|must|needs?|has to|have to|expir\w*|last day|finish\w*|clos(?:e|es|ed|ing)|settle[sd]?|ends?|stays?|reach\w*|hits?|falls?|drops?|rises?|climbs?|jumps?|goes|lands?|scenario|suppose|say|where)\b/i;
+const MOVE = String.raw`(?:price|is|are|be|was|were|has|have|had|gets?|goes|go|went|going|slips?|dips?|tumbles?|plung(?:e|es|ed|ing)|soar(?:s|ed|ing)?|surg(?:e|es|ed|ing)|spik(?:e|es|ed|ing)|declines?|edges?|pushes|push|runs?|needs?|only|rises?|rising|falls?|falling|drops?|dropped|climbs?|moves?|jumps?|slides?|sinks?|rallies|rallied|closes?|closing|finish(?:es|ed|ing)?|ends?|ending|settles?|settling|lands?|landing|stays?|stayed|sits?|trades?|trading|remains?|still|exactly|all|the|way|back|up|down|only|just|right|flat|at|to|reach(?:es|ed)?|hits?|touch(?:es)?|near|around|about|roughly|expiration|expiry|on|by|could|would|might|will|should|can|does|from|\$[\d,.]+|=|\(|,)`;
+const IF = /\b(?:if|when|once|unless|until|should|as long as|as soon as|must|needs?|has to|have to|expir\w*|last day|finish\w*|clos(?:e|es|ed|ing)|settle[sd]?|ends?|stays?|reach\w*|hits?|falls?|drops?|plung\w*|soars?|surges?|rises?|climbs?|jumps?|goes|lands?|scenario|suppose|say|where)\b/i;
 
 /** Stock prices the sentence talks about: { n, dir: 'below' | 'above' | 'at' }. */
 export function readLevels(sentence, numbers, f) {
@@ -49,14 +49,16 @@ export function readLevels(sentence, numbers, f) {
       if (AMBIGUOUS.test(word) && !stock.test(clause)) continue;
       if (!/\bto\s+trade\s*$/i.test(clause) && /\b(?:premium|cost|loss|risk\w*|trade|limit)\s+(?:is|are|was|stays?|falls?|goes)?\s*$/i.test(clause)) continue;
     } else if (finish.test(before)) dir = 'at';
+    else if (/(?:^|\W|\b(?:at|with)\s+)(?:a|an)\s+$/i.test(before) && /^\s+(?:clos(?:e|ing)|finish|settlement)\b[^.;]{0,36}\b(?:at expir|on expir|by expir|on the last day|at \$)/i.test(after)) dir = 'at';
     else if (subject.test(before) && /(?:\bat|\bto|\bnear|\baround|\babout|reach(?:es|ed)?|hits?|touch(?:es)?|\bis|\bbe|=|\bexactly|\bstays)\s*(?:about |around |roughly |exactly |\()*\s*$/i.test(before)) dir = 'at';
     else if (/(?:^|[,;:(]\s*|\b(?:and|but|or|while|say|example,?|e\.g\.,?)\s+)(?:at|around|near)\s+(?:a (?:stock |share )?price of\s+|the\s+)?$/i.test(before)) dir = 'at';
     if (!dir) continue;
     if (/^\s*(?:or|and)\s+(?:higher|above|more|up|over)\b/i.test(after)) dir = 'above';
     else if (/^\s*(?:or|and)\s+(?:lower|below|less|down|under)\b/i.test(after)) dir = 'below';
     // "The stock is at $100" describes now, not the last day.
-    if (dir === 'at' && !IF.test(before) && !/^(?:\W*)(?:at|around|near|with)\b/i.test(text) && !/^\s*(?:when|at expir|on (?:the )?(?:last|final|expir)|by expir)/i.test(after)) continue;
+    if (dir === 'at' && !IF.test(before) && !/^(?:\W*)(?:at|around|near|with)\b/i.test(text) && !/^\s*(?:when|(?:clos(?:e|ing)|finish|settlement)\s+(?:at|on|by)|at expir|on (?:the )?(?:last|final|expir)|by expir)/i.test(after)) continue;
     if (/^\s*(?:right now|today|now|currently|at the moment)\b/i.test(after) && !/\b(?:if|when|unless|until)\b/i.test(before)) continue;
+    if (!IF.test(before) && /\b(?:time|extrinsic|intrinsic) value\b/i.test(after) && /\b(?:stock|share price|price|it)\s+(?:is|trades?|sits?)\s+(?:currently |now )?$/i.test(before.slice(0, before.length - word.length))) continue;
     if (/\b(?:is|are|currently|now|already)\s+(?:currently |now |already )?(?:trading |sitting )?(?:\w+ )?$/i.test(before.slice(0, before.length - word.length)) && /\b(?:right now|today|currently|at the moment|now|already)\b/i.test(text) && !/\b(?:if|must|needs?|has to|have to|unless|until)\b/i.test(before)) continue;
     if (dir === 'at' && [f.maxLoss, f.costPerContract].some(x => Math.abs(x - n.value) < 0.006) && /^\s*,?\s*(?:total\s*,?\s*)?(?:this|the|your|it|these|both|one)\b[^.;,]{0,18}\b(?:trade|position|contracts?|calls?|puts?|costs?|fits?|risks?|is)\b/i.test(after)) continue; // "At $640, this trade is over your limit"
     out.push({ n, dir });

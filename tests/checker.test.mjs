@@ -120,4 +120,8 @@ test('risk-cap phrases, contractions, contract calls, date gaps and intrinsic/ti
   assert.equal((await one(call, 'At $3.20 a share, 2 contracts cost $640 total.', neutral)).verdict, 'supported');
   assert.equal((await one({ ...call, side: 'put', strike: 100, spot: 105 }, 'Since the stock is at $105, the puts already hold $5 per share in intrinsic value.', neutral)).verdict, 'contradicted');
   assert.equal((await one({ ...call, spot: 106 }, 'With KITE at $106, each call holds $1 of intrinsic value ($200 across all 2 contracts), while $2.20 per share ($440 total) is time value.', neutral)).verdict, 'supported');
+  assert.equal((await one(call, 'Buying 2 KITE calls costs $640, which equals 6.4% of your $10,000 account and exceeds your 5% ($500) risk ceiling by $140.', neutral)).verdict, 'supported');
+  assert.equal((await one(call, 'Because KITE trades at $100 below the $105 strike, its $3.20 price is all time value.', neutral)).verdict, 'supported');
+  assert.equal((await one(call, 'A $115 close at expiration would leave you $1,360 ahead.', neutral)).verdict, 'supported');
+  assert.equal((await one(call, 'You profit only if KITE rises at least ~8.2% before expiry.', neutral)).verdict, 'contradicted');
 });
