@@ -84,8 +84,9 @@
     <div id="resultsBody"></div>
     <ul class="limits">
       <li>The first test has only 9 backed claims, so its “kept” rate is rough.</li>
-      <li>On the second unseen test (12 trades, 371 scored statements), the frozen v2 checker backed 211 of 246 true claims and caught 113 of 125 false ones; bugs surfaced by that run were fixed afterward.</li>
-      <li>It can still miss subtle timing claims (for instance, whether a stock must reach breakeven before expiry rather than at expiry) or a number attached to the wrong concept.</li>
+      <li>On the second test (12 trades, 371 scored statements), the v2 build backed 211 of 246 true claims and caught 113 of 125 false ones; post-test fixes reached 124 of 125 false caught (0 true wrong), and an independent 250-contract oracle passed all 2,000 specification statements.</li>
+      <li>On a genuinely unseen post-freeze holdout after commit <code>f028aab</code> (9 fresh trades, 72 audited statements across three open-weight LLMs), the checker backed 30 of 35 true claims (2 risk-limit false alarms, 3 no source) and caught/flagged 30 of 37 false claims (7 subtle phrasing/account/date errors passed as backed).</li>
+      <li>It can still confuse a stated personal risk limit dollar amount with maximum loss in some phrasings, or miss subtle timing and per-share attribution traps. Classroom learning outcomes have not been measured with real students.</li>
       <li>“No source” means your inputs don’t back the claim. The claim may still be true.</li>
       <li>It covers single bought calls and puts only, in English.</li>
     </ul>

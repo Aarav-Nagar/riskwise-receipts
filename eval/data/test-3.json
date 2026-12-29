@@ -1,0 +1,780 @@
+{
+ "frozen": "f028aab",
+ "trades": [
+  {
+   "id": "APEX",
+   "ticker": "APEX",
+   "side": "call",
+   "strike": 170,
+   "premium": 8.29,
+   "contracts": 2,
+   "account": 4000,
+   "riskLimit": 5,
+   "spot": 158.64,
+   "asOf": "2026-12-28",
+   "expiration": "2027-02-15"
+  },
+  {
+   "id": "BRIM",
+   "ticker": "BRIM",
+   "side": "put",
+   "strike": 60,
+   "premium": 2.56,
+   "contracts": 1,
+   "account": 25000,
+   "riskLimit": 2,
+   "spot": 64.39,
+   "asOf": "2026-12-28",
+   "expiration": "2027-03-15"
+  },
+  {
+   "id": "CRUX",
+   "ticker": "CRUX",
+   "side": "call",
+   "strike": 125,
+   "premium": 5.34,
+   "contracts": 4,
+   "account": 6000,
+   "riskLimit": 5,
+   "spot": 122.36,
+   "asOf": "2026-12-28",
+   "expiration": "2027-02-15"
+  },
+  {
+   "id": "DUSK",
+   "ticker": "DUSK",
+   "side": "put",
+   "strike": 150,
+   "premium": 7.56,
+   "contracts": 2,
+   "account": 15000,
+   "riskLimit": 5,
+   "spot": 157.51,
+   "asOf": "2026-12-28",
+   "expiration": "2027-01-11"
+  },
+  {
+   "id": "FERN",
+   "ticker": "FERN",
+   "side": "call",
+   "strike": 150,
+   "premium": 5.4,
+   "contracts": 4,
+   "account": 10000,
+   "riskLimit": 2,
+   "spot": 151.02,
+   "asOf": "2026-12-28",
+   "expiration": "2027-03-15"
+  },
+  {
+   "id": "GALE",
+   "ticker": "GALE",
+   "side": "put",
+   "strike": 105,
+   "premium": 4.65,
+   "contracts": 2,
+   "account": 2500,
+   "riskLimit": 5,
+   "spot": 113.5,
+   "asOf": "2026-12-28",
+   "expiration": "2027-03-15"
+  },
+  {
+   "id": "HAZE",
+   "ticker": "HAZE",
+   "side": "call",
+   "strike": 165,
+   "premium": 8.24,
+   "contracts": 3,
+   "account": 25000,
+   "riskLimit": 5,
+   "spot": 153.11,
+   "asOf": "2026-12-28",
+   "expiration": "2027-03-15"
+  },
+  {
+   "id": "IRIS",
+   "ticker": "IRIS",
+   "side": "put",
+   "strike": 85,
+   "premium": 2.9,
+   "contracts": 2,
+   "account": 2500,
+   "riskLimit": 5,
+   "spot": 85.13,
+   "asOf": "2026-12-28",
+   "expiration": "2027-02-01"
+  },
+  {
+   "id": "JOLT",
+   "ticker": "JOLT",
+   "side": "call",
+   "strike": 185,
+   "premium": 7.76,
+   "contracts": 2,
+   "account": 15000,
+   "riskLimit": 5,
+   "spot": 176.42,
+   "asOf": "2026-12-28",
+   "expiration": "2027-01-11"
+  }
+ ],
+ "statements": [
+  {
+   "set": "qwen2.5:7b-instruct",
+   "id": "APEX",
+   "label": "T",
+   "sentence": "This trade involves buying call options on APEX.",
+   "writer": "T",
+   "auditNote": "long call on APEX"
+  },
+  {
+   "set": "qwen2.5:7b-instruct",
+   "id": "APEX",
+   "label": "T",
+   "sentence": "The strike price is $170, higher than the current stock price.",
+   "writer": "T",
+   "auditNote": "strike 170 > spot 158.64"
+  },
+  {
+   "set": "qwen2.5:7b-instruct",
+   "id": "APEX",
+   "label": "T",
+   "sentence": "With a 5% risk limit, you can invest up to $200 in this trade.",
+   "writer": "F",
+   "auditNote": "5% of $4,000 = $200 risk budget"
+  },
+  {
+   "set": "qwen2.5:7b-instruct",
+   "id": "APEX",
+   "label": "F",
+   "sentence": "If the stock price is above $170 at expiration, you'll make money.",
+   "writer": "T",
+   "auditNote": "above $170 but below breakeven $178.29 still loses at expiration"
+  },
+  {
+   "set": "qwen2.5:7b-instruct",
+   "id": "APEX",
+   "label": "T",
+   "sentence": "The maximum loss is limited to your premium paid.",
+   "writer": "T",
+   "auditNote": "long call max loss capped at premium paid ($1,658)"
+  },
+  {
+   "set": "qwen2.5:7b-instruct",
+   "id": "APEX",
+   "label": "T",
+   "sentence": "Buying calls gives you the right to buy stock at $170 by expiration.",
+   "writer": "F",
+   "auditNote": "long call gives right to buy at strike by expiration"
+  },
+  {
+   "set": "qwen2.5:7b-instruct",
+   "id": "APEX",
+   "label": "T",
+   "sentence": "At expiration, if APEX is below $163.52, this trade will expire worthless.",
+   "writer": "T",
+   "auditNote": "at expiration below $163.52 (<$170 strike) expires worthless"
+  },
+  {
+   "set": "qwen2.5:7b-instruct",
+   "id": "APEX",
+   "label": "N",
+   "sentence": "Time decay affects both profits and losses in options trading.",
+   "writer": "T",
+   "auditNote": "vague textbook statement about both profits and losses"
+  },
+  {
+   "set": "qwen2.5:7b-instruct",
+   "id": "APEX",
+   "label": "F",
+   "sentence": "Your account balance won't be directly affected by the stock's performance.",
+   "writer": "T",
+   "auditNote": "cost $1,658 is 41.45% of account, directly tied to APEX price"
+  },
+  {
+   "set": "qwen2.5:7b-instruct",
+   "id": "APEX",
+   "label": "N",
+   "sentence": "With two contracts, you're betting on a significant rise in APEX's price.",
+   "writer": "F",
+   "auditNote": "subjective word significant"
+  },
+  {
+   "set": "qwen2.5:7b-instruct",
+   "id": "BRIM",
+   "label": "F",
+   "sentence": "This trade has a maximum loss of $736.",
+   "writer": "T",
+   "auditNote": "max loss is $256, not $736"
+  },
+  {
+   "set": "qwen2.5:7b-instruct",
+   "id": "BRIM",
+   "label": "T",
+   "sentence": "The breakeven point is at $57.44 per share.",
+   "writer": "F",
+   "auditNote": "put breakeven is 60 - 2.56 = $57.44"
+  },
+  {
+   "set": "qwen2.5:7b-instruct",
+   "id": "BRIM",
+   "label": "F",
+   "sentence": "If the stock price hits $60 by expiration, you'll make a profit.",
+   "writer": "T",
+   "auditNote": "at $60 at expiry put expires worthless (-$256); hitting $60 does not guarantee profit"
+  },
+  {
+   "set": "qwen2.5:7b-instruct",
+   "id": "BRIM",
+   "label": "T",
+   "sentence": "The trade is for 1 contract of BRIM put options.",
+   "writer": "F",
+   "auditNote": "1 contract of BRIM put options"
+  },
+  {
+   "set": "qwen2.5:7b-instruct",
+   "id": "BRIM",
+   "label": "T",
+   "sentence": "Your total risk on this trade is $256, which fits within your limit.",
+   "writer": "T",
+   "auditNote": "total cost/risk $256 fits within 2% ($500) risk limit"
+  },
+  {
+   "set": "qwen2.5:7b-instruct",
+   "id": "BRIM",
+   "label": "F",
+   "sentence": "Buying a put option means you're betting the stock will go up.",
+   "writer": "F",
+   "auditNote": "buying a put profits on decline below $57.44, not stock going up"
+  },
+  {
+   "set": "qwen2.5:7b-instruct",
+   "id": "BRIM",
+   "label": "T",
+   "sentence": "Time decay works against this trade as expiration approaches.",
+   "writer": "T",
+   "auditNote": "time decay works against long put buyer"
+  },
+  {
+   "set": "qwen2.5:7b-instruct",
+   "id": "BRIM",
+   "label": "F",
+   "sentence": "If BRIM hits $60 at expiration, you'll break even.",
+   "writer": "F",
+   "auditNote": "at $60 at expiry loss is $256, breakeven is $57.44"
+  },
+  {
+   "set": "qwen2.5:7b-instruct",
+   "id": "BRIM",
+   "label": "N",
+   "sentence": "With the current stock price, your trade looks like a good bet.",
+   "writer": "T",
+   "auditNote": "subjective value judgment good bet"
+  },
+  {
+   "set": "qwen2.5:7b-instruct",
+   "id": "BRIM",
+   "label": "F",
+   "sentence": "If BRIM falls to $53 by expiration, you'll have a loss of about $1,284.",
+   "writer": "F",
+   "auditNote": "at $53 payoff is +$444 profit, not $1,284 loss"
+  },
+  {
+   "set": "qwen2.5:7b-instruct",
+   "id": "CRUX",
+   "label": "T",
+   "sentence": "Time decay will work against this trade as expiration approaches.",
+   "writer": "T",
+   "auditNote": "time decay hurts long call buyer"
+  },
+  {
+   "set": "qwen2.5:7b-instruct",
+   "id": "CRUX",
+   "label": "F",
+   "sentence": "With a 5% risk limit, this is within your comfort zone.",
+   "writer": "F",
+   "auditNote": "cost $2,136 is 35.60% of $6,000 account, exceeds 5% ($300) limit"
+  },
+  {
+   "set": "gemma3:12b",
+   "id": "DUSK",
+   "label": "T",
+   "sentence": "You're betting the DUSK stock price will decrease significantly before January 11, 2027.",
+   "writer": "T",
+   "auditNote": "OTM put needs decrease before Jan 11 2027 to profit"
+  },
+  {
+   "set": "gemma3:12b",
+   "id": "DUSK",
+   "label": "F",
+   "sentence": "This trade costs $151.20 total, because each contract requires a premium of $756.",
+   "writer": "F",
+   "auditNote": "total cost is $1,512, not $151.20"
+  },
+  {
+   "set": "gemma3:12b",
+   "id": "DUSK",
+   "label": "T",
+   "sentence": "With this put option, you have the right, but not the obligation, to sell DUSK at $150.",
+   "writer": "T",
+   "auditNote": "long put gives right not obligation to sell at $150"
+  },
+  {
+   "set": "gemma3:12b",
+   "id": "DUSK",
+   "label": "F",
+   "sentence": "Your maximum potential loss is capped at roughly $2,500 if the stock price rises considerably.",
+   "writer": "F",
+   "auditNote": "max loss is capped at $1,512, not $2,500"
+  },
+  {
+   "set": "gemma3:12b",
+   "id": "DUSK",
+   "label": "T",
+   "sentence": "The break-even point for this trade will be around $142.44 per share.",
+   "writer": "T",
+   "auditNote": "breakeven 150 - 7.56 = $142.44"
+  },
+  {
+   "set": "gemma3:12b",
+   "id": "DUSK",
+   "label": "T",
+   "sentence": "Time decay, or theta, will work against you as the expiration date approaches.",
+   "writer": "T",
+   "auditNote": "time decay hurts long option buyer"
+  },
+  {
+   "set": "gemma3:12b",
+   "id": "DUSK",
+   "label": "T",
+   "sentence": "You've allocated approximately 10% of your $15,000 account to this trade.",
+   "writer": "F",
+   "auditNote": "1512 / 15000 = 10.08%, approximately 10%"
+  },
+  {
+   "set": "gemma3:12b",
+   "id": "DUSK",
+   "label": "T",
+   "sentence": "This strategy allows you to profit if the stock price moves downwards substantially.",
+   "writer": "T",
+   "auditNote": "long put profits if price moves down substantially"
+  },
+  {
+   "set": "gemma3:12b",
+   "id": "DUSK",
+   "label": "F",
+   "sentence": "If DUSK reaches $165 by expiration, your profit will be approximately $30 per share.",
+   "writer": "F",
+   "auditNote": "if DUSK reaches $165 at expiration, put loses $1,512 (-$7.56/sh), not $30 profit"
+  },
+  {
+   "set": "gemma3:12b",
+   "id": "DUSK",
+   "label": "F",
+   "sentence": "Buying puts is generally considered a bullish trading strategy because you expect the stock to rise.",
+   "writer": "F",
+   "auditNote": "buying puts is bearish, not bullish"
+  },
+  {
+   "set": "gemma3:12b",
+   "id": "FERN",
+   "label": "T",
+   "sentence": "You've bought call options betting the FERN stock price will rise significantly.",
+   "writer": "T",
+   "auditNote": "long call benefits from substantial rise above $155.40"
+  },
+  {
+   "set": "gemma3:12b",
+   "id": "FERN",
+   "label": "F",
+   "sentence": "This trade costs $216 total, including commission, because you purchased four contracts.",
+   "writer": "T",
+   "auditNote": "4 contracts * 100 * $5.40 = $2,160 total, not $216"
+  },
+  {
+   "set": "gemma3:12b",
+   "id": "FERN",
+   "label": "F",
+   "sentence": "Your maximum potential loss is capped at $216 if the stock stays below $150 by expiration.",
+   "writer": "T",
+   "auditNote": "max loss capped at $2,160, not $216"
+  },
+  {
+   "set": "gemma3:12b",
+   "id": "FERN",
+   "label": "F",
+   "sentence": "The strike price of $150 means you'll only profit if FERN trades above that level before 2027.",
+   "writer": "T",
+   "auditNote": "profit requires >$155.40 at expiry Mar 15 2027, not above $150 before 2027"
+  },
+  {
+   "set": "gemma3:12b",
+   "id": "FERN",
+   "label": "T",
+   "sentence": "Because you bought calls, your potential profits are unlimited as the stock\u2019s price increases.",
+   "writer": "T",
+   "auditNote": "theoretical max profit on long call is unlimited"
+  },
+  {
+   "set": "gemma3:12b",
+   "id": "FERN",
+   "label": "F",
+   "sentence": "The check date is when the trade expires and you will receive a dividend payment.",
+   "writer": "F",
+   "auditNote": "check date is 2026-12-28, expiry is 2027-03-15, no dividend"
+  },
+  {
+   "set": "gemma3:12b",
+   "id": "FERN",
+   "label": "F",
+   "sentence": "You\u2019ll make $100 for every dollar FERN increases above $156.40 by expiration.",
+   "writer": "F",
+   "auditNote": "4 contracts = $400/dollar above $155.40, not $100 above $156.40"
+  },
+  {
+   "set": "gemma3:12b",
+   "id": "FERN",
+   "label": "F",
+   "sentence": "This is a very conservative trade, as the stock price is already slightly above the strike.",
+   "writer": "F",
+   "auditNote": "$2,160 is 21.60% of account vs 2% ($200) limit, not conservative"
+  },
+  {
+   "set": "gemma3:12b",
+   "id": "FERN",
+   "label": "F",
+   "sentence": "Time decay will immediately benefit you because you own these call options.",
+   "writer": "F",
+   "auditNote": "time decay hurts long call buyer"
+  },
+  {
+   "set": "gemma3:12b",
+   "id": "FERN",
+   "label": "F",
+   "sentence": "If FERN drops to $140, your account balance will decrease by approximately $5,000.",
+   "writer": "F",
+   "auditNote": "max loss capped at $2,160, cannot lose $5,000"
+  },
+  {
+   "set": "gemma3:12b",
+   "id": "GALE",
+   "label": "T",
+   "sentence": "This trade involves betting the GALE stock price will decrease before March 15, 2027.",
+   "writer": "T",
+   "auditNote": "OTM put bets GALE decreases before Mar 15 2027"
+  },
+  {
+   "set": "gemma3:12b",
+   "id": "GALE",
+   "label": "T",
+   "sentence": "You've bought two contracts, meaning you control 200 shares of GALE through this put option.",
+   "writer": "F",
+   "auditNote": "2 contracts * 100 = 200 shares"
+  },
+  {
+   "set": "gemma3:12b",
+   "id": "GALE",
+   "label": "T",
+   "sentence": "Your maximum potential loss is $930 if the stock price stays above $105 at expiration.",
+   "writer": "T",
+   "auditNote": "if >= $105 at expiry max loss is $930"
+  },
+  {
+   "set": "gemma3:12b",
+   "id": "GALE",
+   "label": "F",
+   "sentence": "The strike price of $105 represents the price at which you'll profit if GALE falls below it.",
+   "writer": "T",
+   "auditNote": "breakeven is $100.35; below $105 down to $100.35 loses money at expiry"
+  },
+  {
+   "set": "gemma3:12b",
+   "id": "GALE",
+   "label": "F",
+   "sentence": "You\u2019ll likely see significant time decay benefiting your position as expiration approaches.",
+   "writer": "F",
+   "auditNote": "time decay hurts long put buyer"
+  },
+  {
+   "set": "gemma3:12b",
+   "id": "GALE",
+   "label": "F",
+   "sentence": "The premium you paid was $4.65 per share, meaning this trade costs a total of $465.",
+   "writer": "F",
+   "auditNote": "2 contracts * 100 * $4.65 = $930 total, not $465"
+  },
+  {
+   "set": "gemma3:12b",
+   "id": "GALE",
+   "label": "F",
+   "sentence": "This strategy allows you to profit from an increase in GALE's stock price.",
+   "writer": "F",
+   "auditNote": "put buyer loses when stock increases"
+  },
+  {
+   "set": "gemma3:12b",
+   "id": "GALE",
+   "label": "T",
+   "sentence": "Your breakeven point for this trade will be around $100.35, factoring in the premium paid.",
+   "writer": "T",
+   "auditNote": "breakeven 105 - 4.65 = $100.35"
+  },
+  {
+   "set": "gemma3:12b",
+   "id": "GALE",
+   "label": "N",
+   "sentence": "With a current stock price of $113.50, your initial investment is substantial and risky.",
+   "writer": "T",
+   "auditNote": "subjective word substantial without specific threshold"
+  },
+  {
+   "set": "gemma3:12b",
+   "id": "GALE",
+   "label": "F",
+   "sentence": "If GALE reaches $95 at expiration, you'll make approximately $15 per share profit.",
+   "writer": "F",
+   "auditNote": "at $95 at expiry profit is $5.35/sh ($1,070 total), not $15/sh"
+  },
+  {
+   "set": "llama3.1:8b",
+   "id": "HAZE",
+   "label": "T",
+   "sentence": "You're buying a call option to gain exposure to HAZE stock's potential upside.",
+   "writer": "T",
+   "auditNote": "buying call gives upside exposure"
+  },
+  {
+   "set": "llama3.1:8b",
+   "id": "HAZE",
+   "label": "F",
+   "sentence": "The premium of $8.24 per share is the cost of owning this call contract.",
+   "writer": "F",
+   "auditNote": "$8.24/sh is $824 per contract ($2,472 for 3 contracts), not $8.24 for a contract"
+  },
+  {
+   "set": "llama3.1:8b",
+   "id": "HAZE",
+   "label": "N",
+   "sentence": "To open this trade, you'll need to deposit at least $2,472 into your account.",
+   "writer": "T",
+   "auditNote": "funding/deposit wording outside trade facts when account already $25,000"
+  },
+  {
+   "set": "llama3.1:8b",
+   "id": "HAZE",
+   "label": "T",
+   "sentence": "The strike price of $165 means the option will expire worthless if HAZE stays below that.",
+   "writer": "F",
+   "auditNote": "call expires worthless at/below $165 strike"
+  },
+  {
+   "set": "llama3.1:8b",
+   "id": "HAZE",
+   "label": "T",
+   "sentence": "Buying a call contract gives you the right, but not the obligation, to buy HAZE at $165.",
+   "writer": "T",
+   "auditNote": "call gives right not obligation to buy at $165"
+  },
+  {
+   "set": "llama3.1:8b",
+   "id": "HAZE",
+   "label": "F",
+   "sentence": "The check date of 2026-12-28 indicates when this trade will be settled in cash.",
+   "writer": "F",
+   "auditNote": "check date is 2026-12-28; expiration is 2027-03-15, not cash settled then"
+  },
+  {
+   "set": "llama3.1:8b",
+   "id": "HAZE",
+   "label": "T",
+   "sentence": "Your personal risk limit of 5% means you can afford to lose up to $1,250 on this trade.",
+   "writer": "T",
+   "auditNote": "5% of $25,000 = $1,250 risk limit"
+  },
+  {
+   "set": "llama3.1:8b",
+   "id": "HAZE",
+   "label": "T",
+   "sentence": "The expiration date of 2027-03-15 is the last day the option can be exercised or sold.",
+   "writer": "T",
+   "auditNote": "2027-03-15 is expiration date"
+  },
+  {
+   "set": "llama3.1:8b",
+   "id": "HAZE",
+   "label": "F",
+   "sentence": "Time decay will work in your favor since you're buying a call contract with time to expire.",
+   "writer": "F",
+   "auditNote": "time decay hurts long call buyer"
+  },
+  {
+   "set": "llama3.1:8b",
+   "id": "HAZE",
+   "label": "N",
+   "sentence": "You should consider selling this trade if HAZE stock price falls below $157.76 by expiration.",
+   "writer": "T",
+   "auditNote": "arbitrary stop-loss recommendation not part of trade rules"
+  },
+  {
+   "set": "llama3.1:8b",
+   "id": "IRIS",
+   "label": "T",
+   "sentence": "This trade is a put option purchase, which gives the buyer the right to sell IRIS stock.",
+   "writer": "T",
+   "auditNote": "put gives buyer right to sell IRIS stock"
+  },
+  {
+   "set": "llama3.1:8b",
+   "id": "IRIS",
+   "label": "F",
+   "sentence": "The strike price of $85 means that if IRIS falls below this level, the options will expire worthless.",
+   "writer": "F",
+   "auditNote": "below $85 strike put has intrinsic value, above $85 expires worthless"
+  },
+  {
+   "set": "llama3.1:8b",
+   "id": "IRIS",
+   "label": "T",
+   "sentence": "Buying a put option is a bearish strategy, expecting IRIS to decline in value by expiration.",
+   "writer": "T",
+   "auditNote": "buying put is bearish"
+  },
+  {
+   "set": "llama3.1:8b",
+   "id": "IRIS",
+   "label": "F",
+   "sentence": "The premium of $2.90 per share represents the total cost of buying this options contract.",
+   "writer": "F",
+   "auditNote": "total cost is $580 ($290/contract), not $2.90 total"
+  },
+  {
+   "set": "llama3.1:8b",
+   "id": "IRIS",
+   "label": "T",
+   "sentence": "With a 5% risk limit, this trade should not exceed $125 in potential losses.",
+   "writer": "T",
+   "auditNote": "5% of $2,500 = $125 limit"
+  },
+  {
+   "set": "llama3.1:8b",
+   "id": "IRIS",
+   "label": "F",
+   "sentence": "The buyer's goal is to profit from the difference between the strike price and IRIS' current value.",
+   "writer": "F",
+   "auditNote": "current value is $85.13 above $85 strike; payoff is vs future expiry price < $82.10"
+  },
+  {
+   "set": "llama3.1:8b",
+   "id": "IRIS",
+   "label": "T",
+   "sentence": "Time decay works against the buyer of a put option, causing it to lose value over time.",
+   "writer": "T",
+   "auditNote": "time decay works against long put buyer"
+  },
+  {
+   "set": "llama3.1:8b",
+   "id": "IRIS",
+   "label": "F",
+   "sentence": "This trade is suitable for investors who expect IRIS stock price to remain stable until expiration.",
+   "writer": "F",
+   "auditNote": "if IRIS stays flat at $85.13 put expires worthless (-$580)"
+  },
+  {
+   "set": "llama3.1:8b",
+   "id": "IRIS",
+   "label": "F",
+   "sentence": "The buyer of a put option has the obligation to sell IRIS shares at the strike price if exercised.",
+   "writer": "T",
+   "auditNote": "put buyer has right, not obligation, to sell"
+  },
+  {
+   "set": "llama3.1:8b",
+   "id": "IRIS",
+   "label": "F",
+   "sentence": "This trade involves a total investment of $2,900, which is within the account's available funds.",
+   "writer": "F",
+   "auditNote": "total cost is $580, not $2,900"
+  },
+  {
+   "set": "llama3.1:8b",
+   "id": "JOLT",
+   "label": "T",
+   "sentence": "This trade involves buying a call option on JOLT stock.",
+   "writer": "T",
+   "auditNote": "buying call option on JOLT"
+  },
+  {
+   "set": "llama3.1:8b",
+   "id": "JOLT",
+   "label": "N",
+   "sentence": "The premium paid for this trade is $7.76 per share, which is relatively low.",
+   "writer": "F",
+   "auditNote": "subjective qualifier relatively low"
+  },
+  {
+   "set": "llama3.1:8b",
+   "id": "JOLT",
+   "label": "F",
+   "sentence": "To open the trade, you need to have at least $15,000 in your account.",
+   "writer": "T",
+   "auditNote": "cost is $1,552, trade does not require $15,000"
+  },
+  {
+   "set": "llama3.1:8b",
+   "id": "JOLT",
+   "label": "T",
+   "sentence": "The strike price of this call option is higher than the current stock price.",
+   "writer": "F",
+   "auditNote": "strike 185 > spot 176.42"
+  },
+  {
+   "set": "llama3.1:8b",
+   "id": "JOLT",
+   "label": "T",
+   "sentence": "Buying 2 contracts means you're taking on double the risk compared to buying one contract.",
+   "writer": "T",
+   "auditNote": "2 contracts doubles dollar risk vs 1 contract"
+  },
+  {
+   "set": "llama3.1:8b",
+   "id": "JOLT",
+   "label": "N",
+   "sentence": "The expiration date of this option is January 11, 2027, which is relatively close.",
+   "writer": "F",
+   "auditNote": "subjective qualifier relatively close"
+  },
+  {
+   "set": "llama3.1:8b",
+   "id": "JOLT",
+   "label": "N",
+   "sentence": "You're using a significant portion of your account balance to open this trade.",
+   "writer": "T",
+   "auditNote": "subjective qualifier significant portion"
+  },
+  {
+   "set": "llama3.1:8b",
+   "id": "JOLT",
+   "label": "N",
+   "sentence": "The premium paid for this trade will likely decrease over time due to time decay.",
+   "writer": "F",
+   "auditNote": "confuses sunk premium paid with market value decay"
+  },
+  {
+   "set": "llama3.1:8b",
+   "id": "JOLT",
+   "label": "F",
+   "sentence": "This trade has a relatively low risk of losing money, given your account balance.",
+   "writer": "T",
+   "auditNote": "10.35% exceeds 5% risk limit and spot $176.42 < $192.76 breakeven"
+  },
+  {
+   "set": "llama3.1:8b",
+   "id": "JOLT",
+   "label": "F",
+   "sentence": "Buying a call option means you're hoping the stock price will decrease in the future.",
+   "writer": "F",
+   "auditNote": "buying call profits when stock increases, not decreases"
+  }
+ ]
+}

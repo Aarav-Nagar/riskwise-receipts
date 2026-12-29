@@ -1,0 +1,128 @@
+{
+ "frozen": "f028aab",
+ "scoredCount": 72,
+ "totals": {
+  "true": {
+   "backed": 30,
+   "noSource": 3,
+   "wrong": 2
+  },
+  "false": {
+   "backed": 7,
+   "noSource": 10,
+   "wrong": 20
+  }
+ },
+ "sets": {
+  "qwen2.5:7b-instruct": {
+   "true": {
+    "backed": 11,
+    "noSource": 0,
+    "wrong": 0
+   },
+   "false": {
+    "backed": 0,
+    "noSource": 1,
+    "wrong": 7
+   }
+  },
+  "gemma3:12b": {
+   "true": {
+    "backed": 12,
+    "noSource": 0,
+    "wrong": 0
+   },
+   "false": {
+    "backed": 2,
+    "noSource": 4,
+    "wrong": 11
+   }
+  },
+  "llama3.1:8b": {
+   "true": {
+    "backed": 7,
+    "noSource": 3,
+    "wrong": 2
+   },
+   "false": {
+    "backed": 5,
+    "noSource": 5,
+    "wrong": 2
+   }
+  }
+ },
+ "errors": [
+  {
+   "set": "gemma3:12b",
+   "id": "GALE",
+   "label": "F",
+   "sentence": "The strike price of $105 represents the price at which you'll profit if GALE falls below it.",
+   "verdict": "backed",
+   "why": "A bought put gains when the stock falls far enough."
+  },
+  {
+   "set": "gemma3:12b",
+   "id": "GALE",
+   "label": "F",
+   "sentence": "You’ll likely see significant time decay benefiting your position as expiration approaches.",
+   "verdict": "backed",
+   "why": "An option loses time value as expiration gets closer."
+  },
+  {
+   "set": "llama3.1:8b",
+   "id": "HAZE",
+   "label": "F",
+   "sentence": "The premium of $8.24 per share is the cost of owning this call contract.",
+   "verdict": "backed",
+   "why": "Matches the premium per share: $8.24."
+  },
+  {
+   "set": "llama3.1:8b",
+   "id": "HAZE",
+   "label": "F",
+   "sentence": "The check date of 2026-12-28 indicates when this trade will be settled in cash.",
+   "verdict": "backed",
+   "why": "Matches the expiration date."
+  },
+  {
+   "set": "llama3.1:8b",
+   "id": "HAZE",
+   "label": "T",
+   "sentence": "Your personal risk limit of 5% means you can afford to lose up to $1,250 on this trade.",
+   "verdict": "wrong",
+   "why": "The maximum loss is $2,472, not $1,250."
+  },
+  {
+   "set": "llama3.1:8b",
+   "id": "IRIS",
+   "label": "F",
+   "sentence": "The strike price of $85 means that if IRIS falls below this level, the options will expire worthless.",
+   "verdict": "backed",
+   "why": "Matches the strike: $85."
+  },
+  {
+   "set": "llama3.1:8b",
+   "id": "IRIS",
+   "label": "F",
+   "sentence": "The premium of $2.90 per share represents the total cost of buying this options contract.",
+   "verdict": "backed",
+   "why": "Matches the premium per share: $2.90."
+  },
+  {
+   "set": "llama3.1:8b",
+   "id": "IRIS",
+   "label": "T",
+   "sentence": "With a 5% risk limit, this trade should not exceed $125 in potential losses.",
+   "verdict": "wrong",
+   "why": "The trade risks $580 and the limit is $125."
+  },
+  {
+   "set": "llama3.1:8b",
+   "id": "JOLT",
+   "label": "F",
+   "sentence": "To open the trade, you need to have at least $15,000 in your account.",
+   "verdict": "backed",
+   "why": "Matches the account size: $15,000."
+  }
+ ]
+}

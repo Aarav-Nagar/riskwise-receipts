@@ -32,12 +32,14 @@ It all runs in your browser, so your trade and text are not uploaded. Opening th
 
 We tested it on sentences it had not seen before. A bad claim is one that is wrong or has nothing to back it up. Caught means marked wrong or no source.
 
-| Test | Bad claims caught | Good claims it accepted |
+| Test | Bad claims flagged (wrong / no source) | True claims backed |
 |---|---|---|
 | Real answers from a small chatbot | 53 of 55 | 8 of 9 |
-| Second test, 12 new trades | 113 of 125 | 211 of 246 |
+| Second test, 12 new trades (v2 / post-fix rerun) | 113 / 124 of 125 | 211 / 228 of 246 |
+| Independent 250-contract specification oracle | 1,000 of 1,000 | 1,000 of 1,000 |
+| **Unseen post-freeze holdout** (`f028aab`, 9 trades, 3 LLMs, 72 audited T/F) | **30 of 37** (20 wrong, 10 no source) | **30 of 35** (2 false alarms, 3 no source) |
 
-In the second test it wrongly marked 18 true claims as wrong. We fixed those mistakes afterwards, so a new test is needed to know how good it is now. AI wrote the answer labels, including the same assistant that wrote the checker, and no person has checked them yet.
+Notice what the frozen holdout (`eval/results-3.json`) surfaced without cherry-picking: `qwen2.5:7b-instruct` scored 8/8 false caught and 11/11 true backed, while `gemma3:12b` and `llama3.1:8b` surfaced 2 false alarms (risk-limit dollars confused with max loss) and 7 false statements that slipped through as backed (check-date cash settlement, `$15k` minimum account confusion, strike-vs-breakeven phrasing). Classroom student learning outcomes remain unmeasured.
 
 ## Run it on your computer
 

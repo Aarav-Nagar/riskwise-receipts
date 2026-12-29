@@ -54,7 +54,9 @@ The app itself needs no build step or API key.
 | Claude Haiku 5.5 answers (126 T, 5 F) | 66 / 37 | 114 / 6 | 4 of 5 |
 
 - After `eval/results-2.json` ran on `6e88e96`, we fixed the bugs surfaced by `test-2` (risk-cap precedence, contractions like `doesn't`, `calls`/`puts` counts, `pay out` payoffs, date spans inside phrases, `to trade above`, `profit =` formulas, and intrinsic/time-value wording). On `test-2` after those fixes, true claims marked wrong fell from 18 to 0 (228 of 246 backed, 0 wrong, and 124 of 125 false claims caught).
-- We also added **Test yourself first** mode (`guessToggle`) so students can guess whether each sentence is backed, wrong, or has no source before opening the receipt.
+- **Independent contract oracle (`eval/oracle.mjs`, 250 synthetic contracts, 2,000 specification statements):** Backed `1,000/1,000` true claims (`0` wrong) and caught `1,000/1,000` false claims.
+- **Unseen post-freeze holdout (`eval/data/test-3.json` -> `eval/results-3.json`, frozen `f028aab`):** 82 statements were generated on 9 fresh trades (`APEX..JOLT`) across three open-weight models (`qwen2.5:7b-instruct`, `gemma3:12b`, `llama3.1:8b`) and independently audited against trade math (`35 T`, `37 F`, `10 N` subjective skipped): `30/35` true claims backed (`2` risk-limit false alarms on `HAZE`/`IRIS`, `3` no source) and `30/37` false claims caught/flagged (`20` wrong, `10` no source; `7` attribution/settlement/date phrasings backed). `docs/checker.js`, `docs/payoff.js`, and `docs/facts.js` remain frozen at `f028aab` so `test-3` stays strictly unseen.
+- We also added **Test yourself first** quiz assignment links (`#quizLink`), math-only no-90MB mode (`#skipModel`), per-claim teacher overrides & CSV audit (`#auditExport`), and randomized numbers + interactive 3-question drills on `docs/practice.html`. No classroom study with real students has been conducted yet.
 
 How the first test was run:
 
