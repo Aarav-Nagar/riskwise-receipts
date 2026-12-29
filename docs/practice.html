@@ -53,15 +53,16 @@ td{font:700 18px/1.7 var(--mono);background:#dceee4;color:var(--green)}td[aria-l
 .enter{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;max-width:620px}
 #more .chat p.say{font-size:22px;font-weight:600;line-height:1.35;margin:0 0 6px}
 footer{margin-top:64px;padding:20px 0 40px;border-top:1px solid var(--ink);font-size:15px}
+.slip .gloss{font-size:.95rem;line-height:1.45;margin:14px 0 0;color:var(--soft)}
 [hidden]{display:none!important}
 @media(max-width:760px){.desk{grid-template-columns:minmax(0,1fr)}.slip{margin:0 10px;order:-1;padding:18px 16px 28px}.chat{margin-top:-10px;padding:34px 16px 18px}section{padding-top:48px}.enter{grid-template-columns:1fr}legend{font-size:18px}}
 @media print{header nav,form,#next,footer,#progress,#report a,#feedback,.first,#more,#teacher,.lead{display:none}html{background:#fff}.sheet{box-shadow:none}}
 </style></head><body><div class="wrap">
 <header><b><a href="./">RiskWise Receipts</a></b><nav aria-label="On this page"><a href="#practice">Practice: first quote</a><a href="#teacher">For teachers</a></nav></header>
 <main><div class="first"><h1>The chatbot sounds sure. Mark it like a teacher would.</h1>
-<p class="lead">A chatbot explained this trade to a student. Use only the receipt to mark its reply. Some things can’t be checked at all, and saying so counts as a right answer.</p>
+<p class="lead">A student wants to buy three options contracts and asked a chatbot about the cost. Use only the receipt to mark its reply. Some things can’t be checked at all, and saying so counts as a right answer.</p>
 <div class="desk"><div class="chat"><p class="who">Chatbot’s reply (made up for this lesson)</p><div id="claims"></div><button type="button" id="review">Check my marks</button></div>
-<div class="slip"><h2>The trade</h2><dl><div><dt>Price per share</dt><dd>$1.25</dd></div><div><dt>Shares in a contract</dt><dd>100</dd></div><div><dt>Contracts</dt><dd>3</dd></div><div><dt>Budget</dt><dd>$350.00</dd></div><div><dt>Earnings date</dt><dd>not given</dd></div></dl>
+<div class="slip"><h2>The trade</h2><dl><div><dt>Price per share</dt><dd>$1.25</dd></div><div><dt>Shares in a contract</dt><dd>100</dd></div><div><dt>Contracts</dt><dd>3</dd></div><div><dt>Budget</dt><dd>$350.00</dd></div><div><dt>Earnings date</dt><dd>not given</dd></div></dl><p class="gloss">An option contract is the right to buy or sell 100 shares at a set price. The earnings date is when the company reports its results.</p>
 <div class="print" role="status" id="diagnosis"></div></div></div></div>
 <section id="more"><h2>Three more replies. Do they go to print?</h2><p class="lead">You edit a class worksheet. Each contract covers 100 shares; ignore fees. Check the math and the evidence before a reply reaches other students.</p>
 <div class="desk"><div class="chat"><p class="who" id="count"></p><p class="say" id="reply"></p><form id="call"></form></div>
@@ -75,7 +76,7 @@ footer{margin-top:64px;padding:20px 0 40px;border-top:1px solid var(--ink);font-
 <div class="slip" aria-live="polite" id="quote"></div></div>
 <div id="report" class="sheet" hidden></div></section>
 <section id="teacher"><h2>Teachers: what should I reteach?</h2>
-<p class="lead">The first exercise gives each student a three-letter slip, such as BWM. Type in the class’s slips and see which mistake was most common, with a follow-up question to ask. No names, please.</p>
+<p class="lead">The first exercise gives each student a three-letter slip, such as BWM: B for Backed, W for Wrong, M for Can’t tell (missing evidence). Type in the class’s slips and see which mistake was most common, with a follow-up question to ask. No names, please.</p>
 <label for="slips">Class slips, separated by spaces</label><div class="enter"><input id="slips" placeholder="BWM BBM BWW" autocomplete="off"><button type="button" class="plain" id="sample">Try a made-up class</button></div>
 <p id="lesson" role="status"></p></section></main>
 <footer>Practice only. Every quote here is invented, and no answers leave your browser. Two short sets can show a change in answers, not a lasting gain in learning. Built with AI assistance. <a href="./">Check your own trade in RiskWise Receipts</a></footer></div>
@@ -84,7 +85,7 @@ const $=id=>document.getElementById(id);
 const claims=['“The three contracts cost $375.”','“That fits the $350 budget.”','“Earnings are tomorrow.”'];
 const marks=[['B','Backed'],['W','Wrong'],['M','Can’t tell']];
 const fixes=['Multiply $1.25 by 100 shares and then by 3 contracts.','Compare $375 with $350. The shortfall is $25.','A missing date cannot establish tomorrow or rule it out.'];
-const why=['1.25 × 100 × 3 = 375.','375 is 25 over the 350 budget.','No date was given, so nobody can check this. The chatbot made it up.'];
+const why=['1.25 × 100 × 3 = 375.','375 is 25 over the 350 budget.','The receipt gives no date. The claim could be true, but nothing here backs it.'];
 const prompts=['One contract costs $125. What changes if you buy four? Answer: $500.','If the budget rises to $380, does $375 fit? Answer: yes, with $5 left.','If a calendar instead says “in four days,” is tomorrow still unknown? Answer: no, the claim is now wrong.'];
 // Radios, not selects: moving with the arrow keys never submits an answer.
 function radios(name,options){
@@ -133,7 +134,7 @@ const desk=[
  [[['Price per share','$0.85'],['Contracts','4'],['Budget','$340.00']],'This costs exactly the full budget.','ok','4 × 100 × $0.85 = $340. It uses the whole budget and claims nothing else.'],
  [[['Price per share','$1.40'],['Contracts','3'],['Budget','$400.00']],'Each contract costs $140, so all three fit.','fix','3 × $140 = $420. The first half is right, which makes the $20 overrun easy to miss. Two would fit.']
 ];
-const calls=radios('call',[['ok','Print it'],['fix','Send it back'],['ask','Ask for evidence']]);
+const calls=radios('call',[['ok','Print it'],['fix','Send it back: the math is wrong'],['ask','Ask for evidence: a fact is missing']]);
 calls.setAttribute('role','radiogroup');calls.setAttribute('aria-label','Your decision');
 const stamp=document.createElement('button'),again=document.createElement('button');
 stamp.textContent='Decide';again.textContent='Next reply';again.type='button';again.id='another';
