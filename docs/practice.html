@@ -25,6 +25,13 @@ h2{font-size:clamp(25px,2.8vw,34px);font-weight:800;margin-bottom:10px}
 .slip dl{margin:0}.slip dl div{display:flex;justify-content:space-between;gap:14px;padding:3px 0}.slip dt{color:var(--soft)}.slip dd{margin:0;text-align:right;font-weight:700}
 .print{border-top:2px dashed var(--rule);margin-top:12px;padding-top:12px;white-space:pre-line;color:var(--thermal)}
 .print:empty{display:none}.print.new{animation:feed .5s steps(8)}
+#centTest{border-top:2px dashed var(--rule);margin-top:16px;padding-top:16px}
+#centTest p{margin:6px 0 12px}
+#centTest button{font:700 15px var(--mono);padding:8px 6px;min-height:44px}
+#centTest button[aria-pressed=true]{background:var(--thermal);color:white}
+#centTest .prices{display:flex;gap:5px;flex-wrap:wrap}
+#centResult{display:block;white-space:pre-line;line-height:1.45;margin-top:12px}
+#centResult strong{color:var(--thermal)}
 @keyframes feed{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
 @media(prefers-reduced-motion:reduce){.print.new{animation:none}html{scroll-behavior:auto}}
 fieldset{border:0;padding:14px 0;margin:0;min-width:0}fieldset+fieldset{border-top:1px solid #d8d4ea}
@@ -70,7 +77,16 @@ body.key-mode .ans-key{display:block!important}
 <p class="lead">A student wants to buy three options contracts and asked a chatbot about the cost. Use only the receipt to mark its reply. Some things can’t be checked at all, and saying so counts as a right answer.</p>
 <div class="desk"><div class="chat"><p class="who">Chatbot’s reply (made up for this lesson)</p><div id="claims"></div><button type="button" id="review">Check my marks</button></div>
 <div class="slip"><h2>The trade</h2><dl><div><dt>Price per share</dt><dd>$1.25</dd></div><div><dt>Shares in a contract</dt><dd>100</dd></div><div><dt>Contracts</dt><dd>3</dd></div><div><dt>Budget</dt><dd>$350.00</dd></div><div><dt>Earnings date</dt><dd>not given</dd></div></dl><p class="gloss">In these examples, each option contract gives its buyer the right to buy or sell 100 shares at a set price. The earnings date is when the company reports its results.</p>
-<div class="print" role="status" id="diagnosis"></div></div></div></div>
+<div class="print" role="status" id="diagnosis"></div>
+<div id="centTest" hidden>
+<h3>Can a penny flip the answer?</h3>
+<p>Keep all 3 contracts and the $350 budget. Change only the price per share.</p>
+<div class="prices" role="group" aria-label="Try a different price per share">
+<button type="button" class="plain" data-cents="116">$1.16</button>
+<button type="button" class="plain" data-cents="117">$1.17</button>
+<button type="button" class="plain" data-cents="125">$1.25</button></div>
+<output id="centResult" aria-live="polite" aria-atomic="true"></output>
+</div></div></div></div>
 <section id="more"><h2>Three more replies. Do they go to print?</h2><p class="lead">You edit a class worksheet. Each contract covers 100 shares; ignore fees. Check the math and the evidence before a reply reaches other students.</p>
 <div class="desk"><div class="chat"><p class="who" id="count"></p><p class="say" id="reply"></p><form id="call"></form></div>
 <div class="slip"><h3>What you were given</h3><dl id="facts"></dl><div class="print" id="outcome" role="status"></div></div></div></section>
@@ -127,7 +143,21 @@ $('review').onclick=()=>{
  choices.forEach((c,i)=>{const ok=slip[i]==='BWM'[i];c.className='graded '+(ok?'right':'miss');c.querySelector('.verdict').textContent=ok?'✓ '+why[i]:'✗ Look again. '+fixes[i]});
  const score=[...slip].filter((x,i)=>x==='BWM'[i]).length;
  print($('diagnosis'),'$1.25 × 100 × 3 = $375.00\n$375 − $350 = $25 over budget\nNo earnings date to check\n\n'+(score===3?'All three marks correct.':score+' of 3 marks correct. Change a mark and check again.')+'\nYour first-try slip: '+firstSlip);
+ $('centTest').hidden=false;
+ previewPrice(125);
+ if(innerWidth<=760)$('diagnosis').scrollIntoView({block:'start'});
 };
+const prices=document.querySelectorAll('#centTest button');
+function previewPrice(cents){
+ const cost=cents*3; // 100 shares per contract cancels the cents-to-dollars conversion.
+ const gap=350-cost;
+ prices.forEach(btn=>btn.setAttribute('aria-pressed',String(+btn.dataset.cents===cents)));
+ const verdict=document.createElement('strong');
+ verdict.textContent=gap>=0?'Fits with $'+gap+' left.':'Over budget by $'+(-gap)+'.';
+ $('centResult').replaceChildren('$'+(cents/100).toFixed(2)+' × 100 × 3 = $'+cost+'\n',verdict,
+   '\n'+(cents===125?'The $375 claim holds.':'The $375 claim is now wrong.')+' Earnings date still unknown.');
+}
+prices.forEach(btn=>btn.onclick=()=>previewPrice(+btn.dataset.cents));
 function classPlan(){
  const raw=$('slips').value.trim().toUpperCase(),codes=raw.split(/\s+/);
  if(!raw||codes.some(c=>!/^[BWM]{3}$/.test(c))){

@@ -18,11 +18,19 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, dir
         page.click("#review")
     page.click("#review")
     expect(page.locator("#diagnosis")).to_contain_text("each claim")
+    expect(page.locator("#centTest")).to_be_hidden()
     mark("BWB")
     expect(page.locator(".miss")).to_have_count(1)
     mark("BWM")
     expect(page.locator("#diagnosis")).to_contain_text("All three marks correct")
     expect(page.locator("#diagnosis")).to_contain_text("BWB")
+    for cents, verdict in [(116,"Fits with $2 left."),(117,"Over budget by $1."),(125,"Over budget by $25.")]:
+        page.click(f"#centTest button[data-cents='{cents}']")
+        expect(page.locator("#centTest [aria-pressed=true]")).to_have_count(1)
+        for message in (verdict, "Earnings date still unknown", "claim holds" if cents==125 else "claim is now wrong"):
+            expect(page.locator("#centResult")).to_contain_text(message)
+        expect(page.locator("#diagnosis")).to_contain_text("BWB")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     # Arrowing through the options must not submit a decision.
     page.click("#call button:not(#another)")
     expect(page.locator("#outcome")).to_contain_text("Pick a decision")
